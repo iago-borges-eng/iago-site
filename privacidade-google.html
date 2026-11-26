@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Bald (Agendamento com Google Agenda)</title>
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://iagobald.com.br/privacidade-google" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --laranja:#FF6701; --bege:#F5F5F5; --fundo:#0C0E23; --muted:#9aa0b4; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--fundo); color:var(--bege); font-family:'Lato',system-ui,sans-serif; line-height:1.65; }
+    .wrap { max-width:760px; margin:0 auto; padding:64px 24px 96px; }
+    h1 { font-family:'Sora',sans-serif; font-weight:700; font-size:2rem; margin:0 0 4px; }
+    h2 { font-family:'Sora',sans-serif; font-weight:600; font-size:1.15rem; margin:36px 0 10px; color:var(--laranja); }
+    p, li { color:#d7dae6; }
+    .muted { color:var(--muted); font-size:.9rem; }
+    a { color:var(--laranja); }
+    ul { padding-left:20px; }
+    .dot { color:var(--laranja); }
+    .box { border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:16px 20px; background:rgba(255,255,255,.02); margin-top:16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Política de Privacidade <span class="dot">·</span></h1>
+    <p class="muted">Aplicativo de <strong>atendimento e agendamento da Bald</strong> (integração com a Google Agenda) · Mantido por <strong>Iago Borges (Bald — CNPJ 70.182.566/0001-67)</strong> · Vigência: 26 de novembro de 2026</p>
+
+    <p>Este aplicativo, mantido pela <strong>Bald</strong>, conecta-se à <strong>Google Agenda do próprio usuário</strong> (o dono do
+    sistema) para, a partir de conversas de atendimento (como WhatsApp e Instagram), <strong>verificar disponibilidade e marcar,
+    remarcar ou cancelar compromissos</strong>, gerando link do Google Meet e convite para as partes. Esta política explica quais
+    dados o app acessa do Google, como usa e como você pode revogar esse acesso.</p>
+
+    <h2>Dados que acessamos (via Google Calendar API)</h2>
+    <ul>
+      <li><strong>Disponibilidade da agenda</strong> (<code>calendar.readonly</code>): horários livres e ocupados da agenda
+      conectada, usados apenas para sugerir horários possíveis de agendamento.</li>
+      <li><strong>Eventos de agendamento</strong> (<code>calendar.events</code>): criamos, remarcamos e cancelamos compromissos a
+      pedido do usuário — com título, horário, convidado (nome e e-mail informados na conversa) e link do Google Meet. O app
+      <strong>só gerencia os eventos que ele mesmo cria</strong> para esse fim.</li>
+      <li><strong>E-mail da conta conectada</strong> (<code>userinfo.email</code>): apenas para identificar qual conta Google foi
+      vinculada ao sistema.</li>
+    </ul>
+
+    <h2>Como usamos</h2>
+    <ul>
+      <li>Exclusivamente para <strong>marcar, remarcar e cancelar compromissos</strong> solicitados pelo próprio usuário e por
+      quem ele atende.</li>
+      <li>O token de acesso fica guardado de forma <strong>protegida e criptografada</strong> (cofre no Supabase), e os dados
+      permanecem na <strong>infraestrutura privada do usuário</strong>, com acesso restrito.</li>
+      <li><strong>Não vendemos, não alugamos e não compartilhamos</strong> seus dados com terceiros; não usamos para publicidade
+      direcionada; <strong>não usamos para treinar modelos de IA</strong>.</li>
+    </ul>
+
+    <div class="box">
+      <h2 style="margin-top:0">Uso Limitado (Google API Services)</h2>
+      <p>O uso e a transferência das informações recebidas das APIs do Google por este aplicativo aderem à
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>,
+      incluindo os requisitos de <strong>Uso Limitado (Limited Use)</strong>, e à
+      <strong>Lei Geral de Proteção de Dados (LGPD)</strong>.</p>
+    </div>
+
+    <h2>Retenção e revogação de acesso</h2>
+    <p>Você pode <strong>desconectar a conta Google a qualquer momento</strong> dentro do sistema (isso revoga o acesso do app) ou
+    remover a permissão diretamente em
+    <a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer">myaccount.google.com/permissions</a>.
+    Para solicitar a exclusão dos dados, veja <a href="/exclusao-de-dados">iagobald.com.br/exclusao-de-dados</a>. Mantemos os
+    registros apenas pelo tempo necessário à operação descrita.</p>
+
+    <h2>Contato</h2>
+    <p>Dúvidas ou solicitações: <a href="mailto:contato@iagobald.com.br">contato@iagobald.com.br</a>.</p>
+
+    <p class="muted" style="margin-top:40px"><a href="/">← iagobald.com.br</a> · <a href="/termos">Termos de Serviço</a> · <a href="/exclusao-de-dados">Exclusão de dados</a></p>
+  </div>
+</body>
+</html>
