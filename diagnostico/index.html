@@ -87,6 +87,44 @@
   .wip{border:1px dashed rgba(255,103,1,.4);border-radius:14px;padding:18px 20px;background:rgba(255,103,1,.04);color:var(--muted);font-size:14px;line-height:1.6;margin-top:18px}
   .wip b{color:var(--bege)}
 
+  /* resultado v3 · mapa completo */
+  .diag{color:var(--muted);font-size:1.04rem;line-height:1.65;margin:12px auto 0;max-width:52ch;text-align:center}
+  .diag b{color:var(--bege)}
+  .rsec{font-family:'Sora';font-weight:800;font-size:1.25rem;margin:36px 0 14px;padding-top:26px;border-top:1px solid var(--line)}
+  .prio{margin-top:30px;border:1px solid rgba(255,103,1,.35);border-radius:18px;background:rgba(255,103,1,.05);padding:24px 22px}
+  .prio .prio-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+  .prio>h2{font-family:'Sora';font-weight:800;font-size:1.55rem;margin-bottom:2px}
+  .bloco{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+  .bloco:first-of-type{border-top:none;padding-top:0}
+  .bloco h3{font-family:'Sora';font-weight:700;font-size:1.18rem;margin-bottom:6px}
+  .bl-label{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);display:block;margin:14px 0 5px}
+  .bl-p{color:var(--muted);line-height:1.6}
+  .bl-p b{color:var(--bege)}
+  .como{list-style:none;margin:5px 0 0;padding:0}
+  .como li{position:relative;padding-left:22px;color:var(--muted);line-height:1.55;margin-bottom:8px}
+  .como li::before{content:"\2192";position:absolute;left:0;color:var(--orange)}
+  .resumos{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .resumo{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .resumo .rh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .resumo h4{font-family:'Sora';font-weight:700;font-size:1.05rem}
+  .resumo .rn{font-family:'Sora';font-weight:700;color:var(--orange);font-variant-numeric:tabular-nums}
+  .resumo p{color:var(--muted);font-size:14px;line-height:1.55;margin-top:7px}
+  .resumo .passo{color:var(--bege);font-size:14px;margin-top:9px}
+  .resumo .passo b{color:var(--orange);font-weight:700}
+  .ferrgrid{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+  .ferrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ferrow .fcat{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);min-width:132px}
+  .tool{font-family:'Space Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--bege)}
+  .passos{counter-reset:p;list-style:none;padding:0;margin:6px 0 0}
+  .passos li{position:relative;padding-left:42px;margin-bottom:14px;color:var(--muted);line-height:1.5}
+  .passos li b{color:var(--bege)}
+  .passos li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:-3px;width:28px;height:28px;border-radius:9px;background:rgba(255,103,1,.12);border:1px solid rgba(255,103,1,.4);color:var(--orange);font-family:'Space Mono',monospace;font-size:13px;display:grid;place-items:center}
+  .dicas{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .dica{border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--bege);font-size:14px;line-height:1.5}
+  .dica b{color:var(--orange)}
+  .pdfbtn{margin-top:30px}
+  .naoe{text-align:center;color:var(--dim);font-size:13px;line-height:1.6;margin-top:30px;font-style:italic;max-width:52ch;margin-left:auto;margin-right:auto}
+
   @media(min-width:640px){.cta-row{flex-direction:row}.cta-row .btn{flex:1}}
 </style>
 </head>
@@ -263,28 +301,119 @@
     return '<svg viewBox="-92 -6 484 312" width="100%" style="max-width:400px">'+g+labels+'</svg>';
   }
 
+  // Conteúdo das categorias (verbatim da spec; travessões trocados por vírgula/dois-pontos pela regra do site)
+  var BLOCOS = {
+    0:[{h:"Caixa em ordem",
+      dor:"o WhatsApp virou o ERP da empresa: pedido, cobrança, prazo e pagamento moram em conversa solta. O dinheiro entra e some no meio do mês. Ninguém sabe o que entrou, o que falta entrar e quem está atrasado. A cobrança depende de o dono lembrar.",
+      como:["Todo recebimento e todo pagamento registrado no dia, com data e quem pagou.","Uma lista só com o que está atrasado, revisada toda segunda.","Cobrança no dia seguinte ao atraso, com mensagem pronta, sem depender de lembrar."],
+      ia:"o registro e a cobrança deixam de depender da memória do dono. O recebimento entra sozinho no lugar certo, a lista de atrasados fica sempre atualizada e a cobrança dispara no dia seguinte, com a mensagem pronta. O dono só vê a lista e decide a exceção.",
+      sinal:"no dia 5 do mês, você sabe quanto entrou, quanto falta entrar e quem está atrasado, sem abrir três planilhas.",
+      passo:"registre hoje tudo o que entrou e saiu, com data e quem pagou. Faça uma lista só com o que está atrasado e cobre amanhã com mensagem pronta."}],
+    1:[{h:"A informação num lugar só",
+      dor:"a informação do negócio está na cabeça do dono e em vários lugares: cliente no WhatsApp, venda na planilha, caixa na cabeça. Quando precisa de um dado de um cliente, procura na conversa. Para decidir (preço, contratação, investimento), usa intuição. Se ficar sem o celular por um dia, a empresa para, porque tudo está com ele.",
+      como:["Um lugar só para a informação: clientes, vendas e caixa no mesmo lugar.","O dado do cliente no cadastro dele, não no WhatsApp.","Os números da semana reunidos num lugar só, para decidir com número.","O sistema tem tudo, não o celular do dono."],
+      ia:"a informação deixa de morar na cabeça e na conversa. O dado do cliente aparece num lugar só, os números chegam reunidos, e a IA traz a análise pronta. O dono decide com número, não com intuição.",
+      sinal:"quando precisa de um dado, abre um lugar só e vê na hora, e se ficar sem o celular por um dia, a empresa anda.",
+      passo:"junte clientes, vendas e caixa num lugar só (planilha ou sistema) e passe a anotar o dado do cliente no cadastro dele, não no WhatsApp."}],
+    2:[{h:"Agenda sem furo",
+      dor:"horário marcado duas vezes, cliente que some, agenda que só existe na cabeça do dono. O cancelamento vira um buraco no dia e ninguém percebe até ser tarde demais. A agenda da empresa é a agenda do dono, e o dono é o gargalo.",
+      como:["Horários fixos de atendimento, sempre os mesmos dias e horas.","Confirmação no dia anterior, com mensagem pronta.","Lista de espera para o horário que desmarca, em vez de o horário ficar vazio."],
+      ia:"a confirmação e o preenchimento deixam de passar pelo dono. O cliente confirma sozinho no dia anterior e, quando desmarca, a lista de espera preenche o horário. O dono só vê o dia pronto, não monta o dia.",
+      sinal:"ninguém precisa perguntar \"tem horário amanhã\" duas vezes, e um cancelamento vira um encaixe, não um buraco no dia.",
+      passo:"fixe os horários de atendimento e confirme o dia anterior com mensagem pronta. Monte a lista de espera para o horário que desmarcar."},
+      {h:"Respostas prontas",
+      dor:"as mesmas perguntas todo dia: preço, horário, como funciona, e cada uma interrompe o atendimento. O lead chama no WhatsApp fora do horário e fica esperando alguém ver. O lead morre no WhatsApp enquanto o dono está ocupado fazendo o trabalho que só ele faz.",
+      como:["Anotar por uma semana cada pergunta que se repete.","Escrever uma resposta pronta para cada uma, com preço, horário e próximo passo.","O dono só entra na exceção, quando a pergunta não está na lista."],
+      ia:"a primeira resposta deixa de depender de o dono estar online. A pergunta que se repete recebe a resposta pronta na hora, e o lead fora do horário é respondido e qualificado sozinho. O dono só entra quando a pergunta é exceção, e é aí que o trabalho dele vale.",
+      sinal:"a pergunta das 7h10 recebe resposta na hora, sem o dono parar o que está fazendo.",
+      passo:"anote por uma semana cada pergunta que se repete e escreva a resposta pronta para cada uma, com preço, horário e próximo passo."}],
+    3:[{h:"Aparecer todo dia",
+      dor:"a maior dor não é atender. É aparecer todo dia. A ideia fica na cabeça, a semana passa e o perfil fica parado. O conteúdo sai na correria, quando sobra tempo, e nunca sobra. Sem aparecer, não há demanda nova, e a empresa vive de indicação e sorte.",
+      como:["Um horário fixo na semana para preparar os próximos conteúdos, não um por dia na hora que sobrar.","O caminho é sempre o mesmo: ideia, rascunho, aprovação, post.","Cada post responde uma dor real de quem lê, não uma novidade de ferramenta."],
+      ia:"o rascunho deixa de começar em branco. A ideia vira rascunho pronto para revisar, no tom do dono, e o caminho até o post fica sempre o mesmo. O dono só aprova ou ajusta, não escreve do zero toda vez.",
+      sinal:"na segunda de manhã, os posts da semana já estão prontos para revisar e publicar.",
+      passo:"reserve um horário fixo na semana para preparar os próximos conteúdos e siga sempre o mesmo caminho: ideia, rascunho, aprovação, post."}],
+    4:[{h:"Revisão da semana",
+      dor:"o mês ruim chega sem aviso e ninguém sabe o que ajustar. O dono só descobre que o mês foi ruim quando ele já acabou. A empresa não tem número de partida, não tem rotina de revisão, e o esforço vira o único plano: torcer para o próximo mês ser melhor.",
+      como:["20 minutos na sexta: o que se repetiu, o que travou, o que deu certo.","Um ajuste só por semana, escrito, não três ao mesmo tempo.","O mês ruim vira uma pergunta concreta: qual processo falhou, não quanto esforço faltou."],
+      ia:"a revisão deixa de começar com a memória do dono. Os números da semana chegam reunidos num lugar só: o que entrou, o que travou, o que se repetiu, e a revisão vira uma decisão sobre o que ajustar, não um esforço para lembrar o que aconteceu.",
+      sinal:"no fim do mês, você sabe o que mudar na próxima segunda, em vez de só torcer para o próximo mês ser melhor.",
+      passo:"reserve 20 minutos na sexta: o que se repetiu, o que travou, o que deu certo, e escreva um ajuste só para a próxima semana."}]
+  };
+  var TOOLS = { 0:["Google Planilhas"], 1:["Google Planilhas","Google Drive","Claude"], 2:["ManyChat","Google Agenda"], 3:["Muse","Claude","ChatGPT"], 4:["Muse","Google Agenda"], 5:["Claude","Lovable","Muse"] };
+  var PASSOS = ["Comece pela <b>prioridade</b> (a categoria de menor nota).","Instale o <b>primeiro passo</b> dela ainda nesta semana.","Meça pelo <b>sinal de que funciona</b>, não pela sensação.","Só então passe para a <b>próxima categoria</b>.","Use as <b>ferramentas indicadas</b> para cada uma.","Refaça o diagnóstico em <b>30 dias</b> para ver o radar se mover."];
+  var MAPA_NAO_E = "O mapa não é um guia de ferramenta. Nenhum sistema aqui depende de um aplicativo específico. Ferramenta muda; processo fica.";
+
+  function blocoHTML(b){
+    return '<div class="bloco">'+
+      '<h3>'+b.h+'</h3>'+
+      '<span class="bl-label">A dor</span><p class="bl-p">'+b.dor+'</p>'+
+      '<span class="bl-label">Como funciona</span><ul class="como">'+b.como.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
+      '<span class="bl-label">O que a IA e a automação tiram da sua mão</span><p class="bl-p">'+b.ia+'</p>'+
+      '<span class="bl-label">Sinal de que funciona</span><p class="bl-p">'+b.sinal+'</p>'+
+      '<span class="bl-label">Primeiro passo</span><p class="bl-p"><b>'+b.passo+'</b></p>'+
+    '</div>';
+  }
+  function dor1(b){ return b.dor.split('. ')[0] + '.'; }
+  function resumosHTML(nt, pi){
+    var html='';
+    for(var i=0;i<6;i++){
+      if(i===pi) continue;
+      if(i===5){
+        html += '<div class="resumo"><div class="rh"><h4>IA e automação</h4><span class="rn">'+nt[5].toFixed(1)+'</span></div><p>Camada transversal. A nota de IA e automação não entra na prioridade: ela molda as ferramentas e automações recomendadas no seu mapa.</p></div>';
+        continue;
+      }
+      BLOCOS[i].forEach(function(b){
+        var titulo = (BLOCOS[i].length>1) ? (CATS[i]+' · '+b.h) : CATS[i];
+        html += '<div class="resumo"><div class="rh"><h4>'+titulo+'</h4><span class="rn">'+nt[i].toFixed(1)+'</span></div><p>'+dor1(b)+'</p><div class="passo"><b>Primeiro passo:</b> '+b.passo+'</div></div>';
+      });
+    }
+    return html;
+  }
+  function ferramentasHTML(){
+    var html='';
+    for(var i=0;i<6;i++){ html += '<div class="ferrow"><span class="fcat">'+CATS[i]+'</span>'+ TOOLS[i].map(function(t){return '<span class="tool">'+t+'</span>';}).join('') +'</div>'; }
+    return html;
+  }
+
   function resultado(){
     var nt = notasCat();
     var pi = prioridadeIdx(nt);
     var ni = nivelIA(nt[5]), nv = NIVEIS[ni];
-    app.innerHTML = topo() +
-      '<div style="text-align:center">'+
-        '<div class="res-nivel">Nível '+(ni+1)+' de 4 · IA e automação</div>'+
-        '<h1 style="margin-top:8px">'+nv.nome+'</h1>'+
-      '</div>'+
-      '<div class="radarwrap">'+radarSVG(nt)+'</div>'+
-      '<div class="eixos">'+ CATS.map(function(e,i){ return '<div class="e'+(i===pi?' pri':'')+'"><span>'+e+(i===pi?' · prioridade':'')+'</span><b>'+nt[i].toFixed(1)+'</b></div>'; }).join('') +'</div>'+
-      '<div class="wip"><b>Prioridade 2 entregue:</b> radar 0–5 e prioridade calculada — <b>'+CATS[pi]+'</b> (a menor nota entre as 5 categorias; IA e automação é transversal e molda as recomendações, mas fica fora da prioridade). O <b>mapa completo</b> (conteúdo da prioridade, resumo das outras, dicas, ferramentas, passo a passo e PDF) entra na P3/P4.</div>'+
-      '<div class="next">'+
-        '<h3>Seu próximo passo</h3>'+
-        '<p>Já anotei seu diagnóstico. Agenda um papo de 1 hora comigo: eu aponto onde o seu negócio perde mais tempo e dinheiro, e o que dá pra resolver primeiro.</p>'+
-        '<div class="cta-row">'+
-          '<a class="btn" href="/papo">Agendar um papo</a>'+
-          '<a class="btn ghost" href="/consultoria">Ver a consultoria</a>'+
-        '</div>'+
-      '</div>'+
-      '<a class="refazer" href="#" id="re">↻ refazer o teste</a>';
+    var h = topo();
+    // 1. nível de IA
+    h += '<div style="text-align:center"><div class="res-nivel">Nível '+(ni+1)+' de 4 · IA e automação</div><h1 style="margin-top:8px">'+nv.nome+'</h1></div>';
+    h += '<p class="diag">'+nv.txt+'</p>';
+    // 2. radar
+    h += '<div class="radarwrap">'+radarSVG(nt)+'</div>';
+    // 3. notas por categoria
+    h += '<h2 class="rsec" style="border-top:none;padding-top:4px;margin-top:6px">Suas notas por categoria</h2>';
+    h += '<div class="eixos">'+ CATS.map(function(e,i){ return '<div class="e'+(i===pi?' pri':'')+'"><span>'+e+(i===pi?' · prioridade':'')+'</span><b>'+nt[i].toFixed(1)+'</b></div>'; }).join('') +'</div>';
+    // 4. prioridade completa
+    h += '<div class="prio"><div class="prio-tag">Sua prioridade · a menor nota</div><h2>'+CATS[pi]+'</h2>';
+    BLOCOS[pi].forEach(function(b){ h += blocoHTML(b); });
+    h += '</div>';
+    // 5. outras categorias em resumo
+    h += '<h2 class="rsec">As outras categorias</h2><div class="resumos">'+ resumosHTML(nt,pi) +'</div>';
+    // 6. dicas práticas
+    h += '<h2 class="rsec">Dicas práticas</h2><div class="dicas">'+
+      '<div class="dica"><b>Comece pela prioridade:</b> '+BLOCOS[pi][0].passo+'</div>'+
+      '<div class="dica"><b>Um sistema por vez.</b></div>'+
+      '<div class="dica"><b>Meça pelo sinal de que funciona.</b></div>'+
+    '</div>';
+    // 7. ferramentas úteis
+    h += '<h2 class="rsec">Ferramentas úteis</h2><div class="ferrgrid">'+ ferramentasHTML() +'</div>';
+    // 8. por onde começar
+    h += '<h2 class="rsec">Por onde começar</h2><ol class="passos">'+ PASSOS.map(function(p){return '<li>'+p+'</li>';}).join('') +'</ol>';
+    // 9. exportar PDF (ligado na P4)
+    h += '<button class="btn full pdfbtn" id="pdf" type="button">Exportar meu mapa em PDF</button>';
+    // 10. conversão
+    h += '<div class="next"><h3>Quer esse mapa rodando no seu negócio?</h3><p>Já anotei seu diagnóstico. Agenda um papo de 1 hora comigo: eu aponto onde o seu negócio perde mais tempo e dinheiro, e o que dá pra resolver primeiro.</p><div class="cta-row"><a class="btn" href="/papo">Falar comigo</a><a class="btn ghost" href="/consultoria">Ver a consultoria</a></div></div>';
+    h += '<p class="naoe">'+MAPA_NAO_E+'</p>';
+    h += '<a class="refazer" href="#" id="re">↻ refazer o teste</a>';
+    app.innerHTML = h;
     document.getElementById("re").onclick = function(e){ e.preventDefault(); idx=-1; ans=new Array(N).fill(null); render(); };
+    var pdf=document.getElementById("pdf"); if(pdf) pdf.onclick=function(){ alert("A exportação em PDF entra na Prioridade 4."); };
   }
 
   function salvar(){
