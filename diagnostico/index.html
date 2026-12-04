@@ -72,9 +72,12 @@
 
   /* resultado (placeholder na P1; reconstruído na P2/P3) */
   .res-nivel{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+  .radarwrap{display:flex;justify-content:center;margin:20px 0 6px}
   .eixos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
   .eixos .e{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px}
   .eixos .e b{font-family:'Sora';font-weight:700;color:var(--orange);font-variant-numeric:tabular-nums}
+  .eixos .e.pri{border-color:var(--orange);background:rgba(255,103,1,.08)}
+  .eixos .e.pri span{color:var(--bege)}
   .next{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
   .next h3{font-family:'Sora';font-weight:800;font-size:1.35rem;margin-bottom:6px}
   .next p{color:var(--muted);line-height:1.6;margin-bottom:18px}
@@ -212,22 +215,66 @@
     });
   }
 
-  // média 0–3 por categoria (base; conversão p/ 0–5 e radar entram na Prioridade 2)
-  function mediasCat(){
+  // Nota por categoria: média das 4 (valor = índice 0–3) × 5/3 → escala 0–5, 1 casa decimal.
+  function notasCat(){
     var s=[0,0,0,0,0,0], c=[0,0,0,0,0,0];
     for(var i=0;i<N;i++){ var q=Q[i]; var v=(ans[i]!=null)?ans[i]:0; s[q.c]+=v; c[q.c]++; }
-    return s.map(function(x,i){ return x/(c[i]||1); });
+    return s.map(function(x,i){ var avg=x/(c[i]||1); return Math.round(avg*(5/3)*10)/10; });
+  }
+  // Prioridade = menor nota entre as 5 primeiras (IA e automação, índice 5, é transversal e fica fora).
+  // Empate => primeira na ordem (comparação estrita < preserva a ordem Financeiro→Gestão).
+  function prioridadeIdx(nt){
+    var best=0, bestv=Infinity;
+    for(var i=0;i<5;i++){ if(nt[i]<bestv){ bestv=nt[i]; best=i; } }
+    return best;
+  }
+  // Nível de IA exibido = derivado da nota de IA e automação (0–5), cortes aprovados.
+  var NIVEIS = [
+    {max:1.5,  nome:"Tudo na mão", txt:"Sua empresa depende de você pra quase tudo, e a informação mora na sua cabeça. A boa notícia: é exatamente aqui que organizar dá o <b>maior salto</b>. O primeiro passo não é IA, é tirar o negócio da sua cabeça e botar num lugar só."},
+    {max:2.75, nome:"Começando",   txt:"Você já usa IA pra tarefas soltas, mas ainda não virou sistema. O próximo passo é <b>organizar o que está espalhado</b> antes de automatizar. IA em cima de bagunça só acelera a bagunça."},
+    {max:3.75, nome:"Organizado",  txt:"Você tem processo e já enxerga o negócio. Falta colocar a <b>IA pra trabalhar sozinha</b> nos pontos certos: atendimento, proposta, follow-up, conteúdo."},
+    {max:Infinity, nome:"Alavancado", txt:"Você já tem sistema rodando e enxerga tudo. O jogo agora é <b>escalar e aprofundar</b>: agentes e automação no que ainda sobra de manual."}
+  ];
+  function nivelIA(notaIA){ for(var i=0;i<NIVEIS.length;i++){ if(notaIA<NIVEIS[i].max) return i; } return 3; }
+
+  function axisLabel(name,x,y,anchor){
+    var common='fill="#9599b0" font-family="Space Mono, monospace" font-size="10.5" text-anchor="'+anchor+'"';
+    if(name==="IA e automação"){
+      return '<text x="'+x+'" y="'+(y-5)+'" '+common+'><tspan x="'+x+'">IA e</tspan><tspan x="'+x+'" dy="13">automação</tspan></text>';
+    }
+    return '<text x="'+x+'" y="'+y+'" '+common+'>'+name+'</text>';
+  }
+  // Radar 6 eixos, escala 0–5, ordem das CATS. Linha laranja #FF6701.
+  function radarSVG(nt){
+    var S=300, cx=S/2, cy=S/2, R=104, n=6;
+    function pt(i,r){ var a=(-90+i*60)*Math.PI/180; return [cx+Math.cos(a)*r, cy+Math.sin(a)*r]; }
+    var g='';
+    [0.2,0.4,0.6,0.8,1].forEach(function(k){
+      var pts=[]; for(var i=0;i<n;i++){ pts.push(pt(i,R*k).map(Math.round).join(",")); }
+      g+='<polygon points="'+pts.join(" ")+'" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>';
+    });
+    for(var i=0;i<n;i++){ var p=pt(i,R); g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+Math.round(p[0])+'" y2="'+Math.round(p[1])+'" stroke="rgba(255,255,255,0.08)"/>'; }
+    var dp=[]; for(var i=0;i<n;i++){ dp.push(pt(i,R*(nt[i]/5)).map(Math.round).join(",")); }
+    g+='<polygon points="'+dp.join(" ")+'" fill="rgba(255,103,1,0.22)" stroke="#FF6701" stroke-width="2.5" stroke-linejoin="round"/>';
+    for(var i=0;i<n;i++){ var p=pt(i,R*(nt[i]/5)); g+='<circle cx="'+Math.round(p[0])+'" cy="'+Math.round(p[1])+'" r="3.5" fill="#FF6701"/>'; }
+    var labels='';
+    for(var i=0;i<n;i++){ var p=pt(i,R+20); var anchor=(Math.abs(p[0]-cx)<6)?"middle":(p[0]>cx?"start":"end");
+      labels+=axisLabel(CATS[i], Math.round(p[0]), Math.round(p[1]+4), anchor); }
+    return '<svg viewBox="-92 -6 484 312" width="100%" style="max-width:400px">'+g+labels+'</svg>';
   }
 
   function resultado(){
-    var m = mediasCat();
+    var nt = notasCat();
+    var pi = prioridadeIdx(nt);
+    var ni = nivelIA(nt[5]), nv = NIVEIS[ni];
     app.innerHTML = topo() +
       '<div style="text-align:center">'+
-        '<div class="res-nivel">24 respostas coletadas</div>'+
-        '<h1 style="margin-top:8px">Seu mapa está sendo montado</h1>'+
+        '<div class="res-nivel">Nível '+(ni+1)+' de 4 · IA e automação</div>'+
+        '<h1 style="margin-top:8px">'+nv.nome+'</h1>'+
       '</div>'+
-      '<div class="wip"><b>Prioridade 1 entregue:</b> as 24 perguntas por categoria estão no ar. O <b>radar 0–5, a prioridade e o mapa completo</b> entram nas próximas etapas (P2/P3). Abaixo, a média bruta (0–3) por categoria, só para conferência:</div>'+
-      '<div class="eixos">'+ CATS.map(function(e,i){ return '<div class="e"><span>'+e+'</span><b>'+m[i].toFixed(2)+'</b></div>'; }).join('') +'</div>'+
+      '<div class="radarwrap">'+radarSVG(nt)+'</div>'+
+      '<div class="eixos">'+ CATS.map(function(e,i){ return '<div class="e'+(i===pi?' pri':'')+'"><span>'+e+(i===pi?' · prioridade':'')+'</span><b>'+nt[i].toFixed(1)+'</b></div>'; }).join('') +'</div>'+
+      '<div class="wip"><b>Prioridade 2 entregue:</b> radar 0–5 e prioridade calculada — <b>'+CATS[pi]+'</b> (a menor nota entre as 5 categorias; IA e automação é transversal e molda as recomendações, mas fica fora da prioridade). O <b>mapa completo</b> (conteúdo da prioridade, resumo das outras, dicas, ferramentas, passo a passo e PDF) entra na P3/P4.</div>'+
       '<div class="next">'+
         '<h3>Seu próximo passo</h3>'+
         '<p>Já anotei seu diagnóstico. Agenda um papo de 1 hora comigo: eu aponto onde o seu negócio perde mais tempo e dinheiro, e o que dá pra resolver primeiro.</p>'+
@@ -242,15 +289,16 @@
 
   function salvar(){
     if(!sb) return;
-    var m = mediasCat();
-    var cats = {}; CATS.forEach(function(e,i){ cats[e]=Math.round(m[i]*100)/100; });
-    var geral = Math.round((m.reduce(function(a,b){return a+b;},0)/6)*100)/100;
+    var nt = notasCat();
+    var pi = prioridadeIdx(nt), ni = nivelIA(nt[5]);
+    var cats = {}; CATS.forEach(function(e,i){ cats[e]=nt[i]; });
+    var geral = Math.round((nt.reduce(function(a,b){return a+b;},0)/6)*10)/10;
     var id='diag-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
     sb.from('leads_formulario').insert({
       id:id, tipo:'diagnostico',
       nome:lead.nome, email:lead.email, telefone:lead.tel||null,
       pontuacao:geral,
-      respostas:{ origem:'diagnostico', src:'diagnostico', versao:'v3', categorias:cats, respostas_idx:ans }
+      respostas:{ origem:'diagnostico', src:'diagnostico', versao:'v3', categorias:cats, prioridade:CATS[pi], nivel:(ni+1), nivel_label:NIVEIS[ni].nome, respostas_idx:ans }
     }).then(function(){}, function(){});
   }
 
