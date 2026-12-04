@@ -376,6 +376,87 @@
     return html;
   }
 
+  // ---- PDF (P4): html2canvas + jsPDF carregados sob demanda ----
+  function loadScript(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+  function ensureLibs(){
+    var p=Promise.resolve();
+    if(!window.html2canvas) p=p.then(function(){ return loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'); });
+    p=p.then(function(){ if(!(window.jspdf&&window.jspdf.jsPDF)) return loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); });
+    return p;
+  }
+  // Documento A4 da marca (navy), reaproveitando os mesmos blocos do resultado
+  function pdfHTML(nt,pi,ni){
+    var nv=NIVEIS[ni];
+    var notas='<div class="eixos" style="margin-top:12px">'+ CATS.map(function(e,i){ return '<div class="e'+(i===pi?' pri':'')+'"><span>'+e+(i===pi?' · prioridade':'')+'</span><b>'+nt[i].toFixed(1)+'</b></div>'; }).join('') +'</div>';
+    var prio='<div class="prio" style="margin-top:22px"><div class="prio-tag">Sua prioridade · a menor nota</div><h2>'+CATS[pi]+'</h2>'+ BLOCOS[pi].map(blocoHTML).join('') +'</div>';
+    var passos='<ol class="passos" style="margin-top:8px">'+ PASSOS.map(function(p){ return '<li>'+p+'</li>'; }).join('') +'</ol>';
+    return ''+
+      '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:16px;margin-bottom:16px">'+
+        '<img src="/assets/logo-bald-dark.svg" alt="Iago Bald" style="height:26px" />'+
+        '<span style="font-family:\'Space Mono\',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FF6701">Mapa de IA da sua empresa</span>'+
+      '</div>'+
+      '<div style="font-family:\'Space Mono\',monospace;font-size:12px;color:#FF6701">Nível '+(ni+1)+' de 4 · IA e automação</div>'+
+      '<h1 style="font-family:Sora,sans-serif;font-weight:800;font-size:30px;margin:4px 0 8px;color:#F4F4F6">'+nv.nome+'</h1>'+
+      '<p style="color:#9599b0;line-height:1.6;margin:0 0 6px">'+nv.txt+'</p>'+
+      '<div style="text-align:center;margin:6px 0 2px">'+radarSVG(nt)+'</div>'+
+      '<h2 class="rsec" style="border-top:none;padding-top:6px;margin:10px 0 10px">Suas notas por categoria</h2>'+ notas +
+      prio +
+      '<h2 class="rsec">As outras categorias</h2><div class="resumos">'+ resumosHTML(nt,pi) +'</div>'+
+      '<h2 class="rsec">Dicas práticas</h2><div class="dicas"><div class="dica"><b>Comece pela prioridade:</b> '+BLOCOS[pi][0].passo+'</div><div class="dica"><b>Um sistema por vez.</b></div><div class="dica"><b>Meça pelo sinal de que funciona.</b></div></div>'+
+      '<h2 class="rsec">Ferramentas úteis</h2><div class="ferrgrid">'+ ferramentasHTML() +'</div>'+
+      '<h2 class="rsec">Por onde começar</h2>'+ passos +
+      '<div style="margin-top:26px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px">'+
+        '<div style="font-family:Sora,sans-serif;font-weight:800;font-size:19px;color:#F4F4F6;margin-bottom:4px">Quer esse mapa rodando no seu negócio?</div>'+
+        '<div style="color:#9599b0;font-size:14px;line-height:1.6">Fale comigo em <b style="color:#FF6701">iagobald.com.br/papo</b> · Instagram <b style="color:#FF6701">@iagobald.ai</b></div>'+
+      '</div>'+
+      '<p style="text-align:center;color:#61647e;font-size:12px;font-style:italic;margin-top:20px">'+MAPA_NAO_E+'</p>';
+  }
+  // apara o canvas no último pixel de conteúdo (evita página final vazia)
+  function trimBottom(canvas, bg){
+    try{
+      var w=canvas.width, h=canvas.height, ctx=canvas.getContext('2d');
+      var data=ctx.getImageData(0,0,w,h).data, last=h-1;
+      for(var y=h-1;y>=0;y--){ var row=y*w*4, found=false;
+        for(var x=0;x<w;x+=8){ var i=row+x*4; if(Math.abs(data[i]-bg[0])>6||Math.abs(data[i+1]-bg[1])>6||Math.abs(data[i+2]-bg[2])>6){ found=true; break; } }
+        if(found){ last=y; break; } }
+      var pad=Math.round(40*(w/800)), nh=Math.min(h, last+pad);
+      if(nh>=h-2) return canvas;
+      var c2=document.createElement('canvas'); c2.width=w; c2.height=nh;
+      c2.getContext('2d').drawImage(canvas,0,0,w,nh,0,0,w,nh); return c2;
+    }catch(e){ return canvas; }
+  }
+  function gerarPDF(){
+    return ensureLibs().then(function(){
+      var nt=notasCat(), pi=prioridadeIdx(nt), ni=nivelIA(nt[5]);
+      var doc=document.createElement('div');
+      doc.style.cssText='position:fixed;left:-99999px;top:0;width:800px;background:#0C0E23;color:#F4F4F6;font-family:Lato,system-ui,sans-serif;padding:46px 42px;box-sizing:border-box';
+      doc.innerHTML=pdfHTML(nt,pi,ni);
+      document.body.appendChild(doc);
+      var imgs=doc.querySelectorAll('img');
+      var imgsReady=Promise.all(Array.prototype.map.call(imgs,function(im){ return im.complete?Promise.resolve():new Promise(function(r){ im.onload=im.onerror=r; }); }));
+      var fontsReady=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+      return Promise.all([imgsReady,fontsReady]).then(function(){
+        return html2canvas(doc,{scale:2,backgroundColor:'#0C0E23',windowWidth:800,logging:false});
+      }).then(function(canvas){
+        if(doc.parentNode) document.body.removeChild(doc);
+        canvas = trimBottom(canvas,[12,14,35]);
+        var jsPDF=window.jspdf.jsPDF, pw=210, ph=297;
+        var pdf=new jsPDF('p','mm','a4');
+        var imgW=pw, imgH=canvas.height*imgW/canvas.width, ox=0;
+        var pages=Math.ceil(imgH/ph);
+        var lastFill=(imgH-(pages-1)*ph)/ph; // o quanto a última página fica cheia (0..1)
+        if(pages>1 && lastFill<0.22){ pages-=1; var sc=(pages*ph)/imgH; imgH=pages*ph; imgW*=sc; ox=(pw-imgW)/2; } // encolhe p/ evitar página final esparsa
+        for(var p=0;p<pages;p++){
+          if(p>0) pdf.addPage();
+          pdf.setFillColor(12,14,35); pdf.rect(0,0,pw,ph,'F'); // navy antes da imagem: sem borda branca
+          pdf.addImage(canvas,'PNG',ox,-p*ph,imgW,imgH,undefined,'FAST');
+        }
+        var slug = lead.nome ? lead.nome.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') : 'bald';
+        pdf.save('mapa-de-ia-'+slug+'.pdf');
+      }).catch(function(e){ if(doc.parentNode) document.body.removeChild(doc); throw e; });
+    });
+  }
+
   function resultado(){
     var nt = notasCat();
     var pi = prioridadeIdx(nt);
@@ -413,7 +494,8 @@
     h += '<a class="refazer" href="#" id="re">↻ refazer o teste</a>';
     app.innerHTML = h;
     document.getElementById("re").onclick = function(e){ e.preventDefault(); idx=-1; ans=new Array(N).fill(null); render(); };
-    var pdf=document.getElementById("pdf"); if(pdf) pdf.onclick=function(){ alert("A exportação em PDF entra na Prioridade 4."); };
+    var pdfb=document.getElementById("pdf");
+    if(pdfb) pdfb.onclick=function(){ var t=pdfb.textContent; pdfb.disabled=true; pdfb.textContent="Gerando PDF…"; gerarPDF().then(function(){ pdfb.disabled=false; pdfb.textContent=t; }).catch(function(){ pdfb.disabled=false; pdfb.textContent=t; alert("Não consegui gerar o PDF agora. Tenta de novo."); }); };
   }
 
   function salvar(){
