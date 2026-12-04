@@ -9,9 +9,9 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Diagnóstico de IA: qual o nível da sua empresa? · Iago Bald</title>
-<meta name="description" content="12 perguntas, 2 minutos, resultado na hora. Descubra o nível de IA e organização da sua empresa e o próximo passo certo pra você." />
+<meta name="description" content="24 perguntas, cerca de 5 minutos, resultado na hora. Descubra o nível de IA e organização da sua empresa por tema e receba o mapa personalizado do próximo passo." />
 <meta property="og:title" content="Diagnóstico de IA: qual o nível da sua empresa?" />
-<meta property="og:description" content="12 perguntas, 2 minutos, resultado na hora. Descubra o nível de IA da sua empresa." />
+<meta property="og:description" content="24 perguntas, cerca de 5 minutos, resultado na hora. O diagnóstico é o mapa da sua empresa." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lato:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet" />
@@ -34,6 +34,7 @@
   .meta{display:flex;align-items:center;justify-content:space-between;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:30px}
   .meta button{background:none;border:none;color:var(--muted);cursor:pointer;font-family:inherit;font-size:11px}
   .meta button:hover{color:var(--bege)}
+  .meta .cat{color:var(--orange)}
 
   .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
   .eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
@@ -41,7 +42,10 @@
   h1 em{font-style:normal;color:var(--orange)}
   .lead{color:var(--muted);font-size:1.08rem;line-height:1.6;margin-top:18px;max-width:46ch}
   .lead b{color:var(--bege)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .cats6{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .cats6 span{font-family:'Space Mono',monospace;font-size:12px;color:var(--orange);border:1px solid rgba(255,103,1,.32);border-radius:999px;padding:7px 13px}
+  .cats6 span b{color:var(--dim);font-weight:400;margin-right:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .chips span{font-family:'Space Mono',monospace;font-size:12px;color:var(--bege);opacity:.85;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
 
   .q{font-family:'Sora';font-weight:700;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.18;letter-spacing:-.01em;margin-bottom:24px}
@@ -66,13 +70,8 @@
   .form input:focus{border-color:rgba(255,103,1,.55)}
   .fine{font-size:12px;color:var(--dim);margin-top:4px}
 
-  /* resultado */
+  /* resultado (placeholder na P1; reconstruído na P2/P3) */
   .res-nivel{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
-  .radarwrap{display:flex;justify-content:center;margin:20px 0 6px}
-  .geral{text-align:center;font-family:'Sora';font-weight:800;font-size:2.4rem;color:var(--orange)}
-  .geral span{font-size:1rem;color:var(--muted);font-weight:400}
-  .diag{color:var(--muted);font-size:1.06rem;line-height:1.65;margin-top:10px}
-  .diag b{color:var(--bege)}
   .eixos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
   .eixos .e{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px}
   .eixos .e b{font-family:'Sora';font-weight:700;color:var(--orange);font-variant-numeric:tabular-nums}
@@ -82,6 +81,8 @@
   .cta-row{display:flex;flex-direction:column;gap:10px}
   .refazer{display:block;text-align:center;margin-top:22px;font-family:'Space Mono',monospace;font-size:12px;color:var(--dim)}
   .refazer:hover{color:var(--orange)}
+  .wip{border:1px dashed rgba(255,103,1,.4);border-radius:14px;padding:18px 20px;background:rgba(255,103,1,.04);color:var(--muted);font-size:14px;line-height:1.6;margin-top:18px}
+  .wip b{color:var(--bege)}
 
   @media(min-width:640px){.cta-row{flex-direction:row}.cta-row .btn{flex:1}}
 </style>
@@ -97,34 +98,46 @@
   var KEY='sb_publishable_-NZo96CyCR32RBLum8mEag_Z9yJ0SKX';
   var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPA,KEY) : null;
 
-  var EIXOS = ["Uso de IA","Automação","Dados","Conteúdo","Atendimento","Gestão"];
-  // 12 perguntas, 2 por eixo (na ordem dos eixos). Opções valem 0/3/6/10.
+  // v3: 6 categorias, 4 perguntas cada (24). Ordem fixa.
+  var CATS = ["Financeiro","Dados","Processos","Conteúdo","Gestão","IA e automação"];
+  // Cada pergunta: c = índice da categoria, t = enunciado, o = [A,B,C,D]. Valor = índice (A=0,B=1,C=2,D=3).
   var Q = [
-    {e:0,t:"Hoje, como a IA entra no seu dia a dia?",o:[["Quase não uso",0],["Uso o ChatGPT pra uma coisa ou outra",3],["Uso todo dia, pra várias tarefas",6],["Tenho IA fazendo trabalho sozinha pra mim",10]]},
-    {e:0,t:"E a sua equipe, usa IA?",o:[["Só eu, de vez em quando",0],["Alguns usam por conta própria",3],["O time usa no trabalho do dia a dia",6],["Temos IA no fluxo da empresa, não só nas pessoas",10]]},
-    {e:1,t:"Quantos processos rodam sem alguém empurrar na mão?",o:[["Nenhum, é tudo manual",0],["Um ou outro",3],["Vários já automatizados",6],["O essencial roda sozinho e me avisa",10]]},
-    {e:1,t:"Tarefa repetitiva (orçamento, cobrança, lembrete)…",o:[["Faço na mão toda vez",0],["Tenho um modelo pronto que eu copio",3],["Alguma coisa já dispara sozinha",6],["O sistema faz e eu só aprovo",10]]},
-    {e:2,t:"Pra saber quanto você vendeu esse mês, você…",o:[["Pergunta pra alguém / não sei de cabeça",0],["Abre uma planilha e soma",3],["Tem uma planilha que já mostra",6],["Abre um painel e vê na hora",10]]},
-    {e:2,t:"A informação do negócio (clientes, vendas, caixa) está…",o:[["Na minha cabeça e em vários lugares",0],["Em planilhas espalhadas",3],["Organizada num lugar só",6],["Num sistema que conecta tudo",10]]},
-    {e:3,t:"Seu conteúdo (posts, newsletter, proposta) sai…",o:[["Quase não produzo",0],["Na correria, quando dá",3],["Com um processo, mas me toma tempo",6],["Com ajuda de IA, rápido e no meu tom",10]]},
-    {e:3,t:"Pra atrair cliente novo você depende de…",o:[["Indicação e sorte",0],["Postar de vez em quando",3],["Uma presença constante",6],["Um funil que gera lead sozinho",10]]},
-    {e:4,t:"Um lead te chama no WhatsApp fora do horário. O que acontece?",o:[["Fica esperando eu ver",0],["Alguém responde quando dá",3],["Tenho mensagem/fluxo pronto",6],["Um agente responde e qualifica sozinho",10]]},
-    {e:4,t:"O follow-up de quem não fechou…",o:[["Acabo esquecendo",0],["Lembro de alguns",3],["Anoto pra não perder",6],["O sistema me avisa quem esfriou",10]]},
-    {e:5,t:"Se você sumir por 15 dias, a empresa…",o:[["Para, eu sou o sistema dela",0],["Trava em várias coisas",3],["Anda com esforço do time",6],["Roda tranquila sem mim",10]]},
-    {e:5,t:"Pra decidir (preço, contratar, investir) você olha…",o:[["O que dá na cabeça",0],["Pergunto pro time",3],["Minhas planilhas",6],["Os números num painel e decido",10]]},
+    {c:0,t:"Pra saber quanto você vendeu esse mês, você…",o:["Pergunta pra alguém / não sei de cabeça","Abre uma planilha e soma","Tem uma planilha que já mostra","Abre um painel e vê na hora"]},
+    {c:0,t:"E a cobrança de quem está atrasado…",o:["Depende de eu lembrar","Tenho uma lista que reviso de vez em quando","Tenho uma lista sempre atualizada e cobro no dia seguinte","O sistema cobra sozinho no dia seguinte e me avisa"]},
+    {c:0,t:"Você sabe quanto a empresa lucrou no mês passado?",o:["Não sei","Sei mais ou menos","Sei, com planilha","Sei na hora, no painel"]},
+    {c:0,t:"Quando surge um gasto inesperado…",o:["Tira do caixa e pronto","Uso o que sobrou do mês","Tenho uma reserva e sei o quanto","Tenho reserva e fluxo previsto"]},
+
+    {c:1,t:"A informação do negócio (clientes, vendas, caixa) está…",o:["Na minha cabeça e em vários lugares","Em planilhas espalhadas","Organizada num lugar só","Num sistema que conecta tudo"]},
+    {c:1,t:"Quando você precisa de um dado de um cliente…",o:["Procuro na cabeça ou no WhatsApp","Procuro numa planilha","Abro o cadastro dele num lugar só","Abro o sistema e vejo tudo dele"]},
+    {c:1,t:"Para decidir (preço, contratação, investimento), você usa…",o:["Intuição","O que lembro do mês","Os números que levanto na hora","Um painel com os números sempre atualizados"]},
+    {c:1,t:"Se você ficar sem o celular por um dia, a empresa…",o:["Para, porque tudo está comigo","Anda devagar, com ajuda de alguém","Anda, porque a informação está num lugar só","Anda sozinha, porque o sistema tem tudo"]},
+
+    {c:2,t:"Quantos processos rodam sem alguém empurrar na mão?",o:["Nenhum, é tudo manual","Um ou outro","Vários já automatizados","O essencial roda sozinho e me avisa"]},
+    {c:2,t:"Tarefa repetitiva (orçamento, cobrança, lembrete)…",o:["Faço na mão toda vez","Tenho um modelo pronto que eu copio","Alguma coisa já dispara sozinha","O sistema faz e eu só aprovo"]},
+    {c:2,t:"A confirmação do atendimento…",o:["Não confirmo, torço para aparecerem","Confirmo na mão, na hora","Confirmo no dia anterior com mensagem pronta","O sistema confirma sozinho no dia anterior"]},
+    {c:2,t:"As perguntas que se repetem (preço, horário, como funciona)…",o:["Respondo na mão toda vez","Tenho algumas respostas prontas","Tenho resposta pronta para as principais","O sistema responde e eu só entro na exceção"]},
+
+    {c:3,t:"Seu conteúdo (posts, newsletter, proposta) sai…",o:["Quase não produzo","Na correria, quando dá","Com um processo, mas me toma tempo","Com ajuda de IA, rápido e no meu tom"]},
+    {c:3,t:"Pra atrair cliente novo você depende de…",o:["Indicação e sorte","Postar de vez em quando","Uma presença constante","Um funil que gera lead sozinho"]},
+    {c:3,t:"A ideia de conteúdo…",o:["Fica na cabeça","Anoto quando lembro","Tenho uma lista de ideias","Tenho um processo (ideia → rascunho → aprovação → post)"]},
+    {c:3,t:"A proposta para um cliente novo…",o:["Faço do zero toda vez","Copio uma antiga e ajusto","Tenho um modelo pronto","O sistema monta e eu só reviso"]},
+
+    {c:4,t:"Na sexta, você sabe o que vai ajustar na próxima segunda?",o:["Não reviso a semana","Penso sobre isso de vez em quando","Reviso a semana e anoto um ajuste","Reviso com os números reunidos e já sei o que mudar"]},
+    {c:4,t:"Quando o mês vem ruim, você…",o:["Só percebo quando ele acabou","Sei que foi ruim, não sei por quê","Sei o que travou, mas não o que mudar","Sei qual processo falhou e o que ajustar"]},
+    {c:4,t:"O seu tempo na semana…",o:["Apago incêndio o dia todo","Tenho uma rotina, mas o urgente vence","Tenho blocos fixos para o importante","Tenho rotina e o sistema segura o urgente"]},
+    {c:4,t:"Se você tirar uma semana de férias, a empresa…",o:["Para","Anda devagar, com muito contato meu","Anda, com alguém cobrindo","Anda sozinha, porque o sistema segura"]},
+
+    {c:5,t:"Hoje, como a IA entra no seu dia a dia?",o:["Quase não uso","Uso o ChatGPT pra uma coisa ou outra","Uso todo dia, pra várias tarefas","Tenho IA fazendo trabalho sozinha pra mim"]},
+    {c:5,t:"E a sua equipe, usa IA?",o:["Só eu, de vez em quando","Alguns usam por conta própria","O time usa no trabalho do dia a dia","Temos IA no fluxo da empresa, não só nas pessoas"]},
+    {c:5,t:"Para decidir, a IA…",o:["Não uso","Uso para pesquisar","Uso para analisar números e opções","A IA me traz a análise e eu decido"]},
+    {c:5,t:"Hoje, o que a IA faz sozinha por você?",o:["Nada","Uma tarefa ou outra","Várias tarefas do dia a dia","Partes inteiras do processo, e eu só aprovo"]}
   ];
   var LETRAS = ["A","B","C","D"];
-
-  var NIVEIS = [
-    {max:3.0, nome:"Tudo na mão", txt:"Sua empresa depende de você pra quase tudo, e a informação mora na sua cabeça. A boa notícia: é exatamente aqui que organizar dá o <b>maior salto</b>. O primeiro passo não é IA, é tirar o negócio da sua cabeça e botar num lugar só."},
-    {max:5.5, nome:"Começando", txt:"Você já usa IA pra tarefas soltas, mas ainda não virou sistema. O próximo passo é <b>organizar o que está espalhado</b> antes de automatizar. IA em cima de bagunça só acelera a bagunça."},
-    {max:7.5, nome:"Organizado", txt:"Você tem processo e já enxerga o negócio. Falta colocar a <b>IA pra trabalhar sozinha</b> nos pontos certos: atendimento, proposta, follow-up, conteúdo."},
-    {max:10.1, nome:"Alavancado", txt:"Você já tem sistema rodando e enxerga tudo. O jogo agora é <b>escalar e aprofundar</b>: agentes e automação no que ainda sobra de manual."},
-  ];
+  var N = Q.length; // 24
 
   var app = document.getElementById("app");
-  var idx = -1;              // -1 intro · 0..11 perguntas · 12 captura · 13 resultado
-  var ans = new Array(12).fill(null);
+  var idx = -1;                 // -1 intro · 0..23 perguntas · 24 captura · 25 resultado
+  var ans = new Array(N).fill(null);
   var lead = {nome:"",email:"",tel:""};
 
   function topo(){ return '<div class="top"><img src="/assets/logo-bald-dark.svg" alt="Iago Bald" /><span class="eye">Diagnóstico de IA</span></div>'; }
@@ -132,8 +145,8 @@
   function render(){
     window.scrollTo(0,0);
     if(idx===-1) return intro();
-    if(idx>=0 && idx<12) return pergunta();
-    if(idx===12) return captura();
+    if(idx>=0 && idx<N) return pergunta();
+    if(idx===N) return captura();
     return resultado();
   }
 
@@ -142,8 +155,9 @@
       '<div class="mid">'+
         '<div class="eyebrow">Diagnóstico gratuito</div>'+
         '<h1>Qual é o nível de <em>IA</em> da sua empresa?</h1>'+
-        '<p class="lead"><b>Quase todo dono acha que está mais avançado do que está.</b> São 12 perguntas rápidas pra descobrir onde você está de verdade, e qual o próximo passo certo pro seu momento.</p>'+
-        '<div class="chips"><span>12 perguntas</span><span>2 minutos</span><span>Resultado na hora</span></div>'+
+        '<p class="lead"><b>Quase todo dono acha que está mais avançado do que está.</b> São 24 perguntas rápidas que medem o seu negócio por tema e montam um mapa personalizado, com o próximo passo certo pro seu momento.</p>'+
+        '<div class="cats6">'+ CATS.map(function(c,i){ return '<span><b>'+(i+1)+'</b>'+c+'</span>'; }).join('') +'</div>'+
+        '<div class="chips"><span>24 perguntas</span><span>cerca de 5 minutos</span><span>resultado na hora</span></div>'+
         '<div style="margin-top:34px"><button class="btn" id="go">Começar o diagnóstico →</button></div>'+
       '</div>';
     document.getElementById("go").onclick = function(){ idx=0; render(); };
@@ -151,15 +165,15 @@
 
   function pergunta(){
     var q = Q[idx];
-    var pct = Math.round((idx/12)*100);
+    var pct = Math.round((idx/N)*100);
     app.innerHTML = topo() +
       '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-      '<div class="meta"><button id="back">'+(idx>0?'← voltar':'')+'</button><span>Pergunta '+(idx+1)+' de 12 · '+EIXOS[q.e]+'</span></div>'+
+      '<div class="meta"><button id="back">'+(idx>0?'← voltar':'')+'</button><span>Pergunta '+(idx+1)+' de '+N+' · <span class="cat">'+CATS[q.c]+'</span></span></div>'+
       '<div class="mid">'+
         '<div class="q">'+q.t+'</div>'+
-        '<div class="opts">'+ q.o.map(function(op,i){
+        '<div class="opts">'+ q.o.map(function(txt,i){
           var sel = ans[idx]===i ? ' sel':'';
-          return '<button class="opt'+sel+'" data-i="'+i+'"><span class="k">'+LETRAS[i]+'</span><span>'+op[0]+'</span></button>';
+          return '<button class="opt'+sel+'" data-i="'+i+'"><span class="k">'+LETRAS[i]+'</span><span>'+txt+'</span></button>';
         }).join('') +'</div>'+
       '</div>';
     document.getElementById("back").onclick = function(){ if(idx>0){ idx--; render(); } };
@@ -173,9 +187,9 @@
       '<div class="bar"><i style="width:100%"></i></div>'+
       '<div class="meta"><button id="back">← voltar</button><span>Última etapa</span></div>'+
       '<div class="mid">'+
-        '<div class="eyebrow">Seu diagnóstico está pronto</div>'+
+        '<div class="eyebrow">Seu mapa está pronto</div>'+
         '<h1>Pra onde eu mando o <em>resultado</em>?</h1>'+
-        '<p class="lead">Seu radar completo + o próximo passo. Sem spam, sem lista de e-mails. Só o Iago.</p>'+
+        '<p class="lead">Seu radar completo + o mapa do próximo passo. Sem spam, sem lista de e-mails. Só o Iago.</p>'+
         '<form class="form" id="f" novalidate>'+
           '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />'+
           '<input id="nome" type="text" placeholder="Seu nome" required />'+
@@ -185,60 +199,35 @@
           '<p class="fine" id="erro"></p>'+
         '</form>'+
       '</div>';
-    document.getElementById("back").onclick = function(){ idx=11; render(); };
+    document.getElementById("back").onclick = function(){ idx=N-1; render(); };
     document.getElementById("f").addEventListener("submit", function(e){
       e.preventDefault();
-      if(document.querySelector('[name="website"]').value) { idx=13; render(); return; }
+      if(document.querySelector('[name="website"]').value) { idx=N+1; render(); return; }
       lead.nome = document.getElementById("nome").value.trim();
       lead.email = document.getElementById("email").value.trim();
       lead.tel = document.getElementById("tel").value.trim();
       if(!lead.nome || lead.email.indexOf("@")<1){ document.getElementById("erro").textContent = "Preenche o nome e um e-mail válido."; return; }
       salvar();
-      idx=13; render();
+      idx=N+1; render();
     });
   }
 
-  function scores(){
-    var s = [0,0,0,0,0,0], c = [0,0,0,0,0,0];
-    for(var i=0;i<12;i++){ var q=Q[i]; var v=(ans[i]!=null)?q.o[ans[i]][1]:0; s[q.e]+=v; c[q.e]++; }
-    return s.map(function(x,i){ return Math.round((x/(c[i]||1))*10)/10; });
-  }
-  function nivelDe(geral){ for(var i=0;i<NIVEIS.length;i++){ if(geral<NIVEIS[i].max) return i; } return 3; }
-
-  function radarSVG(sc){
-    var S=300, cx=S/2, cy=S/2, R=108, n=6;
-    function pt(i,r){ var a=(-90+i*60)*Math.PI/180; return [cx+Math.cos(a)*r, cy+Math.sin(a)*r]; }
-    var g='';
-    [0.25,0.5,0.75,1].forEach(function(k){
-      var pts=[]; for(var i=0;i<n;i++){ pts.push(pt(i,R*k).map(Math.round).join(",")); }
-      g+='<polygon points="'+pts.join(" ")+'" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>';
-    });
-    for(var i=0;i<n;i++){ var p=pt(i,R); g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+Math.round(p[0])+'" y2="'+Math.round(p[1])+'" stroke="rgba(255,255,255,0.08)"/>'; }
-    var dp=[]; for(var i=0;i<n;i++){ dp.push(pt(i,R*(sc[i]/10)).map(Math.round).join(",")); }
-    g+='<polygon points="'+dp.join(" ")+'" fill="rgba(255,103,1,0.22)" stroke="#FF6701" stroke-width="2.5" stroke-linejoin="round"/>';
-    for(var i=0;i<n;i++){ var p=pt(i,R*(sc[i]/10)); g+='<circle cx="'+Math.round(p[0])+'" cy="'+Math.round(p[1])+'" r="3.5" fill="#FF6701"/>'; }
-    var labels='';
-    for(var i=0;i<n;i++){ var p=pt(i,R+22); var anchor=(Math.abs(p[0]-cx)<6)?"middle":(p[0]>cx?"start":"end");
-      labels+='<text x="'+Math.round(p[0])+'" y="'+Math.round(p[1]+4)+'" fill="#9599b0" font-family="Space Mono, monospace" font-size="11" text-anchor="'+anchor+'">'+EIXOS[i]+'</text>'; }
-    return '<svg viewBox="-55 0 390 300" width="100%" style="max-width:380px">'+g+labels+'</svg>';
+  // média 0–3 por categoria (base; conversão p/ 0–5 e radar entram na Prioridade 2)
+  function mediasCat(){
+    var s=[0,0,0,0,0,0], c=[0,0,0,0,0,0];
+    for(var i=0;i<N;i++){ var q=Q[i]; var v=(ans[i]!=null)?ans[i]:0; s[q.c]+=v; c[q.c]++; }
+    return s.map(function(x,i){ return x/(c[i]||1); });
   }
 
   function resultado(){
-    var sc = scores();
-    var geral = Math.round((sc.reduce(function(a,b){return a+b;},0)/6)*10)/10;
-    var ni = nivelDe(geral), nv = NIVEIS[ni];
-    /* WhatsApp desativado — fluxo agora é agendar um papo em /papo. Mantido pra reuso futuro:
-    var wa = 'https://wa.me/5571999960809?text=' + encodeURIComponent('Oi Iago! Fiz o diagnóstico de IA e deu nível ' + (ni+1) + ' (' + nv.nome + '), nota ' + geral.toFixed(1) + '/10. Quero conversar sobre o próximo passo.');
-    */
+    var m = mediasCat();
     app.innerHTML = topo() +
       '<div style="text-align:center">'+
-        '<div class="res-nivel">Nível '+(ni+1)+' de 4</div>'+
-        '<h1 style="margin-top:8px">'+nv.nome+'</h1>'+
+        '<div class="res-nivel">24 respostas coletadas</div>'+
+        '<h1 style="margin-top:8px">Seu mapa está sendo montado</h1>'+
       '</div>'+
-      '<div class="radarwrap">'+radarSVG(sc)+'</div>'+
-      '<div class="geral">'+geral.toFixed(1)+'<span> / 10 no geral</span></div>'+
-      '<p class="diag">'+nv.txt+'</p>'+
-      '<div class="eixos">'+ EIXOS.map(function(e,i){ return '<div class="e"><span>'+e+'</span><b>'+sc[i].toFixed(1)+'</b></div>'; }).join('') +'</div>'+
+      '<div class="wip"><b>Prioridade 1 entregue:</b> as 24 perguntas por categoria estão no ar. O <b>radar 0–5, a prioridade e o mapa completo</b> entram nas próximas etapas (P2/P3). Abaixo, a média bruta (0–3) por categoria, só para conferência:</div>'+
+      '<div class="eixos">'+ CATS.map(function(e,i){ return '<div class="e"><span>'+e+'</span><b>'+m[i].toFixed(2)+'</b></div>'; }).join('') +'</div>'+
       '<div class="next">'+
         '<h3>Seu próximo passo</h3>'+
         '<p>Já anotei seu diagnóstico. Agenda um papo de 1 hora comigo: eu aponto onde o seu negócio perde mais tempo e dinheiro, e o que dá pra resolver primeiro.</p>'+
@@ -248,21 +237,20 @@
         '</div>'+
       '</div>'+
       '<a class="refazer" href="#" id="re">↻ refazer o teste</a>';
-    document.getElementById("re").onclick = function(e){ e.preventDefault(); idx=-1; ans=new Array(12).fill(null); render(); };
+    document.getElementById("re").onclick = function(e){ e.preventDefault(); idx=-1; ans=new Array(N).fill(null); render(); };
   }
 
   function salvar(){
     if(!sb) return;
-    var sc = scores();
-    var geral = Math.round((sc.reduce(function(a,b){return a+b;},0)/6)*10)/10;
-    var ni = nivelDe(geral);
-    var eixos = {}; EIXOS.forEach(function(e,i){ eixos[e]=sc[i]; });
+    var m = mediasCat();
+    var cats = {}; CATS.forEach(function(e,i){ cats[e]=Math.round(m[i]*100)/100; });
+    var geral = Math.round((m.reduce(function(a,b){return a+b;},0)/6)*100)/100;
     var id='diag-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
     sb.from('leads_formulario').insert({
       id:id, tipo:'diagnostico',
       nome:lead.nome, email:lead.email, telefone:lead.tel||null,
       pontuacao:geral,
-      respostas:{ origem:'diagnostico', src:'diagnostico', nivel:(ni+1), nivel_label:NIVEIS[ni].nome, eixos:eixos }
+      respostas:{ origem:'diagnostico', src:'diagnostico', versao:'v3', categorias:cats, respostas_idx:ans }
     }).then(function(){}, function(){});
   }
 
