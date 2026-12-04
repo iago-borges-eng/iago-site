@@ -40,107 +40,91 @@
     <div class="rule"></div>
   </section>
 
-  <!-- ==================== REGIÃO 1 — GUIAS POR FERRAMENTA ==================== -->
+  <!-- ==================== REGIÃO 1 — GUIAS POR FERRAMENTA (ABAS) ==================== -->
   <section class="wrap">
     <div class="eyebrow">Guias por ferramenta</div>
     <h2 class="sec-h">Escolha a ferramenta e siga o caminho.</h2>
-    <p class="lead">Cada trilha é um caminho ordenado: comece pelo primeiro guia e vá subindo. Quer só um prompt rápido? Pula pra <a class="inlink" href="#dicas">biblioteca de dicas</a> embaixo.</p>
 
-    <div class="themes">
+    <div class="tabs" id="tooltabs" role="tablist" aria-label="Ferramentas">
+      <button class="tab active" data-tab="muse" role="tab" aria-selected="true">Muse</button>
+      <button class="tab" data-tab="claude" role="tab" aria-selected="false">Claude</button>
+      <button class="tab" data-tab="lovable" role="tab" aria-selected="false">Lovable</button>
+      <button class="tab" data-tab="chatgpt" role="tab" aria-selected="false">ChatGPT</button>
+      <button class="tab" data-tab="gemini" role="tab" aria-selected="false">Gemini</button>
+    </div>
 
-      <!-- 01 · MUSE -->
-      <div class="theme-block" id="t-muse">
-        <div class="theme-head">
-          <div class="theme-name"><span class="theme-badge">01</span>Muse</div>
-          <p class="theme-for">O agente pessoal de IA da Meta que executa a rotina dentro das suas contas e só age com a sua aprovação — para quem toca empresa pequena e quer delegar o trabalho manual sem perder o controle.</p>
-        </div>
+    <div class="tabpanels">
+
+      <!-- MUSE -->
+      <div class="tabpanel active" data-panel="muse">
+        <p class="theme-for">O agente pessoal de IA da Meta que executa a rotina dentro das suas contas e só age com a sua aprovação — para quem toca empresa pequena e quer delegar o trabalho manual sem perder o controle.</p>
         <div class="tut-list">
           <div class="tut-card is-soon">
             <div class="tc-meta"><span>PASSO 1</span><span>PRA COMEÇAR</span><span class="tc-soon">EM BREVE</span></div>
             <h3>Sua primeira semana com o Muse</h3>
-            <p>Checklist de 7 dias pra sair do zero e botar o Muse pra rodar na sua rotina.</p>
             <span class="go go-soon">Em breve</span>
           </div>
           <div class="tut-card is-soon">
             <div class="tc-meta"><span>PASSO 2</span><span>PRA QUEM JÁ USA</span><span class="tc-soon">EM BREVE</span></div>
             <h3>10 tarefas para delegar ao Muse hoje</h3>
-            <p>As primeiras tarefas que vale a pena tirar da sua mão agora mesmo.</p>
             <span class="go go-soon">Em breve</span>
           </div>
           <div class="tut-card is-soon">
             <div class="tc-meta"><span>PASSO 3</span><span>CRIADORES E SOCIAL MEDIAS</span><span class="tc-soon">EM BREVE</span></div>
             <h3>Muse para quem vive de Instagram</h3>
-            <p>Como quem vive de Instagram usa o Muse no dia a dia.</p>
             <span class="go go-soon">Em breve</span>
           </div>
         </div>
       </div>
 
-      <!-- 02 · CLAUDE -->
-      <div class="theme-block" id="t-claude">
-        <div class="theme-head">
-          <div class="theme-name"><span class="theme-badge">02</span>Claude</div>
-          <p class="theme-for">Pra quem quer criar algo do zero conversando em português — de um site e uma página de links até um sistema de verdade, com banco de dados.</p>
-        </div>
+      <!-- CLAUDE -->
+      <div class="tabpanel" data-panel="claude">
+        <p class="theme-for">Pra quem quer criar algo do zero conversando em português — de um site e uma página de links até um sistema de verdade, com banco de dados.</p>
         <div class="tut-list">
           <a class="tut-card" href="/recursos/site-linktree-do-zero">
             <div class="tc-meta"><span>PARA INICIANTES</span><span>⏱ ~25 MIN</span><span>R$ 0</span></div>
             <h3>Site + Linktree com o Claude</h3>
-            <p>Crie um site e uma página de links usando o Claude e publique de graça — do zero absoluto, sem programar.</p>
             <span class="go">Começar →</span>
           </a>
           <a class="tut-card" href="/recursos/sistema-no-claude">
             <div class="tc-meta"><span>PARA INICIANTES</span><span>⏱ ~1H</span><span>PLANO PAGO</span></div>
             <h3>Sistema da tua empresa com o Claude</h3>
-            <p>Crie um sistema de verdade — com banco de dados e IA dentro — só conversando com o Claude, em português. Exemplo: controle de clientes e vendas.</p>
             <span class="go">Começar →</span>
           </a>
         </div>
       </div>
 
-      <!-- 03 · LOVABLE -->
-      <div class="theme-block" id="t-lovable">
-        <div class="theme-head">
-          <div class="theme-name"><span class="theme-badge">03</span>Lovable</div>
-          <p class="theme-for">Pra quem quer montar um sistema no navegador — com telas, banco de dados e login — descrevendo o que precisa pra IA.</p>
-        </div>
+      <!-- LOVABLE -->
+      <div class="tabpanel" data-panel="lovable">
+        <p class="theme-for">Pra quem quer montar um sistema no navegador — com telas, banco de dados e login — descrevendo o que precisa pra IA.</p>
         <div class="tut-list">
           <a class="tut-card" href="/recursos/sistema-no-lovable">
             <div class="tc-meta"><span>PARA INICIANTES</span><span>⏱ ~30 MIN</span><span>R$ 0</span></div>
             <h3>Sistema no Lovable</h3>
-            <p>Monte um sistema de verdade — com telas, banco de dados e login — conversando com a IA no Lovable. Exemplo: gestão de uma loja de roupas.</p>
             <span class="go">Começar →</span>
           </a>
         </div>
       </div>
 
-      <!-- 04 · CHATGPT -->
-      <div class="theme-block" id="t-chatgpt">
-        <div class="theme-head">
-          <div class="theme-name"><span class="theme-badge">04</span>ChatGPT</div>
-          <p class="theme-for">Pra resolver o dia a dia — escrever, responder cliente, organizar ideia e entender número.</p>
-        </div>
+      <!-- CHATGPT -->
+      <div class="tabpanel" data-panel="chatgpt">
+        <p class="theme-for">Pra resolver o dia a dia — escrever, responder cliente, organizar ideia e entender número.</p>
         <div class="tut-list">
           <a class="tut-card is-bridge" href="#dicas" data-tool="ChatGPT">
             <div class="tc-meta"><span>GUIA COMPLETO</span><span class="tc-soon">CHEGANDO</span></div>
             <h3>Guia completo chegando</h3>
-            <p>Por ora, veja as dicas de ChatGPT prontas pra copiar.</p>
             <span class="go">Ver dicas de ChatGPT →</span>
           </a>
         </div>
       </div>
 
-      <!-- 05 · GEMINI -->
-      <div class="theme-block" id="t-gemini">
-        <div class="theme-head">
-          <div class="theme-name"><span class="theme-badge">05</span>Gemini</div>
-          <p class="theme-for">A IA do Google pra imagem, planilha e e-mail — direto no que você já usa.</p>
-        </div>
+      <!-- GEMINI -->
+      <div class="tabpanel" data-panel="gemini">
+        <p class="theme-for">A IA do Google pra imagem, planilha e e-mail — direto no que você já usa.</p>
         <div class="tut-list">
           <a class="tut-card is-bridge" href="#dicas" data-tool="Gemini">
             <div class="tc-meta"><span>GUIA COMPLETO</span><span class="tc-soon">CHEGANDO</span></div>
             <h3>Guia completo chegando</h3>
-            <p>Por ora, veja as dicas de Gemini prontas pra copiar.</p>
             <span class="go">Ver dicas de Gemini →</span>
           </a>
         </div>
@@ -154,10 +138,11 @@
     <div class="rule"></div>
     <div class="eyebrow">Dicas &amp; prompts</div>
     <h2 class="dicas-h">IA na prática pro seu negócio.</h2>
-    <p class="lead">Dicas diretas com <b>prompt pronto pra copiar</b> e a ferramenta certa. Escolha a área. Tudo que você precisa pra começar hoje, sem equipe técnica.</p>
+    <p class="lead">Prompt pronto pra copiar. Escolha a área.</p>
     <div id="toolbanner" class="toolbanner" hidden></div>
     <div class="rchips" id="rchips"></div>
     <div class="rgrid" id="rgrid"><p class="rload">Carregando dicas…</p></div>
+    <div class="rmore" id="rmore"></div>
 
     <div class="rcta">
       <h3>Quer uma dessas funcionando no seu negócio?</h3>
@@ -169,16 +154,16 @@
 </main>
 
 <style>
-  /* Região 1 — guias por ferramenta */
-  .sec-h{font-family:'Sora';font-weight:800;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.12;margin:0 0 12px}
-  .inlink{color:var(--orange);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-  .inlink:hover{border-color:var(--orange)}
-  .themes{display:flex;flex-direction:column;gap:38px;margin:30px 0 8px}
-  .theme-block{}
-  .theme-head{margin:0 0 16px}
-  .theme-name{font-family:'Sora';font-weight:700;font-size:1.5rem;color:var(--bege);display:flex;align-items:center;gap:14px;line-height:1}
-  .theme-badge{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;color:var(--orange);border:1px solid var(--line);border-radius:8px;padding:5px 9px;line-height:1;flex-shrink:0}
-  .theme-for{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:72ch;margin:10px 0 0}
+  /* Região 1 — abas por ferramenta */
+  .sec-h{font-family:'Sora';font-weight:800;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.12;margin:0 0 20px}
+  .tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:0 0 26px}
+  .tab{font-family:'Space Mono',monospace;font-size:13.5px;letter-spacing:.02em;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;padding:11px 16px;margin-bottom:-1px;cursor:pointer;transition:color .18s,border-color .18s}
+  .tab:hover{color:var(--bege)}
+  .tab.active{color:var(--orange);border-bottom-color:var(--orange)}
+  .tabpanel{display:none;animation:fadein .2s ease}
+  .tabpanel.active{display:block}
+  @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .theme-for{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:72ch;margin:0 0 18px}
   /* card "em breve" */
   .tut-card.is-soon{cursor:default;opacity:.92}
   .tut-card.is-soon:hover{transform:none;border-color:var(--line);background:var(--card-bg)}
@@ -211,6 +196,9 @@
   .rprompt .rcopy:hover{background:var(--orange);color:#160a02}
   .rload{color:var(--muted);font-family:'Space Mono',monospace;font-size:13px}
   .rcard.rhot{outline:2px solid var(--orange);outline-offset:2px;box-shadow:0 0 0 5px rgba(255,103,1,.14)}
+  .rmore{display:flex;justify-content:center;margin:26px 0 0}
+  .rmore-btn{font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:.04em;color:var(--bege);background:transparent;border:1px solid var(--line);border-radius:999px;padding:11px 22px;cursor:pointer;transition:.18s}
+  .rmore-btn:hover{color:var(--orange);border-color:var(--orange)}
   .rcta{margin:40px 0 8px;border:1px solid var(--line);border-radius:18px;padding:34px 28px;text-align:center;background:rgba(255,103,1,.04)}
   .rcta h3{font-family:'Sora';font-weight:800;font-size:clamp(1.3rem,3.5vw,1.7rem);margin:0 0 10px}
   .rcta p{color:var(--muted);font-size:15px;line-height:1.6;max-width:560px;margin:0 auto 22px}
@@ -225,12 +213,26 @@
   </div>
 </footer>
 <script src="/assets/site.js"></script>
+<script>
+// Abas das trilhas (Região 1)
+(function(){
+  var tabs = document.querySelectorAll('#tooltabs .tab');
+  var panels = document.querySelectorAll('.tabpanels .tabpanel');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.toggle('active', x===t); x.setAttribute('aria-selected', x===t?'true':'false'); });
+      panels.forEach(function(p){ p.classList.toggle('active', p.dataset.panel===t.dataset.tab); });
+    });
+  });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   var sb = supabase.createClient('https://rgunvvbtqeugzzxfnvhi.supabase.co','sb_publishable_-NZo96CyCR32RBLum8mEag_Z9yJ0SKX');
-  var grid = document.getElementById('rgrid'), chips = document.getElementById('rchips'), banner = document.getElementById('toolbanner');
-  var all = [], filtro = 'Todas', filtroTool = null;
+  var grid = document.getElementById('rgrid'), chips = document.getElementById('rchips'), banner = document.getElementById('toolbanner'), more = document.getElementById('rmore');
+  var PAGE = 12;
+  var all = [], filtro = 'Todas', filtroTool = null, shown = PAGE;
   // ordem fixa dos chips de área (o resto entra no fim, na ordem dos dados)
   var CATS_ORDER = ['Marketing & Conteúdo','Comercial & Atendimento','Financeiro & Gestão','Operações & Produtividade','Por Nicho','Ferramentas'];
   var esc = function(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); };
@@ -256,7 +258,15 @@
     var list = all.filter(function(r){
       return (filtro==='Todas' || r.categoria===filtro) && matchesTool(r);
     });
-    grid.innerHTML = list.map(card).join('') || '<p class="rload">Nada aqui com esse filtro.</p>';
+    var pageList = list.slice(0, shown);
+    grid.innerHTML = pageList.map(card).join('') || '<p class="rload">Nada aqui com esse filtro.</p>';
+    var rest = list.length - pageList.length;
+    if(rest > 0){
+      more.innerHTML = '<button class="rmore-btn" type="button">Ver mais ('+rest+' restantes)</button>';
+      more.querySelector('.rmore-btn').onclick = function(){ shown = list.length; render(); };
+    } else {
+      more.innerHTML = '';
+    }
   }
   function updateBanner(){
     if(filtroTool){
@@ -268,7 +278,7 @@
     }
   }
   function setTool(tool){
-    filtroTool = tool;
+    filtroTool = tool; shown = PAGE;
     if(tool){ filtro = 'Todas'; chips.querySelectorAll('.rchip').forEach(function(x){x.classList.toggle('active', x.dataset.c==='Todas');}); }
     updateBanner(); render();
   }
@@ -278,7 +288,7 @@
       .concat(present.filter(function(c){return CATS_ORDER.indexOf(c)===-1;}));
     var cats = ['Todas'].concat(ordered);
     chips.innerHTML = cats.map(function(c){return '<button class="rchip'+(c===filtro?' active':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('');
-    chips.querySelectorAll('.rchip').forEach(function(b){ b.onclick=function(){ filtro=b.dataset.c; filtroTool=null; chips.querySelectorAll('.rchip').forEach(function(x){x.classList.toggle('active',x.dataset.c===filtro);}); updateBanner(); render(); }; });
+    chips.querySelectorAll('.rchip').forEach(function(b){ b.onclick=function(){ filtro=b.dataset.c; filtroTool=null; shown=PAGE; chips.querySelectorAll('.rchip').forEach(function(x){x.classList.toggle('active',x.dataset.c===filtro);}); updateBanner(); render(); }; });
   }
   grid.addEventListener('click', function(ev){
     var b = ev.target.closest('.rcopy'); if(!b) return;
