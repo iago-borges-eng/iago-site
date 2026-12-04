@@ -39,6 +39,17 @@
     <div class="rule"></div>
   </section>
 
+  <!-- DESTAQUE — diagnóstico (porta de entrada) -->
+  <section class="wrap">
+    <a class="diagbanner" href="/diagnostico/">
+      <div class="db-txt">
+        <span class="db-eye">Comece por aqui</span>
+        <h2>Descubra o nível de IA da sua empresa e receba o mapa dos 5 sistemas.</h2>
+      </div>
+      <span class="db-cta">Fazer o diagnóstico grátis →</span>
+    </a>
+  </section>
+
   <!-- ==================== REGIÃO 1 — GUIAS POR FERRAMENTA (ABAS) ==================== -->
   <section class="wrap">
     <div class="eyebrow">Guias</div>
@@ -132,6 +143,19 @@
     </div>
   </section>
 
+  <!-- ==================== GESTÃO — método, não ferramenta ==================== -->
+  <section class="wrap">
+    <div class="eyebrow">Gestão</div>
+    <h2 class="sec-h">Método e gestão, não ferramenta.</h2>
+    <div class="tut-list">
+      <a class="tut-card" href="/diagnostico/">
+        <div class="tc-meta"><span>DIAGNÓSTICO</span><span>⏱ ~5 MIN</span><span>GRÁTIS</span></div>
+        <h3>Diagnóstico de IA + o mapa da sua empresa</h3>
+        <span class="go">Começar →</span>
+      </a>
+    </div>
+  </section>
+
   <!-- ==================== REGIÃO 2 — BIBLIOTECA DE DICAS ==================== -->
   <section class="wrap" id="dicas">
     <div class="rule"></div>
@@ -159,6 +183,13 @@
   .eyebrow{margin-bottom:16px}
   /* Região 1 — abas por ferramenta */
   .sec-h{font-family:'Sora';font-weight:800;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.12;margin:0 0 16px}
+  /* banner do diagnóstico (porta de entrada) */
+  .diagbanner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid rgba(255,103,1,.42);border-radius:20px;padding:26px 30px;background:linear-gradient(120deg,rgba(255,103,1,.1),rgba(255,103,1,.02));transition:transform .2s,border-color .2s}
+  .diagbanner:hover{transform:translateY(-2px);border-color:var(--orange)}
+  .diagbanner .db-eye{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:9px}
+  .diagbanner h2{font-family:'Sora';font-weight:800;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.2;color:var(--bege);margin:0;max-width:32ch}
+  .diagbanner .db-cta{font-family:'Sora';font-weight:700;font-size:1rem;color:#160a02;background:var(--orange);border-radius:12px;padding:14px 22px;white-space:nowrap;flex-shrink:0}
+  @media(max-width:620px){.diagbanner{flex-direction:column;align-items:flex-start}.diagbanner .db-cta{width:100%;text-align:center}}
   .tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:0 0 26px}
   .tab{font-family:'Space Mono',monospace;font-size:13.5px;letter-spacing:.02em;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;padding:11px 16px;margin-bottom:-1px;cursor:pointer;transition:color .18s,border-color .18s}
   .tab:hover{color:var(--bege)}
