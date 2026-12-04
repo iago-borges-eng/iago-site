@@ -109,7 +109,7 @@
       html += '<p class="ed-intro">Oi, aqui é o Iago. Essa é a leitura da semana, do jeito de quem implementa:</p>';
     }
     if (e.take) {
-      html += '<blockquote class="ed-take"><p>' + esc(e.take) + '</p><p class="sig">— Iago</p></blockquote>';
+      html += '<blockquote class="ed-take"><p>' + esc(e.take) + '</p><p class="sig">Iago</p></blockquote>';
     }
     if (e.abertura || e.take) { html += '<div class="ed-rule"></div>'; }
     if (e.insight_titulo) {
@@ -117,7 +117,7 @@
         '<div class="ed-insight"><h2>' + esc(e.insight_titulo) + '</h2>' +
         '<div class="ed-insight-corpo">' + (e.insight_corpo || '').split(/\n\s*\n/).filter(Boolean).map(function (p) { return '<p>' + esc(p.trim()) + '</p>'; }).join('') + '</div>';
       if (e.insight_prompt) {
-        html += '<div class="ed-prompt"><div class="t"><span>📋 Prompt pronto — copie e use</span><button type="button" class="copy">copiar</button></div><pre>' + esc(e.insight_prompt) + '</pre></div>';
+        html += '<div class="ed-prompt"><div class="t"><span>📋 Prompt pronto, copie e use</span><button type="button" class="copy">copiar</button></div><pre>' + esc(e.insight_prompt) + '</pre></div>';
       }
       html += '</div><div class="ed-rule"></div>';
     }

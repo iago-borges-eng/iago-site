@@ -64,6 +64,7 @@ Remodelado pra clareza/foco (audit interno 7.5 → ~9.3). **Regras canônicas, N
 - **Prova social:** sem depoimentos/logos/resultados; maior lacuna de conversão (depende de coletar material).
 - Levar os ícones/transições novos (já no Tutorial 2 do Lovable) para o Tutorial 1 (site-linktree), pra ficarem iguais.
 - Tutorial 2: faltam (opcionais) prints do botão **Publish** e do **sistema pronto** aparecendo.
+- **Varredura FINA de travessões (—) no site inteiro.** Regra do Iago (caps, 2026-12-04): NUNCA travessão em nada público. Já limpos: `/recursos`, guia `primeira-semana-muse`, home, links, consultoria, mentoria, comunidade, newsletter, papo, diagnostico, sistema. **Falta (limpeza fina):** os 3 guias longos (`recursos/sistema-no-lovable` ~33, `recursos/site-linktree-do-zero` ~22, `recursos/sistema-no-claude` ~17), páginas legais (`privacidade*`, `termos`, `exclusao-de-dados`) e o conteúdo das **dicas no banco** (`recursos` no Supabase iago-bald). Método: trocar por vírgula/ponto/dois-pontos/"·" com critério (sem alterar sentido), `grep -n "—"` por arquivo ignorando comentários, e um re-grep global no fim. Comentários de código (CSS/JS/HTML) não renderizam, podem ficar.
 
 ## Preferência do Iago
 Ser pensador crítico, não validador: apontar premissa errada antes de responder, propor caminho melhor sem ser pedido, discordar com argumento, sinalizar riscos e pontos cegos.
