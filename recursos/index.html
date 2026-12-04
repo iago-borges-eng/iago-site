@@ -218,16 +218,29 @@
 </footer>
 <script src="/assets/site.js"></script>
 <script>
-// Abas das trilhas (Região 1)
+// Abas das trilhas (Região 1) + deep-link por #ferramenta (ex.: /recursos/#claude)
 (function(){
   var tabs = document.querySelectorAll('#tooltabs .tab');
   var panels = document.querySelectorAll('.tabpanels .tabpanel');
+  var valid = {};
+  tabs.forEach(function(t){ valid[t.dataset.tab] = true; });
+  function activate(name){
+    tabs.forEach(function(x){ var on = x.dataset.tab===name; x.classList.toggle('active', on); x.setAttribute('aria-selected', on?'true':'false'); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.dataset.panel===name); });
+  }
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
-      tabs.forEach(function(x){ x.classList.toggle('active', x===t); x.setAttribute('aria-selected', x===t?'true':'false'); });
-      panels.forEach(function(p){ p.classList.toggle('active', p.dataset.panel===t.dataset.tab); });
+      activate(t.dataset.tab);
+      if (history.replaceState) history.replaceState(null, '', '#' + t.dataset.tab);
+      else location.hash = t.dataset.tab;
     });
   });
+  function fromHash(){
+    var h = (location.hash || '').replace('#','').toLowerCase();
+    if (valid[h]) activate(h);
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
