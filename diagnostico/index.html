@@ -436,7 +436,9 @@
     // usuário — navy semitransparente
     var dp=[]; for(var i=0;i<n;i++){ dp.push(pt(i,R*(Math.min(5,nt[i])/5)).map(Math.round).join(",")); }
     g+='<polygon points="'+dp.join(" ")+'" fill="rgba(12,14,35,0.12)" stroke="#0C0E23" stroke-width="2.5" stroke-linejoin="round"/>';
-    for(var i=0;i<n;i++){ var p=pt(i,R*(Math.min(5,nt[i])/5)); g+='<circle cx="'+Math.round(p[0])+'" cy="'+Math.round(p[1])+'" r="3.5" fill="#0C0E23"/>'; }
+    for(var i=0;i<n;i++){ var p=pt(i,R*(Math.min(5,nt[i])/5));
+      var tt=CATS[i]+': você '+fmt(nt[i])+(media?' · média '+fmt(media[i]):' · alvo 5,0');
+      g+='<circle cx="'+Math.round(p[0])+'" cy="'+Math.round(p[1])+'" r="3.5" fill="#0C0E23"><title>'+tt+'</title></circle>'; }
     var labels='';
     for(var i=0;i<n;i++){ var p=pt(i,R+20); var anchor=(Math.abs(p[0]-cx)<6)?"middle":(p[0]>cx?"start":"end");
       labels+=axisLabel(CATS[i], Math.round(p[0]), Math.round(p[1]+4), anchor); }
