@@ -125,6 +125,20 @@
   .pdfbtn{margin-top:30px}
   .naoe{text-align:center;color:var(--dim);font-size:13px;line-height:1.6;margin-top:30px;font-style:italic;max-width:52ch;margin-left:auto;margin-right:auto}
 
+  /* PDF paginado por seção (P0) — página A4, cabeçalho/rodapé repetidos, unidade indivisível */
+  .pdfpage{background:var(--bg2)}
+  .pdfhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:14px;margin-bottom:6px}
+  .pdfhead img{height:24px}
+  .pdfhead .ht{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+  .pdffoot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-family:'Space Mono',monospace;font-size:11px;color:var(--dim)}
+  .pu{margin:0;padding:18px 0 0;overflow:hidden;box-sizing:border-box}
+  .pu:first-child{padding-top:4px}
+  .pu .rsec{margin:0 0 12px;padding-top:0;border-top:none}
+  .dica-mini{display:flex;align-items:flex-start;gap:8px;color:var(--bege);font-size:14px;line-height:1.5;padding:7px 2px}
+  .dica-mini::before{content:"\2192";color:var(--orange)}
+  .dica-mini b{color:var(--orange);font-weight:700}
+  .prio .emp{color:var(--muted);font-size:13px;line-height:1.55;margin:8px 0 2px}
+
   @media(min-width:640px){.cta-row{flex-direction:row}.cta-row .btn{flex:1}}
 </style>
 </head>
@@ -283,7 +297,7 @@
     return '<text x="'+x+'" y="'+y+'" '+common+'>'+name+'</text>';
   }
   // Radar 6 eixos, escala 0–5, ordem das CATS. Linha laranja #FF6701.
-  function radarSVG(nt){
+  function radarSVG(nt,maxw){
     var S=300, cx=S/2, cy=S/2, R=104, n=6;
     function pt(i,r){ var a=(-90+i*60)*Math.PI/180; return [cx+Math.cos(a)*r, cy+Math.sin(a)*r]; }
     var g='';
@@ -298,7 +312,7 @@
     var labels='';
     for(var i=0;i<n;i++){ var p=pt(i,R+20); var anchor=(Math.abs(p[0]-cx)<6)?"middle":(p[0]>cx?"start":"end");
       labels+=axisLabel(CATS[i], Math.round(p[0]), Math.round(p[1]+4), anchor); }
-    return '<svg viewBox="-92 -6 484 312" width="100%" style="max-width:400px">'+g+labels+'</svg>';
+    return '<svg viewBox="-92 -6 484 312" width="100%" style="max-width:'+(maxw||400)+'px">'+g+labels+'</svg>';
   }
 
   // Conteúdo das categorias (verbatim da spec; travessões trocados por vírgula/dois-pontos pela regra do site)
@@ -341,7 +355,7 @@
       passo:"reserve 20 minutos na sexta: o que se repetiu, o que travou, o que deu certo, e escreva um ajuste só para a próxima semana."}]
   };
   var TOOLS = { 0:["Google Planilhas"], 1:["Google Planilhas","Google Drive","Claude"], 2:["ManyChat","Google Agenda"], 3:["Muse","Claude","ChatGPT"], 4:["Muse","Google Agenda"], 5:["Claude","Lovable","Muse"] };
-  var PASSOS = ["Comece pela <b>prioridade</b> (a categoria de menor nota).","Instale o <b>primeiro passo</b> dela ainda nesta semana.","Meça pelo <b>sinal de que funciona</b>, não pela sensação.","Só então passe para a <b>próxima categoria</b>.","Use as <b>ferramentas indicadas</b> para cada uma.","Refaça o diagnóstico em <b>30 dias</b> para ver o radar se mover."];
+  var PASSOS = ["Comece pela <b>prioridade</b> (a categoria de menor nota).","Faça o <b>primeiro passo</b> dela ainda nesta semana.","Meça pelo <b>sinal de que funciona</b>, não pela sensação.","Só então passe para a <b>próxima categoria</b>.","Use as <b>ferramentas indicadas</b> para cada uma.","Refaça o diagnóstico em <b>30 dias</b> para ver o radar se mover."];
   var MAPA_NAO_E = "O mapa não é um guia de ferramenta. Nenhum sistema aqui depende de um aplicativo específico. Ferramenta muda; processo fica.";
 
   function blocoHTML(b){
@@ -354,22 +368,26 @@
       '<span class="bl-label">Primeiro passo</span><p class="bl-p"><b>'+b.passo+'</b></p>'+
     '</div>';
   }
-  function dor1(b){ return b.dor.split('. ')[0] + '.'; }
-  function resumosHTML(nt, pi){
-    var html='';
+  // Primeira(s) frase(s) da dor. n=1 por padrão; Conteúdo (cat 3) usa 2 — a 1ª frase sozinha
+  // ("a maior dor não é atender.") não fecha o pensamento. Não altera as outras categorias.
+  function dorN(b, n){ var p=b.dor.split('. '); if(p.length<=n) return b.dor; return p.slice(0,n).join('. ') + '.'; }
+  // Cada cartão de "outras categorias" como string isolada (pra paginar por cartão no PDF).
+  function resumoCards(nt, pi){
+    var out=[];
     for(var i=0;i<6;i++){
       if(i===pi) continue;
       if(i===5){
-        html += '<div class="resumo"><div class="rh"><h4>IA e automação</h4><span class="rn">'+nt[5].toFixed(1)+'</span></div><p>Camada transversal. A nota de IA e automação não entra na prioridade: ela molda as ferramentas e automações recomendadas no seu mapa.</p></div>';
+        out.push('<div class="resumo"><div class="rh"><h4>IA e automação</h4><span class="rn">'+nt[5].toFixed(1)+'</span></div><p>Camada transversal. A nota de IA e automação não entra na prioridade: ela molda as ferramentas e automações recomendadas no seu mapa.</p></div>');
         continue;
       }
       BLOCOS[i].forEach(function(b){
         var titulo = (BLOCOS[i].length>1) ? (CATS[i]+' · '+b.h) : CATS[i];
-        html += '<div class="resumo"><div class="rh"><h4>'+titulo+'</h4><span class="rn">'+nt[i].toFixed(1)+'</span></div><p>'+dor1(b)+'</p><div class="passo"><b>Primeiro passo:</b> '+b.passo+'</div></div>';
+        out.push('<div class="resumo"><div class="rh"><h4>'+titulo+'</h4><span class="rn">'+nt[i].toFixed(1)+'</span></div><p>'+dorN(b, i===3?2:1)+'</p><div class="passo"><b>Primeiro passo:</b> '+b.passo+'</div></div>');
       });
     }
-    return html;
+    return out;
   }
+  function resumosHTML(nt, pi){ return resumoCards(nt, pi).join(''); }
   function ferramentasHTML(){
     var html='';
     for(var i=0;i<6;i++){ html += '<div class="ferrow"><span class="fcat">'+CATS[i]+'</span>'+ TOOLS[i].map(function(t){return '<span class="tool">'+t+'</span>';}).join('') +'</div>'; }
@@ -384,76 +402,120 @@
     p=p.then(function(){ if(!(window.jspdf&&window.jspdf.jsPDF)) return loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); });
     return p;
   }
-  // Documento A4 da marca (navy), reaproveitando os mesmos blocos do resultado
-  function pdfHTML(nt,pi,ni){
-    var nv=NIVEIS[ni];
-    var notas='<div class="eixos" style="margin-top:12px">'+ CATS.map(function(e,i){ return '<div class="e'+(i===pi?' pri':'')+'"><span>'+e+(i===pi?' · prioridade':'')+'</span><b>'+nt[i].toFixed(1)+'</b></div>'; }).join('') +'</div>';
-    var prio='<div class="prio" style="margin-top:22px"><div class="prio-tag">Sua prioridade · a menor nota</div><h2>'+CATS[pi]+'</h2>'+ BLOCOS[pi].map(blocoHTML).join('') +'</div>';
-    var passos='<ol class="passos" style="margin-top:8px">'+ PASSOS.map(function(p){ return '<li>'+p+'</li>'; }).join('') +'</ol>';
-    return ''+
-      '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:16px;margin-bottom:16px">'+
-        '<img src="/assets/logo-bald-dark.svg" alt="Iago Bald" style="height:26px" />'+
-        '<span style="font-family:\'Space Mono\',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FF6701">Mapa de IA da sua empresa</span>'+
-      '</div>'+
-      '<div style="font-family:\'Space Mono\',monospace;font-size:12px;color:#FF6701">Nível '+(ni+1)+' de 4 · IA e automação</div>'+
-      '<h1 style="font-family:Sora,sans-serif;font-weight:800;font-size:30px;margin:4px 0 8px;color:#F4F4F6">'+nv.nome+'</h1>'+
-      '<p style="color:#9599b0;line-height:1.6;margin:0 0 6px">'+nv.txt+'</p>'+
-      '<div style="text-align:center;margin:6px 0 2px">'+radarSVG(nt)+'</div>'+
-      '<h2 class="rsec" style="border-top:none;padding-top:6px;margin:10px 0 10px">Suas notas por categoria</h2>'+ notas +
-      prio +
-      '<h2 class="rsec">As outras categorias</h2><div class="resumos">'+ resumosHTML(nt,pi) +'</div>'+
-      '<h2 class="rsec">Dicas práticas</h2><div class="dicas"><div class="dica"><b>Comece pela prioridade:</b> '+BLOCOS[pi][0].passo+'</div><div class="dica"><b>Um sistema por vez.</b></div><div class="dica"><b>Meça pelo sinal de que funciona.</b></div></div>'+
-      '<h2 class="rsec">Ferramentas úteis</h2><div class="ferrgrid">'+ ferramentasHTML() +'</div>'+
-      '<h2 class="rsec">Por onde começar</h2>'+ passos +
-      '<div style="margin-top:26px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px">'+
+  // ---- PDF paginado por SEÇÃO (P0) ----
+  // Em vez de uma captura única fatiada em A4 (que cortava cartões no meio), o mapa é quebrado em
+  // UNIDADES indivisíveis. Mede-se a altura de cada uma, empacota-se em páginas A4 sem nunca partir
+  // uma unidade, e cada página vira UMA captura (html2canvas) = impossível cortar um cartão.
+  function eixosHTML(nt,pi){
+    return CATS.map(function(e,i){ return '<div class="e'+(i===pi?' pri':'')+'"><span>'+e+(i===pi?' · prioridade':'')+'</span><b>'+nt[i].toFixed(1)+'</b></div>'; }).join('');
+  }
+  // Explica o desempate quando 2+ categorias empatam na menor nota (regra real: 1ª na ordem).
+  function empateHTML(nt,pi){
+    var min=nt[pi], tied=[];
+    for(var i=0;i<5;i++){ if(nt[i]===min) tied.push(CATS[i]); }
+    if(tied.length<2) return '';
+    return '<p class="emp">'+tied.join(' e ')+' empataram em '+min.toFixed(1)+'. Em caso de empate na menor nota, a prioridade vai para a primeira categoria na ordem do diagnóstico ('+CATS.slice(0,5).join(', ')+'), por isso é '+CATS[pi]+'.</p>';
+  }
+  // Dicas no PDF: a 1ª é um cartão (tem parágrafo); as duas gerais viram linhas compactas,
+  // sem inventar texto, pra não ficarem cartões grandes e vazios.
+  function dicasPdfHTML(pi){
+    return '<div class="dicas" style="margin-top:0"><div class="dica"><b>Comece pela prioridade:</b> '+BLOCOS[pi][0].passo+'</div></div>'+
+      '<div class="dica-mini"><b>Um sistema por vez.</b></div>'+
+      '<div class="dica-mini"><b>Meça pelo sinal de que funciona.</b></div>';
+  }
+  // Monta a lista de unidades (cada string = 1 unidade indivisível), na ordem do mapa.
+  function buildUnits(nt,pi,ni){
+    var nv=NIVEIS[ni], U=[];
+    U.push(
+      '<div class="res-nivel" style="text-align:center">Nível '+(ni+1)+' de 4 · IA e automação</div>'+
+      '<h1 style="font-family:Sora,sans-serif;font-weight:800;font-size:30px;line-height:1.1;text-align:center;margin:8px 0 0;color:#F4F4F6">'+nv.nome+'</h1>'+
+      '<p class="diag" style="margin-top:10px">'+nv.txt+'</p>'
+    );
+    U.push('<div style="text-align:center">'+radarSVG(nt,620)+'</div>');
+    U.push('<h2 class="rsec">Suas notas por categoria</h2><div class="eixos" style="margin-top:0">'+ eixosHTML(nt,pi) +'</div>');
+    var blocos=BLOCOS[pi];
+    U.push('<div class="prio" style="margin:0"><div class="prio-tag">Sua prioridade · a menor nota</div><h2>'+CATS[pi]+'</h2>'+ empateHTML(nt,pi) + blocoHTML(blocos[0]) +'</div>');
+    for(var k=1;k<blocos.length;k++){
+      U.push('<div class="prio" style="margin:0"><div class="prio-tag">Sua prioridade · continuação</div>'+ blocoHTML(blocos[k]) +'</div>');
+    }
+    var cards=resumoCards(nt,pi);
+    for(var r=0;r<cards.length;r++){
+      U.push((r===0?'<h2 class="rsec">As outras categorias</h2>':'')+'<div class="resumos" style="margin:0">'+cards[r]+'</div>');
+    }
+    U.push('<h2 class="rsec">Dicas práticas</h2>'+ dicasPdfHTML(pi));
+    U.push('<h2 class="rsec">Ferramentas úteis</h2><div class="ferrgrid">'+ ferramentasHTML() +'</div>');
+    U.push('<h2 class="rsec">Por onde começar</h2><ol class="passos" style="margin-top:0">'+ PASSOS.map(function(p){ return '<li>'+p+'</li>'; }).join('') +'</ol>');
+    U.push(
+      '<div style="border-top:1px solid rgba(255,255,255,.14);padding-top:18px;margin-top:6px">'+
         '<div style="font-family:Sora,sans-serif;font-weight:800;font-size:19px;color:#F4F4F6;margin-bottom:4px">Quer esse mapa rodando no seu negócio?</div>'+
         '<div style="color:#9599b0;font-size:14px;line-height:1.6">Fale comigo em <b style="color:#FF6701">iagobald.com.br/papo</b> · Instagram <b style="color:#FF6701">@iagobald.ai</b></div>'+
       '</div>'+
-      '<p style="text-align:center;color:#61647e;font-size:12px;font-style:italic;margin-top:20px">'+MAPA_NAO_E+'</p>';
+      '<p class="naoe" style="margin-top:16px">'+MAPA_NAO_E+'</p>'
+    );
+    return U;
   }
-  // apara o canvas no último pixel de conteúdo (evita página final vazia)
-  function trimBottom(canvas, bg){
-    try{
-      var w=canvas.width, h=canvas.height, ctx=canvas.getContext('2d');
-      var data=ctx.getImageData(0,0,w,h).data, last=h-1;
-      for(var y=h-1;y>=0;y--){ var row=y*w*4, found=false;
-        for(var x=0;x<w;x+=8){ var i=row+x*4; if(Math.abs(data[i]-bg[0])>6||Math.abs(data[i+1]-bg[1])>6||Math.abs(data[i+2]-bg[2])>6){ found=true; break; } }
-        if(found){ last=y; break; } }
-      var pad=Math.round(40*(w/800)), nh=Math.min(h, last+pad);
-      if(nh>=h-2) return canvas;
-      var c2=document.createElement('canvas'); c2.width=w; c2.height=nh;
-      c2.getContext('2d').drawImage(canvas,0,0,w,nh,0,0,w,nh); return c2;
-    }catch(e){ return canvas; }
+  function pdfHeadHTML(){ return '<img src="/assets/logo-bald-dark.svg" alt="Iago Bald"/><span class="ht">Mapa de IA da sua empresa</span>'; }
+  function pdfFootHTML(p,t){ return '<span>iagobald.com.br</span><span>'+p+' / '+t+'</span>'; }
+  function whenReady(node){
+    var imgs=node.querySelectorAll('img');
+    var ip=Promise.all(Array.prototype.map.call(imgs,function(im){ return (im.complete&&im.naturalWidth)?Promise.resolve():new Promise(function(r){ im.onload=im.onerror=r; }); }));
+    var fp=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+    return Promise.all([ip,fp]);
+  }
+  var PDF_W=800, PDF_H=Math.round(800*297/210), PDF_PADX=42, PDF_PADT=40, PDF_PADB=34;
+  var PDF_SCALE=1.5, PDF_JPEG=0.9; // ~145 DPI + JPEG: nítido e leve (bem abaixo do ~920 KB antigo)
+  // Mede as unidades, empacota em páginas e devolve o nó (fora da tela, pronto) com uma .pdfpage por página.
+  function buildPdfPages(nt,pi,ni){
+    var units=buildUnits(nt,pi,ni), contentW=PDF_W-2*PDF_PADX;
+    var meas=document.createElement('div');
+    meas.style.cssText='position:fixed;left:-99999px;top:0;width:'+contentW+'px;background:#0C0E23;color:#F4F4F6;font-family:Lato,system-ui,sans-serif';
+    meas.innerHTML='<div class="pdfhead">'+pdfHeadHTML()+'</div><div class="pdffoot">'+pdfFootHTML(1,1)+'</div>'+units.map(function(u){ return '<div class="pu">'+u+'</div>'; }).join('');
+    document.body.appendChild(meas);
+    return whenReady(meas).then(function(){
+      var headH=meas.querySelector('.pdfhead').getBoundingClientRect().height+6;
+      var footH=meas.querySelector('.pdffoot').getBoundingClientRect().height+6;
+      var avail=PDF_H-PDF_PADT-PDF_PADB-headH-footH-6;
+      var uh=Array.prototype.map.call(meas.querySelectorAll('.pu'),function(el){ return el.getBoundingClientRect().height; });
+      document.body.removeChild(meas);
+      var pages=[[]], cur=0, used=0;
+      for(var i=0;i<units.length;i++){
+        var h=uh[i];
+        if(used>0 && used+h>avail){ pages.push([]); cur++; used=0; }
+        pages[cur].push(i); used+=h;
+      }
+      var total=pages.length;
+      var wrap=document.createElement('div');
+      wrap.className='pdfwrap';
+      wrap.style.cssText='position:fixed;left:-99999px;top:0';
+      pages.forEach(function(idxs,p){
+        var page=document.createElement('div');
+        page.className='pdfpage';
+        page.style.cssText='width:'+PDF_W+'px;height:'+PDF_H+'px;color:#F4F4F6;font-family:Lato,system-ui,sans-serif;padding:'+PDF_PADT+'px '+PDF_PADX+'px '+PDF_PADB+'px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden';
+        page.innerHTML='<div class="pdfhead">'+pdfHeadHTML()+'</div>'+
+          '<div style="flex:1 1 auto;min-height:0">'+ idxs.map(function(i){ return '<div class="pu">'+units[i]+'</div>'; }).join('') +'</div>'+
+          '<div class="pdffoot">'+pdfFootHTML(p+1,total)+'</div>';
+        wrap.appendChild(page);
+      });
+      document.body.appendChild(wrap);
+      return whenReady(wrap).then(function(){ return wrap; });
+    });
   }
   function gerarPDF(){
     return ensureLibs().then(function(){
       var nt=notasCat(), pi=prioridadeIdx(nt), ni=nivelIA(nt[5]);
-      var doc=document.createElement('div');
-      doc.style.cssText='position:fixed;left:-99999px;top:0;width:800px;background:#0C0E23;color:#F4F4F6;font-family:Lato,system-ui,sans-serif;padding:46px 42px;box-sizing:border-box';
-      doc.innerHTML=pdfHTML(nt,pi,ni);
-      document.body.appendChild(doc);
-      var imgs=doc.querySelectorAll('img');
-      var imgsReady=Promise.all(Array.prototype.map.call(imgs,function(im){ return im.complete?Promise.resolve():new Promise(function(r){ im.onload=im.onerror=r; }); }));
-      var fontsReady=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
-      return Promise.all([imgsReady,fontsReady]).then(function(){
-        return html2canvas(doc,{scale:2,backgroundColor:'#0C0E23',windowWidth:800,logging:false});
-      }).then(function(canvas){
-        if(doc.parentNode) document.body.removeChild(doc);
-        canvas = trimBottom(canvas,[12,14,35]);
-        var jsPDF=window.jspdf.jsPDF, pw=210, ph=297;
-        var pdf=new jsPDF('p','mm','a4');
-        var imgW=pw, imgH=canvas.height*imgW/canvas.width, ox=0;
-        var pages=Math.ceil(imgH/ph);
-        var lastFill=(imgH-(pages-1)*ph)/ph; // o quanto a última página fica cheia (0..1)
-        if(pages>1 && lastFill<0.22){ pages-=1; var sc=(pages*ph)/imgH; imgH=pages*ph; imgW*=sc; ox=(pw-imgW)/2; } // encolhe p/ evitar página final esparsa
-        for(var p=0;p<pages;p++){
-          if(p>0) pdf.addPage();
-          pdf.setFillColor(12,14,35); pdf.rect(0,0,pw,ph,'F'); // navy antes da imagem: sem borda branca
-          pdf.addImage(canvas,'PNG',ox,-p*ph,imgW,imgH,undefined,'FAST');
-        }
-        var slug = lead.nome ? lead.nome.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') : 'bald';
-        pdf.save('mapa-de-ia-'+slug+'.pdf');
-      }).catch(function(e){ if(doc.parentNode) document.body.removeChild(doc); throw e; });
+      return buildPdfPages(nt,pi,ni).then(function(wrap){
+        var jsPDF=window.jspdf.jsPDF, pw=210, ph=297, pdf=new jsPDF('p','mm','a4');
+        var pgs=wrap.querySelectorAll('.pdfpage'), chain=Promise.resolve();
+        Array.prototype.forEach.call(pgs,function(pg,i){
+          chain=chain.then(function(){ return html2canvas(pg,{scale:PDF_SCALE,backgroundColor:'#0C0E23',width:PDF_W,height:PDF_H,windowWidth:PDF_W,logging:false}); })
+            .then(function(cv){ if(i>0) pdf.addPage(); pdf.setFillColor(12,14,35); pdf.rect(0,0,pw,ph,'F'); pdf.addImage(cv.toDataURL('image/jpeg',PDF_JPEG),'JPEG',0,0,pw,ph,undefined,'FAST'); });
+        });
+        return chain.then(function(){
+          if(wrap.parentNode) document.body.removeChild(wrap);
+          var slug = lead.nome ? lead.nome.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') : 'bald';
+          pdf.save('mapa-de-ia-'+slug+'.pdf');
+        });
+      });
     });
   }
 
