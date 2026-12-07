@@ -265,13 +265,11 @@ def main():
         so += 1
     sql.append("commit;")
     (ROOT / "docs" / "catalogo.sql").write_text("\n".join(sql) + "\n", encoding="utf-8")
-    # sitemap
-    sm = []
+    # sitemap: o sitemap.xml e' mantido a mao; aqui so imprime as URLs pra conferencia.
+    print("OK: %d paginas de guia, catalogo.sql (%d linhas). URLs dos guias:" % (
+        len(guides), len(guides) + len(TUTORIAIS)))
     for g in guides:
-        sm.append("  <url><loc>%s/recursos/%s/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>" % (SITE, g["slug"]))
-    (ROOT / "docs" / "sitemap-add.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
-    print("OK: %d paginas de guia, catalogo.sql (%d linhas), sitemap-add.xml (%d urls)" % (
-        len(guides), len(guides) + len(TUTORIAIS), len(guides)))
+        print("  %s/recursos/%s/" % (SITE, g["slug"]))
     for g in guides:
         print("  /recursos/%s/  (%d prompts)  F=%s P=%s Fn=%s" % (
             g["slug"], g["n_prompts"], g["ferramentas"] or "todas",
