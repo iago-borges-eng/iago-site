@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="canonical" href="https://iagobald.com.br/recursos/ler-planilha-e-achar-o-numero/" />
+<title>Ler planilha e achar o número que importa · Iago Bald</title>
+<meta name="description" content="Jogue a planilha e peça a leitura em linguagem de gente. Ou descreva o que quer calcular e receba a fórmula pronta do Google Sheets." />
+<meta property="og:title" content="Ler planilha e achar o número que importa" />
+<meta property="og:description" content="Jogue a planilha e peça a leitura em linguagem de gente. Ou descreva o que quer calcular e receba a fórmula pronta do Google Sheets." />
+<meta property="og:type" content="article" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lato:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<div class="grain"></div><div class="glow"></div>
+<header>
+  <nav>
+    <a class="brand" href="/"><span class="bars"><i></i><i></i><i></i></span>Iago&nbsp;Bald</a>
+    <div class="nav-links"><a href="/recursos">&larr; Recursos</a><a href="/">Portfólio</a></div>
+  </nav>
+</header>
+<main>
+  <section class="wrap hero">
+    <div class="eyebrow">Guia · Operações</div>
+    <h1 class="title">Ler planilha e achar o número que importa</h1>
+    <p class="lead">Jogue a planilha e peça a leitura em linguagem de gente. Ou descreva o que quer calcular e receba a fórmula pronta do Google Sheets.</p>
+    <div class="meta">
+      <span class="pill"><b>Nível</b> para começar</span>
+      <span class="pill"><b>Tempo</b> ~15 min</span>
+      <span class="pill"><b>Custo</b> R$ 0</span>
+      <span class="pill"><b>Prompts</b> 2</span>
+    </div>
+    <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="tool-name">ChatGPT, Gemini</span></div>
+  </section>
+  <article class="wrap">
+    <p class="lead-in">Ter a planilha preenchida não é o mesmo que entender o que ela diz. Você abre o arquivo, vê colunas, soma e fica sem saber se aquele número é bom, ruim ou fora do normal. A IA lê o arquivo que você subiu e diz os pontos que mais pesam, o que subiu ou caiu fora do padrão e o que fazer nesta semana. No segundo prompt, você descreve em português o que quer calcular e recebe a fórmula pronta, sem decorar sintaxe. Aviso: a IA pode errar conta, principalmente em arquivos grandes. Sempre confira os números antes de decidir.</p>
+
+    <section class="gp">
+      <h2 class="gp-h"><span class="gp-n">Prompt 1</span> jogar a planilha e pedir a leitura</h2>
+      <p class="gp-intro">Use quando tem uma planilha de faturamento, estoque ou despesas e quer uma leitura em linguagem de gente.</p>
+      <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um analista de dados que explica resultado para dono de pequeno negócio, sem jargão.
+Contexto: vou anexar minha planilha de [TIPO, ex: faturamento mensal, controle de estoque]. Os dados cobrem [PERÍODO].
+Tarefa: leia a planilha e devolva três coisas: 1) os 5 maiores números e por que importam, 2) quedas ou picos fora do padrão com a explicação mais provável, 3) uma ação concreta para esta semana com base nos dados.
+Variáveis: [ANEXE A PLANILHA], [TIPO], [PERÍODO].
+Regras do resultado: explique como se eu não entendesse de dados. Não use termos como variância ou desvio padrão sem explicar. Não invente dado que não esteja na planilha. Se uma coluna estiver confusa, pergunte antes de interpretar errado. Sempre confira os números contra a planilha original antes de decidir.
+Como usar: no ChatGPT, use o ícone de clipe para subir o arquivo. No Gemini, arraste a planilha na conversa. Funciona com Excel e com Google Sheets exportado em XLSX ou CSV.</pre></div>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h"><span class="gp-n">Prompt 2</span> descrever o que quer e receber a fórmula pronta do Google Sheets</h2>
+      <p class="gp-intro">Use quando sabe o que quer calcular mas não sabe qual fórmula usar.</p>
+      <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um especialista em Google Sheets que escreve fórmulas para usuário leigo.
+Contexto: tenho uma planilha no Google Sheets com as colunas: [LISTE AS COLUNAS, ex: coluna A = data, B = produto, C = valor].
+Tarefa: quero uma fórmula que [DESCREVA O QUE QUER, ex: some os valores da coluna C só quando a coluna B for &quot;Produto X&quot;]. Me dê a fórmula pronta e explique em uma linha o que ela faz. Se precisar de mais de uma célula, explique onde colocar cada parte.
+Variáveis: [LISTE AS COLUNAS], [DESCREVA O QUE QUER].
+Regras do resultado: a fórmula deve ser copiável direto para a célula. Se houver mais de uma forma, sugira a mais simples. Explique o que fazer se retornar erro. Teste numa célula isolada antes de aplicar à planilha inteira.
+Como usar: cole no ChatGPT ou no Gemini, preencha com as suas colunas reais e copie a fórmula direto na célula. Se não funcionar de primeira, cole o erro de volta e peça a correção.</pre></div>
+    </section>
+
+    <div class="cta">
+      <h3>Quer isso funcionando no seu negócio?</h3>
+      <p>Eu instalo organização e IA sob medida, do jeito que faz sentido pra sua operação. Você para de perder tempo e passa a decidir com o sistema.</p>
+      <div class="cta-actions">
+        <a class="btn" href="/papo">Falar comigo</a>
+        <a class="btn ghost" href="/recursos">&larr; Ver todos os guias</a>
+      </div>
+      <div class="cta-social">
+        <a href="https://www.instagram.com/iagobald.ai/" target="_blank" rel="noopener" title="Instagram @iagobald.ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2m0 1.98c-3.15 0-3.52.01-4.76.07-.9.04-1.39.2-1.72.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.12.33-.28.82-.32 1.72-.06 1.24-.07 1.6-.07 4.76s.01 3.52.07 4.76c.04.9.2 1.39.32 1.72.17.43.37.74.69 1.06.32.32.63.52 1.06.69.33.12.82.28 1.72.32 1.24.06 1.6.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.2 1.72-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.12-.33.28-.82.32-1.72.06-1.24.07-1.6.07-4.76s-.01-3.52-.07-4.76c-.04-.9-.2-1.39-.32-1.72a2.85 2.85 0 0 0-.69-1.06 2.85 2.85 0 0 0-1.06-.69c-.33-.12-.82-.28-1.72-.32-1.24-.06-1.6-.07-4.76-.07m0 3.37a4.45 4.45 0 1 1 0 8.9 4.45 4.45 0 0 1 0-8.9m0 7.34a2.89 2.89 0 1 0 0-5.78 2.89 2.89 0 0 0 0 5.78m5.66-7.53a1.04 1.04 0 1 1-2.08 0 1.04 1.04 0 0 1 2.08 0"/></svg></a>
+        <a href="https://www.linkedin.com/in/iagobald/" target="_blank" rel="noopener" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="https://www.youtube.com/@iago_bald" target="_blank" rel="noopener" title="YouTube @iago_bald"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+      </div>
+    </div>
+  </article>
+</main>
+<footer>
+  <div class="foot">
+    <span>© 2026 Iago Bald · Recursos</span>
+    <span><a href="/recursos">Recursos</a> · <a href="/">Portfólio</a></span>
+  </div>
+</footer>
+<style>
+  .lead-in{font-size:1.1rem;color:#cdd0e0;margin:22px 0 10px}
+  .tools .tool-name{font-family:'Sora';font-weight:600;color:var(--bege);font-size:1rem}
+  .gp{border-top:1px solid var(--line);padding:26px 0 2px}
+  .gp-h{font-family:'Sora';font-weight:700;font-size:1.25rem;color:var(--bege);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+  .gp-n{font-family:'Space Mono',monospace;font-size:12px;color:var(--orange);letter-spacing:.08em;text-transform:uppercase}
+  .gp-intro{color:var(--muted);margin:0 0 12px}
+  .gpromptbox{position:relative;background:#05060c;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 6px}
+  .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
+  .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
+  .gpcopy:hover{background:var(--orange);color:#160a02}
+</style>
+<script>
+  document.querySelectorAll('.gpcopy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      if (navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(function(){
+        b.textContent = 'copiado'; setTimeout(function(){ b.textContent = 'copiar'; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>

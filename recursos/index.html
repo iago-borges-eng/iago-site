@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="canonical" href="https://iagobald.com.br/recursos/" />
-<title>Recursos · Guias e prompts de IA pra empresários | Iago Bald</title>
-<meta name="description" content="Guias passo a passo e prompts prontos de IA pra donos de negócio, organizados por ferramenta e por área: marketing, comercial, financeiro e operações. Direto, sem enrolação." />
-<meta property="og:title" content="Recursos · Guias e prompts de IA pra empresários" />
-<meta property="og:description" content="Guias por ferramenta (Muse, Claude, Lovable…) e prompts prontos por área do negócio. Copie e use." />
+<title>Recursos · Guias de IA pra empresários, por profissão | Iago Bald</title>
+<meta name="description" content="Biblioteca gratuita de guias de IA pra donos de negócio. Filtre por ferramenta, profissão e área, copie os prompts prontos e use. Direto, sem enrolação." />
+<meta property="og:title" content="Recursos · Guias de IA pra empresários" />
+<meta property="og:description" content="Biblioteca gratuita de guias de IA, filtrada por ferramenta, profissão e área. Copie os prompts e use." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -35,8 +35,6 @@
 <main>
   <section class="wrap hero">
     <h1 class="title">Aprenda fazendo.</h1>
-    <p class="lead">Passo a passos diretos pra você fazer sozinho: tecnologia, IA e produtividade, sem tecniquês e sem enrolação. Traduzir o complexo em simples é a minha função.</p>
-    <div class="rule"></div>
   </section>
 
   <!-- DESTAQUE — diagnóstico (porta de entrada) -->
@@ -50,196 +48,73 @@
     </a>
   </section>
 
-  <!-- ==================== REGIÃO 1 — GUIAS POR FERRAMENTA (ABAS) ==================== -->
-  <section class="wrap">
-    <div class="eyebrow">Guias</div>
-    <h2 class="sec-h">Escolha a ferramenta e siga o caminho.</h2>
+  <!-- ==================== BIBLIOTECA UNIFICADA DE GUIAS ==================== -->
+  <section class="wrap" id="guias">
+    <div class="filters" id="filters"></div>
 
-    <div class="tabs" id="tooltabs" role="tablist" aria-label="Ferramentas">
-      <button class="tab active" data-tab="muse" role="tab" aria-selected="true">Muse</button>
-      <button class="tab" data-tab="claude" role="tab" aria-selected="false">Claude</button>
-      <button class="tab" data-tab="lovable" role="tab" aria-selected="false">Lovable</button>
-      <button class="tab" data-tab="chatgpt" role="tab" aria-selected="false">ChatGPT</button>
-      <button class="tab" data-tab="gemini" role="tab" aria-selected="false">Gemini</button>
+    <div class="fbar">
+      <span class="fcount" id="fcount"></span>
+      <button class="fclear" id="fclear" type="button" hidden>Limpar filtros</button>
     </div>
 
-    <div class="tabpanels">
-
-      <!-- MUSE -->
-      <div class="tabpanel active" data-panel="muse">
-        <p class="theme-for">O agente pessoal de IA da Meta que executa a rotina dentro das suas contas e só age com a sua aprovação. Para quem toca empresa pequena e quer delegar o trabalho manual sem perder o controle.</p>
-        <div class="tut-list">
-          <a class="tut-card" href="/recursos/primeira-semana-muse">
-            <div class="tc-meta"><span>PARA INICIANTES</span><span>⏱ 7 DIAS</span><span>R$ 0</span></div>
-            <h3>Sua primeira semana com o Muse</h3>
-            <span class="go">Começar →</span>
-          </a>
-          <a class="tut-card" href="/recursos/10-tarefas-muse">
-            <div class="tc-meta"><span>PRA QUEM JÁ USA</span><span>⏱ ~15 MIN</span><span>R$ 0</span></div>
-            <h3>10 tarefas para delegar ao Muse hoje</h3>
-            <span class="go">Começar →</span>
-          </a>
-          <a class="tut-card" href="/recursos/muse-para-criadores">
-            <div class="tc-meta"><span>CRIADORES E SOCIAL MEDIAS</span><span>⏱ ~20 MIN</span><span>R$ 0</span></div>
-            <h3>Muse para quem vive de Instagram</h3>
-            <span class="go">Começar →</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- CLAUDE -->
-      <div class="tabpanel" data-panel="claude">
-        <p class="theme-for">Pra quem quer criar algo do zero conversando em português: de um site e uma página de links até um sistema de verdade, com banco de dados.</p>
-        <div class="tut-list">
-          <a class="tut-card" href="/recursos/site-linktree-do-zero">
-            <div class="tc-meta"><span>PARA INICIANTES</span><span>⏱ ~25 MIN</span><span>R$ 0</span></div>
-            <h3>Site + Linktree com o Claude</h3>
-            <span class="go">Começar →</span>
-          </a>
-          <a class="tut-card" href="/recursos/sistema-no-claude">
-            <div class="tc-meta"><span>PARA INICIANTES</span><span>⏱ ~1H</span><span>PLANO PAGO</span></div>
-            <h3>Sistema da tua empresa com o Claude</h3>
-            <span class="go">Começar →</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- LOVABLE -->
-      <div class="tabpanel" data-panel="lovable">
-        <p class="theme-for">Pra quem quer montar um sistema no navegador, com telas, banco de dados e login, descrevendo o que precisa pra IA.</p>
-        <div class="tut-list">
-          <a class="tut-card" href="/recursos/sistema-no-lovable">
-            <div class="tc-meta"><span>PARA INICIANTES</span><span>⏱ ~30 MIN</span><span>R$ 0</span></div>
-            <h3>Sistema no Lovable</h3>
-            <span class="go">Começar →</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- CHATGPT -->
-      <div class="tabpanel" data-panel="chatgpt">
-        <p class="theme-for">Pra resolver o dia a dia: escrever, responder cliente, organizar ideia e entender número.</p>
-        <div class="tut-list">
-          <a class="tut-card is-bridge" href="#dicas" data-tool="ChatGPT">
-            <div class="tc-meta"><span>GUIA COMPLETO</span><span class="tc-soon">CHEGANDO</span></div>
-            <h3>Guia completo chegando</h3>
-            <span class="go">Ver dicas de ChatGPT →</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- GEMINI -->
-      <div class="tabpanel" data-panel="gemini">
-        <p class="theme-for">A IA do Google pra imagem, planilha e e-mail, direto no que você já usa.</p>
-        <div class="tut-list">
-          <a class="tut-card is-bridge" href="#dicas" data-tool="Gemini">
-            <div class="tc-meta"><span>GUIA COMPLETO</span><span class="tc-soon">CHEGANDO</span></div>
-            <h3>Guia completo chegando</h3>
-            <span class="go">Ver dicas de Gemini →</span>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== GESTÃO — método, não ferramenta ==================== -->
-  <section class="wrap">
-    <div class="eyebrow">Gestão</div>
-    <h2 class="sec-h">Método e gestão, não ferramenta.</h2>
-    <div class="tut-list">
-      <a class="tut-card" href="/diagnostico/">
-        <div class="tc-meta"><span>DIAGNÓSTICO</span><span>⏱ ~5 MIN</span><span>GRÁTIS</span></div>
-        <h3>Diagnóstico de IA + o mapa da sua empresa</h3>
-        <span class="go">Começar →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ==================== REGIÃO 2 — BIBLIOTECA DE DICAS ==================== -->
-  <section class="wrap" id="dicas">
-    <div class="rule"></div>
-    <div class="eyebrow">Dicas &amp; prompts</div>
-    <h2 class="dicas-h">IA na prática pro seu negócio.</h2>
-    <div id="toolbanner" class="toolbanner" hidden></div>
-    <div class="rchips" id="rchips"></div>
-    <div class="rgrid" id="rgrid"><p class="rload">Carregando dicas…</p></div>
-    <div class="rmore" id="rmore"></div>
+    <div class="ggrid" id="ggrid"><p class="rload">Carregando guias…</p></div>
 
     <div class="rcta">
       <h3>Quer uma dessas funcionando no seu negócio?</h3>
       <p>Eu instalo organização e IA sob medida, do jeito que faz sentido pra sua operação. Você para de perder tempo e passa a decidir com o sistema.</p>
       <a class="btn btn-primary" href="/papo">Falar comigo →</a>
-      <a class="rcta-ig" href="https://www.instagram.com/iagobald.ai/" target="_blank" rel="noreferrer">Toda semana tem dica nova no @iagobald.ai ↗</a>
+      <a class="rcta-ig" href="https://www.instagram.com/iagobald.ai/" target="_blank" rel="noreferrer">Toda semana tem guia novo no @iagobald.ai ↗</a>
     </div>
   </section>
 </main>
 
 <style>
-  /* Espaçamento vertical mais apertado (escopo desta página) */
-  main > section.wrap.hero{padding-top:120px;padding-bottom:40px}
-  main > section.wrap:not(.hero){padding-top:40px;padding-bottom:48px}
-  .hero .lead{max-width:74ch}
-  .eyebrow{margin-bottom:16px}
-  /* Região 1 — abas por ferramenta */
-  .sec-h{font-family:'Sora';font-weight:800;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.12;margin:0 0 16px}
-  /* banner do diagnóstico (porta de entrada) */
-  .diagbanner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid rgba(255,103,1,.42);border-radius:20px;padding:26px 30px;background:linear-gradient(120deg,rgba(255,103,1,.1),rgba(255,103,1,.02));transition:transform .2s,border-color .2s}
+  /* Espaçamento vertical enxuto (escopo desta página): hero curto, filtros logo no topo */
+  main > section.wrap.hero{padding-top:92px;padding-bottom:10px}
+  main > section.wrap:not(.hero){padding-top:12px;padding-bottom:12px}
+  .hero .title{margin:0;font-size:clamp(1.9rem,5.5vw,3rem)}
+  /* banner do diagnóstico (porta de entrada) — compacto */
+  .diagbanner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1px solid rgba(255,103,1,.42);border-radius:14px;padding:14px 20px;background:linear-gradient(120deg,rgba(255,103,1,.1),rgba(255,103,1,.02));transition:transform .2s,border-color .2s}
   .diagbanner:hover{transform:translateY(-2px);border-color:var(--orange)}
-  .diagbanner .db-eye{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:9px}
-  .diagbanner h2{font-family:'Sora';font-weight:800;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.2;color:var(--bege);margin:0;max-width:32ch}
-  .diagbanner .db-cta{font-family:'Sora';font-weight:700;font-size:1rem;color:#160a02;background:var(--orange);border-radius:12px;padding:14px 22px;white-space:nowrap;flex-shrink:0}
+  .diagbanner .db-eye{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:3px}
+  .diagbanner h2{font-family:'Sora';font-weight:700;font-size:clamp(1rem,2.1vw,1.2rem);line-height:1.25;color:var(--bege);margin:0;max-width:none}
+  .diagbanner .db-cta{font-family:'Sora';font-weight:700;font-size:.9rem;color:#160a02;background:var(--orange);border-radius:10px;padding:10px 16px;white-space:nowrap;flex-shrink:0}
   @media(max-width:620px){.diagbanner{flex-direction:column;align-items:flex-start}.diagbanner .db-cta{width:100%;text-align:center}}
-  .tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:0 0 26px}
-  .tab{font-family:'Space Mono',monospace;font-size:13.5px;letter-spacing:.02em;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;padding:11px 16px;margin-bottom:-1px;cursor:pointer;transition:color .18s,border-color .18s}
-  .tab:hover{color:var(--bege)}
-  .tab.active{color:var(--orange);border-bottom-color:var(--orange)}
-  .tabpanel{display:none;animation:fadein .2s ease}
-  .tabpanel.active{display:block}
-  @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-  .theme-for{color:var(--muted);font-size:14.5px;line-height:1.55;max-width:none;margin:0 0 16px}
-  /* card "em breve" */
-  .tut-card.is-soon{cursor:default;opacity:.92}
-  .tut-card.is-soon:hover{transform:none;border-color:var(--line);background:var(--card-bg)}
-  .tc-soon{color:var(--orange);font-weight:700}
-  .go.go-soon{color:var(--dim)}
-  /* card-ponte */
-  .tut-card.is-bridge{border-style:dashed}
 
-  /* Região 2 — biblioteca de dicas */
-  .dicas-h{font-family:'Sora';font-weight:800;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:0 0 14px}
-  .toolbanner[hidden]{display:none}
-  .toolbanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 4px;padding:12px 16px;border:1px solid var(--orange);border-radius:12px;background:rgba(255,103,1,.06);font-family:'Space Mono',monospace;font-size:12.5px;color:var(--bege)}
-  .toolbanner b{color:var(--orange)}
-  .toolbanner button{margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}
-  .toolbanner button:hover{color:var(--orange);border-color:var(--orange)}
-  .rchips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
-  .rchip{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.04em;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.15s;white-space:nowrap}
-  .rchip:hover{color:var(--bege);border-color:var(--muted)}
-  .rchip.active{background:var(--orange);border-color:var(--orange);color:#160a02;font-weight:700}
-  .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  .rcard{border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:10px}
-  .rcard .rcat{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
-  .rcard h3{font-family:'Sora';font-weight:700;font-size:1.08rem;line-height:1.3;margin:0}
-  .rcard .rpq{font-size:12.5px;color:var(--muted)}
-  .rcard .rres{font-size:14px;line-height:1.55;color:var(--bege);opacity:.92;margin:0}
-  .rcard .rferr{font-family:'Space Mono',monospace;font-size:12px}
-  .rcard .rferr a{color:var(--orange);text-decoration:none}
-  .rprompt{position:relative;background:var(--ink-dot,#0b0d1a);border:1px solid var(--line);border-radius:10px;padding:12px 12px 12px;margin-top:2px}
-  .rprompt pre{font-family:'Space Mono',monospace;font-size:12px;line-height:1.6;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word}
-  .rprompt .rcopy{position:absolute;top:8px;right:8px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:5px 9px;cursor:pointer}
-  .rprompt .rcopy:hover{background:var(--orange);color:#160a02}
+  /* Biblioteca */
+  .dicas-h{font-family:'Sora';font-weight:800;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:0 0 10px}
+  .lib-sub{color:var(--muted);font-size:15px;line-height:1.6;max-width:64ch;margin:0 0 24px}
+  .filters{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+  .fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .flabel{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);min-width:88px}
+  .fchip{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.02em;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.15s;white-space:nowrap}
+  .fchip:hover{color:var(--bege);border-color:var(--muted)}
+  .fchip.active{background:var(--orange);border-color:var(--orange);color:#160a02;font-weight:700}
+  .fbar{display:flex;align-items:center;gap:14px;margin:0 0 20px}
+  .fcount{font-family:'Space Mono',monospace;font-size:13px;color:var(--bege)}
+  .fclear{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.15s}
+  .fclear:hover{color:var(--orange);border-color:var(--orange)}
+  .fclear[hidden]{display:none}
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .gcard{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:16px;padding:22px 20px;background:rgba(255,255,255,.02);transition:transform .2s,border-color .2s,background .2s}
+  .gcard:hover{transform:translateY(-3px);border-color:rgba(255,103,1,.5);background:rgba(255,103,1,.03)}
+  .gc-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .gc-tool{display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 6px}
+  .gc-tool.any{color:var(--dim);padding-left:9px}
+  .gc-logo{width:14px;height:14px;object-fit:contain;display:block;flex-shrink:0}
+  .gcard h3{font-family:'Sora';font-weight:700;font-size:1.12rem;line-height:1.3;color:var(--bege);margin:0}
+  .gc-desc{font-size:14px;line-height:1.55;color:var(--muted);margin:0;flex:1}
+  .gc-prof{font-family:'Space Mono',monospace;font-size:11px;color:var(--dim);line-height:1.5}
+  .gc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;padding-top:12px;border-top:1px solid var(--line)}
+  .gc-n{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--muted)}
+  .gc-go{font-family:'Space Mono',monospace;font-size:12px;color:var(--orange)}
   .rload{color:var(--muted);font-family:'Space Mono',monospace;font-size:13px}
-  .rcard.rhot{outline:2px solid var(--orange);outline-offset:2px;box-shadow:0 0 0 5px rgba(255,103,1,.14)}
-  .rmore{display:flex;justify-content:center;margin:26px 0 0}
-  .rmore-btn{font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:.04em;color:var(--bege);background:transparent;border:1px solid var(--line);border-radius:999px;padding:11px 22px;cursor:pointer;transition:.18s}
-  .rmore-btn:hover{color:var(--orange);border-color:var(--orange)}
-  .rcta{margin:40px 0 8px;border:1px solid var(--line);border-radius:18px;padding:34px 28px;text-align:center;background:rgba(255,103,1,.04)}
+  .rcta{margin:44px 0 8px;border:1px solid var(--line);border-radius:18px;padding:34px 28px;text-align:center;background:rgba(255,103,1,.04)}
   .rcta h3{font-family:'Sora';font-weight:800;font-size:clamp(1.3rem,3.5vw,1.7rem);margin:0 0 10px}
   .rcta p{color:var(--muted);font-size:15px;line-height:1.6;max-width:560px;margin:0 auto 22px}
   .rcta .rcta-ig{display:block;margin-top:16px;font-family:'Space Mono',monospace;font-size:12.5px;color:var(--muted);text-decoration:none}
   .rcta .rcta-ig:hover{color:var(--orange)}
-  @media(max-width:520px){ .rgrid{grid-template-columns:1fr} }
+  @media(max-width:520px){ .ggrid{grid-template-columns:1fr} .flabel{min-width:0;width:100%} }
 </style>
 <footer>
   <div class="foot">
@@ -248,114 +123,102 @@
   </div>
 </footer>
 <script src="/assets/site.js"></script>
-<script>
-// Abas das trilhas (Região 1) + deep-link por #ferramenta (ex.: /recursos/#claude)
-(function(){
-  var tabs = document.querySelectorAll('#tooltabs .tab');
-  var panels = document.querySelectorAll('.tabpanels .tabpanel');
-  var valid = {};
-  tabs.forEach(function(t){ valid[t.dataset.tab] = true; });
-  function activate(name){
-    tabs.forEach(function(x){ var on = x.dataset.tab===name; x.classList.toggle('active', on); x.setAttribute('aria-selected', on?'true':'false'); });
-    panels.forEach(function(p){ p.classList.toggle('active', p.dataset.panel===name); });
-  }
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){
-      activate(t.dataset.tab);
-      if (history.replaceState) history.replaceState(null, '', '#' + t.dataset.tab);
-      else location.hash = t.dataset.tab;
-    });
-  });
-  function fromHash(){
-    var h = (location.hash || '').replace('#','').toLowerCase();
-    if (valid[h]) activate(h);
-  }
-  fromHash();
-  window.addEventListener('hashchange', fromHash);
-})();
-</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   var sb = supabase.createClient('https://rgunvvbtqeugzzxfnvhi.supabase.co','sb_publishable_-NZo96CyCR32RBLum8mEag_Z9yJ0SKX');
-  var grid = document.getElementById('rgrid'), chips = document.getElementById('rchips'), banner = document.getElementById('toolbanner'), more = document.getElementById('rmore');
-  var PAGE = 12;
-  var all = [], filtro = 'Todas', filtroTool = null, shown = PAGE;
-  // ordem fixa dos chips de área (o resto entra no fim, na ordem dos dados)
-  var CATS_ORDER = ['Marketing & Conteúdo','Comercial & Atendimento','Financeiro & Gestão','Operações & Produtividade','Por Nicho','Ferramentas'];
-  var esc = function(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); };
-  function card(r){
-    var cat = r.nicho ? esc(r.nicho) : esc(r.categoria);
-    var ferr = r.ferramenta ? '<div class="rferr">🛠 '+(r.ferramenta_url?('<a href="'+esc(r.ferramenta_url)+'" target="_blank" rel="noreferrer">'+esc(r.ferramenta)+' ↗</a>'):esc(r.ferramenta))+'</div>' : '';
-    var prompt = r.prompt ? '<div class="rprompt"><button class="rcopy" type="button">copiar</button><pre>'+esc(r.prompt)+'</pre></div>' : '';
-    var pq = r.pra_quem ? '<div class="rpq">Pra: '+esc(r.pra_quem)+'</div>' : '';
-    var res = r.resolve ? '<p class="rres">'+esc(r.resolve)+'</p>' : (r.gancho && !r.prompt ? '<p class="rres">'+esc(r.gancho)+'</p>' : '');
-    var anchor = r.palavra_chave ? ' id="r-'+esc(r.palavra_chave)+'"' : '';
-    return '<div class="rcard"'+anchor+'><div class="rcat">'+cat+'</div><h3>'+esc(r.titulo)+'</h3>'+pq+res+ferr+prompt+'</div>';
+  // Catálogo publicado. (Durante o pré-lançamento isto foi 'rascunho'.)
+  var STATUS = 'ativo';
+
+  var GROUPS = [
+    { key:'ferramentas', label:'Ferramenta', opts:['Muse','Claude','Lovable','ChatGPT','Gemini'] },
+    { key:'profissoes',  label:'Profissão',  opts:['Advogados','Médicos e clínicas','Engenheiros','Empresários e donos de PME','Contadores e financeiro','Prestadores de serviço'] },
+    { key:'funcoes',     label:'Área',       opts:['Marketing & Conteúdo','Comercial & Atendimento','Financeiro & Gestão','Operações & Produtividade'] }
+  ];
+
+  var LOGO = { 'Muse':'muse.png', 'Claude':'claude-mark.svg', 'Lovable':'lovable.svg', 'ChatGPT':'chatgpt.svg', 'Gemini':'gemini.svg' };
+
+  var sel = { ferramentas:new Set(), profissoes:new Set(), funcoes:new Set() };
+  var all = [];
+  var grid = document.getElementById('ggrid');
+  var filtersEl = document.getElementById('filters');
+  var countEl = document.getElementById('fcount');
+  var clearBtn = document.getElementById('fclear');
+
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };
+
+  function buildFilters(){
+    filtersEl.innerHTML = GROUPS.map(function(g){
+      var chips = g.opts.map(function(o){
+        return '<button class="fchip" type="button" data-group="'+g.key+'" data-val="'+esc(o)+'">'+esc(o)+'</button>';
+      }).join('');
+      return '<div class="fgroup"><span class="flabel">'+g.label+'</span>'+chips+'</div>';
+    }).join('');
+    filtersEl.querySelectorAll('.fchip').forEach(function(b){
+      b.addEventListener('click', function(){
+        var s = sel[b.dataset.group];
+        if (s.has(b.dataset.val)) s.delete(b.dataset.val); else s.add(b.dataset.val);
+        b.classList.toggle('active');
+        render();
+      });
+    });
   }
-  function jumpToHash(){
-    if(!location.hash || !/^#r-[\w-]+$/.test(location.hash)) return;
-    var el = document.querySelector(location.hash);
-    if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('rhot'); setTimeout(function(){ el.classList.remove('rhot'); }, 2800); }
+
+  function matchGroup(set, list){
+    if (set.size === 0) return true;          // grupo sem filtro: não restringe
+    if (!list || list.length === 0) return true; // guia universal: aparece sempre
+    for (var i=0;i<list.length;i++){ if (set.has(list[i])) return true; }
+    return false;                             // OU dentro do grupo
   }
-  function matchesTool(r){
-    if(!filtroTool) return true;
-    return (r.ferramenta||'').toLowerCase().indexOf(filtroTool.toLowerCase()) !== -1;
+  function visible(g){
+    return matchGroup(sel.ferramentas, g.ferramentas)
+        && matchGroup(sel.profissoes, g.profissoes)
+        && matchGroup(sel.funcoes, g.funcoes);  // E entre grupos
   }
+
+  function card(g){
+    var tools = (g.ferramentas && g.ferramentas.length)
+      ? g.ferramentas.map(function(t){
+          var l = LOGO[t] ? '<img class="gc-logo" src="/recursos/assets/logos/'+LOGO[t]+'" alt="" loading="lazy">' : '';
+          return '<span class="gc-tool">'+l+esc(t)+'</span>';
+        }).join('')
+      : '<span class="gc-tool any">Qualquer ferramenta</span>';
+    var profs = (g.profissoes && g.profissoes.length) ? g.profissoes.join(' · ') : 'Para qualquer profissão';
+    var nlabel = (typeof g.n_prompts === 'number') ? (g.n_prompts + (g.n_prompts===1?' prompt dentro':' prompts dentro')) : 'Guia completo';
+    return '<a class="gcard" href="'+esc(g.link_url)+'">'
+      + '<div class="gc-top">'+tools+'</div>'
+      + '<h3>'+esc(g.titulo)+'</h3>'
+      + '<p class="gc-desc">'+esc(g.descricao)+'</p>'
+      + '<div class="gc-prof">'+esc(profs)+'</div>'
+      + '<div class="gc-foot"><span class="gc-n">'+esc(nlabel)+'</span><span class="gc-go">Abrir →</span></div>'
+      + '</a>';
+  }
+
   function render(){
-    var list = all.filter(function(r){
-      return (filtro==='Todas' || r.categoria===filtro) && matchesTool(r);
+    var list = all.filter(visible);
+    grid.innerHTML = list.length ? list.map(card).join('')
+      : '<p class="rload">Nenhum guia com esses filtros. Tente tirar um filtro.</p>';
+    countEl.textContent = list.length + (list.length===1 ? ' guia' : ' guias');
+    var active = sel.ferramentas.size + sel.profissoes.size + sel.funcoes.size;
+    clearBtn.hidden = active === 0;
+  }
+
+  clearBtn.addEventListener('click', function(){
+    sel.ferramentas.clear(); sel.profissoes.clear(); sel.funcoes.clear();
+    filtersEl.querySelectorAll('.fchip.active').forEach(function(b){ b.classList.remove('active'); });
+    render();
+  });
+
+  buildFilters();
+  sb.from('recursos')
+    .select('titulo,descricao,link_url,ferramentas,profissoes,funcoes,n_prompts,sort_order')
+    .eq('status', STATUS)
+    .order('sort_order', { ascending:true })
+    .then(function(res){
+      if (res.error || !res.data){ grid.innerHTML = '<p class="rload">Não consegui carregar os guias agora.</p>'; return; }
+      all = res.data;
+      render();
     });
-    var pageList = list.slice(0, shown);
-    grid.innerHTML = pageList.map(card).join('') || '<p class="rload">Nada aqui com esse filtro.</p>';
-    var rest = list.length - pageList.length;
-    if(rest > 0){
-      more.innerHTML = '<button class="rmore-btn" type="button">Ver mais ('+rest+' restantes)</button>';
-      more.querySelector('.rmore-btn').onclick = function(){ shown = list.length; render(); };
-    } else {
-      more.innerHTML = '';
-    }
-  }
-  function updateBanner(){
-    if(filtroTool){
-      banner.hidden = false;
-      banner.innerHTML = 'Mostrando só dicas de <b>'+esc(filtroTool)+'</b><button type="button" id="clearTool">limpar filtro</button>';
-      banner.querySelector('#clearTool').onclick = function(){ setTool(null); };
-    } else {
-      banner.hidden = true; banner.innerHTML = '';
-    }
-  }
-  function setTool(tool){
-    filtroTool = tool; shown = PAGE;
-    if(tool){ filtro = 'Todas'; chips.querySelectorAll('.rchip').forEach(function(x){x.classList.toggle('active', x.dataset.c==='Todas');}); }
-    updateBanner(); render();
-  }
-  function buildChips(){
-    var present = all.map(function(r){return r.categoria;}).filter(function(v,i,a){return a.indexOf(v)===i;});
-    var ordered = CATS_ORDER.filter(function(c){return present.indexOf(c)!==-1;})
-      .concat(present.filter(function(c){return CATS_ORDER.indexOf(c)===-1;}));
-    var cats = ['Todas'].concat(ordered);
-    chips.innerHTML = cats.map(function(c){return '<button class="rchip'+(c===filtro?' active':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('');
-    chips.querySelectorAll('.rchip').forEach(function(b){ b.onclick=function(){ filtro=b.dataset.c; filtroTool=null; shown=PAGE; chips.querySelectorAll('.rchip').forEach(function(x){x.classList.toggle('active',x.dataset.c===filtro);}); updateBanner(); render(); }; });
-  }
-  grid.addEventListener('click', function(ev){
-    var b = ev.target.closest('.rcopy'); if(!b) return;
-    var pre = b.parentElement.querySelector('pre');
-    navigator.clipboard && navigator.clipboard.writeText(pre.innerText).then(function(){ b.textContent='copiado ✓'; setTimeout(function(){b.textContent='copiar';},1500); });
-  });
-  // card-ponte (ChatGPT/Gemini) → filtra a biblioteca pela ferramenta e desce
-  document.querySelectorAll('.tut-card.is-bridge[data-tool]').forEach(function(a){
-    a.addEventListener('click', function(ev){
-      ev.preventDefault();
-      setTool(a.dataset.tool);
-      document.getElementById('dicas').scrollIntoView({behavior:'smooth',block:'start'});
-    });
-  });
-  sb.from('recursos').select('categoria,nicho,titulo,pra_quem,resolve,ferramenta,ferramenta_url,prompt,gancho,palavra_chave,sort_order').eq('status','ativo').order('sort_order',{ascending:true}).then(function(res){
-    if(res.error || !res.data){ grid.innerHTML='<p class="rload">Não consegui carregar as dicas agora.</p>'; return; }
-    all = res.data; buildChips(); render(); setTimeout(jumpToHash, 120);
-  });
-  window.addEventListener('hashchange', jumpToHash);
 })();
 </script>
 </body>

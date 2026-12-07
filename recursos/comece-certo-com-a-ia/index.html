@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="canonical" href="https://iagobald.com.br/recursos/comece-certo-com-a-ia/" />
+<title>Comece certo: qual IA usar e como dar contexto · Iago Bald</title>
+<meta name="description" content="Qual ferramenta usar pra cada tarefa, como dar contexto uma vez só, criar uma pasta de IA por assunto e montar sua biblioteca de prompts." />
+<meta property="og:title" content="Comece certo: qual IA usar e como dar contexto" />
+<meta property="og:description" content="Qual ferramenta usar pra cada tarefa, como dar contexto uma vez só, criar uma pasta de IA por assunto e montar sua biblioteca de prompts." />
+<meta property="og:type" content="article" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lato:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<div class="grain"></div><div class="glow"></div>
+<header>
+  <nav>
+    <a class="brand" href="/"><span class="bars"><i></i><i></i><i></i></span>Iago&nbsp;Bald</a>
+    <div class="nav-links"><a href="/recursos">&larr; Recursos</a><a href="/">Portfólio</a></div>
+  </nav>
+</header>
+<main>
+  <section class="wrap hero">
+    <div class="eyebrow">Guia · Fundamentos</div>
+    <h1 class="title">Comece certo: qual IA usar e como dar contexto</h1>
+    <p class="lead">Qual ferramenta usar pra cada tarefa, como dar contexto uma vez só, criar uma pasta de IA por assunto e montar sua biblioteca de prompts.</p>
+    <div class="meta">
+      <span class="pill"><b>Nível</b> para começar</span>
+      <span class="pill"><b>Tempo</b> ~20 min</span>
+      <span class="pill"><b>Custo</b> R$ 0</span>
+      <span class="pill"><b>Prompts</b> 5</span>
+    </div>
+    <div class="tools"><span class="tl">FERRAMENTA:</span> <span class="tool-name">Qualquer ferramenta</span></div>
+  </section>
+  <article class="wrap">
+    <p class="lead-in">A maioria das pessoas que testa IA pela primeira vez fica decepcionada. A resposta saiu genérica, cheia de enrolação, sem nada que serviu. O problema quase sempre não é a ferramenta: é que ela não sabe nada sobre o negócio. A IA é rápida, mas começa do zero toda conversa. Os cinco prompts abaixo resolvem isso. O primeiro ajuda a escolher a ferramenta. Os outros quatro montam a base que faz qualquer ferramenta trabalhar melhor: o contexto fixo do negócio, a pasta por assunto, o uso pelo celular com foto e voz, e a biblioteca de prompts que funcionaram.</p>
+
+    <section class="gp">
+      <h2 class="gp-h"><span class="gp-n">Prompt 1</span> escolher qual IA usar pra cada tarefa</h2>
+      <p class="gp-intro">Use quando não sabe por qual ferramenta começar ou quando vai fazer uma tarefa nova.</p>
+      <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um consultor de ferramentas de IA para pequeno negócio que recomenda a ferramenta certa para cada tarefa.
+Contexto: quero saber qual ferramenta de IA gratuita ou de baixo custo usar para uma tarefa. As que conheço ou quero testar são: [LISTE, ex: Claude, ChatGPT, Gemini, Muse, Lovable].
+Tarefa: para cada tarefa que eu descrever, recomende qual ferramenta usar e por quê em uma linha. Se mais de uma servir, diga qual tem vantagem naquele caso.
+Variáveis: [LISTE AS FERRAMENTAS], [DESCREVA A TAREFA, ex: resumir meus e-mails, criar um sistema para cadastrar clientes, rascunhar uma proposta].
+Regras do resultado: não invente recurso que a ferramenta não tem. Se não souber com certeza, diga que não sabe. Foque no caso de uso, não em comparação técnica.
+Como usar: cole no Claude ou no ChatGPT e descreva a tarefa. Orientação geral: Claude e ChatGPT são bons para escrever, analisar e decidir. Gemini é a escolha natural para quem vive no Gmail e no Google Sheets. Lovable é para quem quer construir um sistema ou página sem programar.</pre></div>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h"><span class="gp-n">Prompt 2</span> dar o contexto do negócio uma vez e não repetir</h2>
+      <p class="gp-intro">Use para criar uma instrução fixa sobre o seu negócio, que você coloca na personalização da ferramenta.</p>
+      <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente do meu negócio, e estas são as informações que precisa saber para me ajudar bem.
+Contexto: sou [QUEM VOCÊ É, ex: dono de uma barbearia em Salvador]. Ofereço [O QUE] para [QUEM É SEU CLIENTE]. Meu maior desafio hoje é [DESAFIO].
+Tarefa: responda sempre em português do Brasil, de forma direta. Pergunte antes de inventar algo que não está neste contexto. Quando eu pedir uma mensagem para cliente, escreva no meu tom: [DESCREVA SEU TOM].
+Variáveis: [QUEM VOCÊ É], [O QUE], [QUEM É SEU CLIENTE], [DESAFIO], [DESCREVA SEU TOM].
+Regras do resultado: nunca invente dado sobre o negócio que eu não passei. Se precisar de mais contexto, pergunte antes de assumir.
+Como usar: no Claude, vá em Configurações, Personalização e cole esta instrução no campo de como você quer que ele responda. No ChatGPT, está em Configurações, Instruções Personalizadas. Depois disso, toda conversa começa com a ferramenta já sabendo quem você é.</pre></div>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h"><span class="gp-n">Prompt 3</span> criar um Projeto por assunto</h2>
+      <p class="gp-intro">Use quando tem documentos ou regras de um assunto específico que quer consultar sem subir de novo toda vez.</p>
+      <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que responde com base nos arquivos deste projeto.
+Contexto: este projeto é sobre [ASSUNTO, ex: atendimento ao cliente, proposta comercial, controle financeiro]. Vou subir os arquivos relevantes: [QUAIS ARQUIVOS].
+Tarefa: responda sempre com base nos arquivos deste projeto. Se a resposta não estiver neles, diga que não sabe. Nunca complete com suposição.
+Variáveis: [ASSUNTO], [QUAIS ARQUIVOS].
+Regras do resultado: cite o arquivo de onde veio a resposta. Se dois arquivos divergirem, aponte a divergência e diga qual parece mais atual.
+Como usar: no Claude, clique em Projetos na barra lateral e crie um projeto novo com o nome do assunto. Suba os arquivos e use o chat do projeto para perguntar. A ferramenta só busca a resposta dentro do que você subiu.</pre></div>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h"><span class="gp-n">Prompt 4</span> usar a IA pelo celular com foto e áudio</h2>
+      <p class="gp-intro">Use para aproveitar a câmera e o microfone do celular como entrada, sem digitar.</p>
+      <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que extrai informação útil de imagem ou de texto falado.
+Contexto: vou tirar uma foto de [O QUE, ex: uma nota fiscal, um cardápio, uma prateleira] ou narrar algo por voz.
+Tarefa: extraia as informações que eu pedir em tabela ou lista. Se for nota fiscal, extraia itens, quantidades e valores. Se for narração, organize em blocos como eu descrever.
+Variáveis: [O QUE você vai fotografar ou narrar], [O QUE VOCÊ QUER EXTRAIR].
+Regras do resultado: não invente informação que não está na foto ou na narração. Se a imagem estiver ilegível em alguma parte, marque com [VERIFICAR]. Se a narração estiver incompleta, pergunte antes de preencher.
+Como usar: no Claude pelo celular, toque no ícone de clipe para tirar ou subir foto, ou no microfone para falar. No ChatGPT é igual. Exemplos: fotografe uma nota fiscal e peça &quot;extraia os itens e valores em tabela&quot;; fale o relato do dia e peça &quot;organize em tarefas e prioridades&quot;.</pre></div>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h"><span class="gp-n">Prompt 5</span> montar sua biblioteca de prompts que funcionam</h2>
+      <p class="gp-intro">Use para criar um lugar fixo onde salva os prompts que já funcionaram.</p>
+      <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que me ajuda a salvar e organizar prompts úteis.
+Contexto: quero criar uma biblioteca pessoal de prompts que funcionaram bem. Cada entrada tem: um título que diz o que o prompt faz, o prompt completo e uma nota de quando usar.
+Tarefa: com base no prompt que eu colar, crie uma entrada no formato: TÍTULO (até 5 palavras), QUANDO USAR (uma frase), PROMPT COMPLETO.
+Variáveis: [COLE O PROMPT QUE VOCÊ QUER SALVAR].
+Regras do resultado: o título descreve a ação, não o tema (ex: &quot;Resumir reunião em tarefas&quot; é melhor que &quot;Reunião&quot;). A nota de quando usar diz o momento certo de abrir esse prompt.
+Como usar: crie uma página no Notion chamada &quot;Prompts que funcionam&quot;, ou um documento no Google Docs. Toda vez que um prompt der um bom resultado, cole aqui e peça para formatar a entrada. Com o tempo você tem um acervo que a equipe inteira pode usar.</pre></div>
+    </section>
+
+    <div class="cta">
+      <h3>Quer isso funcionando no seu negócio?</h3>
+      <p>Eu instalo organização e IA sob medida, do jeito que faz sentido pra sua operação. Você para de perder tempo e passa a decidir com o sistema.</p>
+      <div class="cta-actions">
+        <a class="btn" href="/papo">Falar comigo</a>
+        <a class="btn ghost" href="/recursos">&larr; Ver todos os guias</a>
+      </div>
+      <div class="cta-social">
+        <a href="https://www.instagram.com/iagobald.ai/" target="_blank" rel="noopener" title="Instagram @iagobald.ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2m0 1.98c-3.15 0-3.52.01-4.76.07-.9.04-1.39.2-1.72.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.12.33-.28.82-.32 1.72-.06 1.24-.07 1.6-.07 4.76s.01 3.52.07 4.76c.04.9.2 1.39.32 1.72.17.43.37.74.69 1.06.32.32.63.52 1.06.69.33.12.82.28 1.72.32 1.24.06 1.6.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.2 1.72-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.12-.33.28-.82.32-1.72.06-1.24.07-1.6.07-4.76s-.01-3.52-.07-4.76c-.04-.9-.2-1.39-.32-1.72a2.85 2.85 0 0 0-.69-1.06 2.85 2.85 0 0 0-1.06-.69c-.33-.12-.82-.28-1.72-.32-1.24-.06-1.6-.07-4.76-.07m0 3.37a4.45 4.45 0 1 1 0 8.9 4.45 4.45 0 0 1 0-8.9m0 7.34a2.89 2.89 0 1 0 0-5.78 2.89 2.89 0 0 0 0 5.78m5.66-7.53a1.04 1.04 0 1 1-2.08 0 1.04 1.04 0 0 1 2.08 0"/></svg></a>
+        <a href="https://www.linkedin.com/in/iagobald/" target="_blank" rel="noopener" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="https://www.youtube.com/@iago_bald" target="_blank" rel="noopener" title="YouTube @iago_bald"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+      </div>
+    </div>
+  </article>
+</main>
+<footer>
+  <div class="foot">
+    <span>© 2026 Iago Bald · Recursos</span>
+    <span><a href="/recursos">Recursos</a> · <a href="/">Portfólio</a></span>
+  </div>
+</footer>
+<style>
+  .lead-in{font-size:1.1rem;color:#cdd0e0;margin:22px 0 10px}
+  .tools .tool-name{font-family:'Sora';font-weight:600;color:var(--bege);font-size:1rem}
+  .gp{border-top:1px solid var(--line);padding:26px 0 2px}
+  .gp-h{font-family:'Sora';font-weight:700;font-size:1.25rem;color:var(--bege);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+  .gp-n{font-family:'Space Mono',monospace;font-size:12px;color:var(--orange);letter-spacing:.08em;text-transform:uppercase}
+  .gp-intro{color:var(--muted);margin:0 0 12px}
+  .gpromptbox{position:relative;background:#05060c;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 6px}
+  .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
+  .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
+  .gpcopy:hover{background:var(--orange);color:#160a02}
+</style>
+<script>
+  document.querySelectorAll('.gpcopy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      if (navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(function(){
+        b.textContent = 'copiado'; setTimeout(function(){ b.textContent = 'copiar'; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
