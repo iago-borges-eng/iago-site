@@ -127,9 +127,8 @@
 <script>
 (function(){
   var sb = supabase.createClient('https://rgunvvbtqeugzzxfnvhi.supabase.co','sb_publishable_-NZo96CyCR32RBLum8mEag_Z9yJ0SKX');
-  // Pré-lançamento: mostra os guias novos (catálogo em rascunho) por padrão.
-  // NO CUTOVER (ir ao ar): trocar para 'ativo'.
-  var STATUS = 'rascunho';
+  // Catálogo publicado. (Durante o pré-lançamento isto foi 'rascunho'.)
+  var STATUS = 'ativo';
 
   var GROUPS = [
     { key:'ferramentas', label:'Ferramenta', opts:['Muse','Claude','Lovable','ChatGPT','Gemini'] },
