@@ -35,8 +35,6 @@
 <main>
   <section class="wrap hero">
     <h1 class="title">Aprenda fazendo.</h1>
-    <p class="lead">Guias diretos pra você fazer sozinho: IA, tecnologia e organização, sem tecniquês e sem enrolação. Escolha a ferramenta, a sua profissão e a área, copie o prompt e use. Traduzir o complexo em simples é a minha função.</p>
-    <div class="rule"></div>
   </section>
 
   <!-- DESTAQUE — diagnóstico (porta de entrada) -->
@@ -52,10 +50,6 @@
 
   <!-- ==================== BIBLIOTECA UNIFICADA DE GUIAS ==================== -->
   <section class="wrap" id="guias">
-    <div class="eyebrow">Biblioteca</div>
-    <h2 class="dicas-h">Guias de IA pra usar hoje.</h2>
-    <p class="lib-sub">Marque os filtros que combinam com você. Cada guia ensina o conceito e já entrega os prompts prontos pra copiar.</p>
-
     <div class="filters" id="filters"></div>
 
     <div class="fbar">
@@ -75,17 +69,16 @@
 </main>
 
 <style>
-  /* Espaçamento vertical (escopo desta página) */
-  main > section.wrap.hero{padding-top:120px;padding-bottom:40px}
-  main > section.wrap:not(.hero){padding-top:40px;padding-bottom:48px}
-  .hero .lead{max-width:74ch}
-  .eyebrow{margin-bottom:16px}
-  /* banner do diagnóstico (porta de entrada) */
-  .diagbanner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid rgba(255,103,1,.42);border-radius:20px;padding:26px 30px;background:linear-gradient(120deg,rgba(255,103,1,.1),rgba(255,103,1,.02));transition:transform .2s,border-color .2s}
+  /* Espaçamento vertical enxuto (escopo desta página): hero curto, filtros logo no topo */
+  main > section.wrap.hero{padding-top:92px;padding-bottom:12px}
+  main > section.wrap:not(.hero){padding-top:14px;padding-bottom:40px}
+  .hero .title{margin:0;font-size:clamp(1.9rem,5.5vw,3rem)}
+  /* banner do diagnóstico (porta de entrada) — compacto */
+  .diagbanner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1px solid rgba(255,103,1,.42);border-radius:14px;padding:14px 20px;background:linear-gradient(120deg,rgba(255,103,1,.1),rgba(255,103,1,.02));transition:transform .2s,border-color .2s}
   .diagbanner:hover{transform:translateY(-2px);border-color:var(--orange)}
-  .diagbanner .db-eye{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:9px}
-  .diagbanner h2{font-family:'Sora';font-weight:800;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.2;color:var(--bege);margin:0;max-width:32ch}
-  .diagbanner .db-cta{font-family:'Sora';font-weight:700;font-size:1rem;color:#160a02;background:var(--orange);border-radius:12px;padding:14px 22px;white-space:nowrap;flex-shrink:0}
+  .diagbanner .db-eye{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:3px}
+  .diagbanner h2{font-family:'Sora';font-weight:700;font-size:clamp(1rem,2.1vw,1.2rem);line-height:1.25;color:var(--bege);margin:0;max-width:40ch}
+  .diagbanner .db-cta{font-family:'Sora';font-weight:700;font-size:.9rem;color:#160a02;background:var(--orange);border-radius:10px;padding:10px 16px;white-space:nowrap;flex-shrink:0}
   @media(max-width:620px){.diagbanner{flex-direction:column;align-items:flex-start}.diagbanner .db-cta{width:100%;text-align:center}}
 
   /* Biblioteca */
