@@ -8,6 +8,8 @@
 
 **NO AR desde 07/12/2026.** Mergeado na `main` e cutover feito: banco com **31 em `ativo`** (catálogo novo) e 65 em `inativo` (60 prompts antigos + 5 off-foco). Index lê `status='ativo'`. O resto deste doc descreve o que foi feito, como editar/regenerar e como reverter se precisar.
 
+> Atualizações pós-lançamento (07/12): páginas de guia temáveis (claro/escuro via site.js); logos de ferramenta no hero e no card; badge de área no card; ferramentas reauditadas (texto = Claude+ChatGPT+Gemini etc.); os 6 guias antigos padronizados (travessão/emoji/vendas); e os **25 guias ENRIQUECIDOS à mão** (outcome, callout, moldura por prompt, nota "o que esperar", fecho "na rotina"). ⚠️ `gen_guias.py` agora tem guard e NÃO sobrescreve guia com `class="outcome"`: editar guia existente = editar o HTML direto. Gabarito de riqueza: `conteudo-para-instagram/index.html`.
+
 ## O que é esta entrega
 
 A página `/recursos/` deixa de ter 3 blocos desconexos (abas por ferramenta, seção "Gestão", lista de prompts rasos) e vira **uma biblioteca única filtrável**. Os 60 prompts rasos viraram 25 guias ricos (página própria cada um). Os 6 guias que já existiam entram no mesmo catálogo. Total: 31 guias.
