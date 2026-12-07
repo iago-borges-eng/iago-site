@@ -223,12 +223,12 @@ TUTORIAIS = [
     ("muse-para-criadores", "Muse para quem vive de Instagram",
      "O fluxo de quem cria conteúdo todo dia, com um agente de IA na operação, sem virar refém de ferramenta.",
      ["Muse"], ["Empresários e donos de PME", "Prestadores de serviço"], ["Marketing & Conteúdo"]),
-    ("site-linktree-do-zero", "Site e Linktree com o Claude",
-     "Monte seu site e sua página de links do zero, conversando em português com o Claude.",
-     ["Claude"], [], ["Marketing & Conteúdo", "Operações & Produtividade"]),
     ("sistema-no-claude", "Sistema da sua empresa com o Claude",
      "Do zero a um sistema de verdade, com banco de dados, descrevendo o que precisa para o Claude.",
      ["Claude"], [], ["Operações & Produtividade"]),
+    ("site-linktree-do-zero", "Site e Linktree com o Claude",
+     "Monte seu site e sua página de links do zero, conversando em português com o Claude.",
+     ["Claude"], [], ["Marketing & Conteúdo", "Operações & Produtividade"]),
     ("sistema-no-lovable", "Sistema no Lovable",
      "Monte um sistema no navegador, com telas, banco e login, descrevendo o que precisa para a IA.",
      ["Lovable"], [], ["Operações & Produtividade"]),
@@ -244,8 +244,9 @@ def main():
         (d / "index.html").write_text(render_guide(g), encoding="utf-8")
     # SQL do catalogo
     sql = ["-- Catalogo de guias (status rascunho ate o cutover). Gerado por gen_guias.py",
+           "-- Ordem: os 6 guias ja existentes (mais bem feitos) no topo (1-6), os 25 novos em seguida (7-31).",
            "begin;"]
-    so = 1
+    so = 7
     for g in guides:
         sql.append(
             "insert into public.recursos (id, titulo, descricao, link_url, ferramentas, profissoes, funcoes, n_prompts, palavra_chave, gancho, status, sort_order) values "
@@ -254,6 +255,7 @@ def main():
                 sql_arr(g["ferramentas"]), sql_arr(g["profissoes"]), sql_arr(g["funcoes"]),
                 g["n_prompts"], sql_str(g["palavra_chave"]), sql_str(g["gancho"]), so))
         so += 1
+    so = 1
     for slug, titulo, desc, fe, pr, fu in TUTORIAIS:
         sql.append(
             "insert into public.recursos (id, titulo, descricao, link_url, ferramentas, profissoes, funcoes, n_prompts, palavra_chave, status, sort_order) values "

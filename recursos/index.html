@@ -70,21 +70,21 @@
 
 <style>
   /* Espaçamento vertical enxuto (escopo desta página): hero curto, filtros logo no topo */
-  main > section.wrap.hero{padding-top:92px;padding-bottom:12px}
-  main > section.wrap:not(.hero){padding-top:14px;padding-bottom:40px}
+  main > section.wrap.hero{padding-top:92px;padding-bottom:10px}
+  main > section.wrap:not(.hero){padding-top:12px;padding-bottom:12px}
   .hero .title{margin:0;font-size:clamp(1.9rem,5.5vw,3rem)}
   /* banner do diagnóstico (porta de entrada) — compacto */
   .diagbanner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1px solid rgba(255,103,1,.42);border-radius:14px;padding:14px 20px;background:linear-gradient(120deg,rgba(255,103,1,.1),rgba(255,103,1,.02));transition:transform .2s,border-color .2s}
   .diagbanner:hover{transform:translateY(-2px);border-color:var(--orange)}
   .diagbanner .db-eye{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:3px}
-  .diagbanner h2{font-family:'Sora';font-weight:700;font-size:clamp(1rem,2.1vw,1.2rem);line-height:1.25;color:var(--bege);margin:0;max-width:40ch}
+  .diagbanner h2{font-family:'Sora';font-weight:700;font-size:clamp(1rem,2.1vw,1.2rem);line-height:1.25;color:var(--bege);margin:0;max-width:none}
   .diagbanner .db-cta{font-family:'Sora';font-weight:700;font-size:.9rem;color:#160a02;background:var(--orange);border-radius:10px;padding:10px 16px;white-space:nowrap;flex-shrink:0}
   @media(max-width:620px){.diagbanner{flex-direction:column;align-items:flex-start}.diagbanner .db-cta{width:100%;text-align:center}}
 
   /* Biblioteca */
   .dicas-h{font-family:'Sora';font-weight:800;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:0 0 10px}
   .lib-sub{color:var(--muted);font-size:15px;line-height:1.6;max-width:64ch;margin:0 0 24px}
-  .filters{display:flex;flex-direction:column;gap:14px;margin:0 0 20px}
+  .filters{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
   .fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .flabel{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);min-width:88px}
   .fchip{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.02em;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.15s;white-space:nowrap}
@@ -126,8 +126,9 @@
 <script>
 (function(){
   var sb = supabase.createClient('https://rgunvvbtqeugzzxfnvhi.supabase.co','sb_publishable_-NZo96CyCR32RBLum8mEag_Z9yJ0SKX');
-  var PREVIEW = /[?&]preview=1/.test(location.search);
-  var STATUS = PREVIEW ? 'rascunho' : 'ativo';
+  // Pré-lançamento: mostra os guias novos (catálogo em rascunho) por padrão.
+  // NO CUTOVER (ir ao ar): trocar para 'ativo'.
+  var STATUS = 'rascunho';
 
   var GROUPS = [
     { key:'ferramentas', label:'Ferramenta', opts:['Muse','Claude','Lovable','ChatGPT','Gemini'] },

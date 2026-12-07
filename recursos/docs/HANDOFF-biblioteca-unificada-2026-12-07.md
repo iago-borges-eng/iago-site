@@ -18,7 +18,7 @@ A página `/recursos/` deixa de ter 3 blocos desconexos (abas por ferramenta, se
 ## O que já está feito (git, branch `feat/recursos-biblioteca-unificada`)
 
 - **25 páginas de guia** em `recursos/<slug>/index.html` (padrão das 6 que já existiam, usam `../style.css`, caixa de prompt `.gpromptbox` com botão `.gpcopy`).
-- **`recursos/index.html`** reescrita: hero "Aprenda fazendo" + banner do diagnóstico mantidos; abas/Gestão/prompts-de-uma-linha removidos; filtros + grade de cards. Query: `status = 'ativo'`, ou `'rascunho'` quando a URL tem `?preview=1`.
+- **`recursos/index.html`** reescrita: hero curto "Aprenda fazendo" + banner do diagnóstico compacto (sem lead, sem "Biblioteca", sem "Guias de IA pra usar hoje"); abas/Gestão/prompts-de-uma-linha removidos; filtros logo no topo + grade de cards. **Query: constante `var STATUS = 'rascunho'`** (pré-lançamento mostra o catálogo novo sem precisar de parâmetro). **No cutover: trocar `STATUS` para `'ativo'`.** Ordem da grade: os 6 guias já existentes (mais bem feitos: Muse, Claude, Lovable) no topo (sort_order 1-6), os 25 novos em seguida (7-31).
 - **`sitemap.xml`**: +25 URLs dos guias (lastmod 2026-12-07). As 6 URLs antigas intactas.
 - **`recursos/docs/`**: `biblioteca-guias-unificada.md` (fonte única), `gen_guias.py` (gerador), `catalogo.sql` (inserts gerados), e este handoff.
 
@@ -60,7 +60,8 @@ update public.recursos set status='inativo' where status='ativo' and ferramentas
 commit;
 ```
    ⚠️ Cuidado com a ordem: o 1º update promove os 31 (que ganham `ativo`), por isso o 2º filtra `ferramentas is null` pra pegar SÓ os 60 antigos (os novos têm `ferramentas` preenchido, mesmo que `{}` — atenção: os universais têm `'{}'` que NÃO é null, então o filtro `is null` não os pega; conferir). **Alternativa mais segura:** antes do cutover, pegar os IDs dos 60 antigos (`select id from recursos where status='ativo'`) e usar `where id in (...)`. Recomendado: capturar os 60 IDs ANTES de promover os rascunhos.
-2. `git checkout main && git merge --no-ff feat/recursos-biblioteca-unificada && git push` (Cloudflare publica).
+2. Editar `recursos/index.html`: `var STATUS = 'rascunho'` → `'ativo'`. Commitar.
+3. `git checkout main && git merge --no-ff feat/recursos-biblioteca-unificada && git push` (Cloudflare publica).
 3. Conferir `iagobald.com.br/recursos` ao vivo (sem `?preview`): deve mostrar os 31; os 6 guias antigos abrem; 5 inativos fora.
 4. Janela curta no cutover: entre o deploy e o flip de status pode haver segundos em que a página nova lê dados antigos. Fazer o flip de status logo após confirmar o deploy.
 
