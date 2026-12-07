@@ -6,7 +6,7 @@
 
 ## Estado em uma frase
 
-Fases 1 e 2 PRONTAS e verificadas local/ao vivo contra o banco. **Nada em produção mudou. Nada foi ao ar.** Falta só o Iago conferir o preview e dar o "vai ao ar" (cutover). O trabalho está todo em git (branch acima) e no Supabase (linhas `rascunho`).
+**NO AR desde 07/12/2026.** Mergeado na `main` e cutover feito: banco com **31 em `ativo`** (catálogo novo) e 65 em `inativo` (60 prompts antigos + 5 off-foco). Index lê `status='ativo'`. O resto deste doc descreve o que foi feito, como editar/regenerar e como reverter se precisar.
 
 ## O que é esta entrega
 
