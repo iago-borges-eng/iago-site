@@ -18,6 +18,8 @@ FUNC_SHORT = {"Marketing & Conteúdo": "Marketing",
               "Comercial & Atendimento": "Comercial",
               "Financeiro & Gestão": "Financeiro",
               "Operações & Produtividade": "Operações"}
+LOGO = {"Muse": "muse.png", "Claude": "claude-mark.svg", "Lovable": "lovable.svg",
+        "ChatGPT": "chatgpt.svg", "Gemini": "gemini.svg"}
 
 def taglist(raw):
     raw = raw.strip()
@@ -96,13 +98,14 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lato:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../style.css" />
+<script>document.documentElement.setAttribute('data-theme',(localStorage.getItem('tema')||'light'))</script>
 </head>
 <body>
 <div class="grain"></div><div class="glow"></div>
-<header>
+<header id="hdr">
   <nav>
     <a class="brand" href="/"><span class="bars"><i></i><i></i><i></i></span>Iago&nbsp;Bald</a>
-    <div class="nav-links"><a href="/recursos">&larr; Recursos</a><a href="/">Portfólio</a></div>
+    <div class="nav-links" id="navLinks"><a href="/recursos">&larr; Recursos</a><a href="/">Portfólio</a></div>
   </nav>
 </header>
 <main>
@@ -116,7 +119,7 @@ HEAD = """<!DOCTYPE html>
       <span class="pill"><b>Custo</b> {custo}</span>
       <span class="pill"><b>Prompts</b> {nprompts}</span>
     </div>
-    <div class="tools"><span class="tl">{tools_label}</span> <span class="tool-name">{tools}</span></div>
+    <div class="tools"><span class="tl">{tools_label}</span> {tools_html}</div>
   </section>
   <article class="wrap">
     <p class="lead-in">{abertura}</p>
@@ -152,7 +155,7 @@ FOOT = """
   </div>
 </footer>
 <style>
-  .lead-in{font-size:1.1rem;color:#cdd0e0;margin:22px 0 10px}
+  .lead-in{font-size:1.1rem;color:var(--prose-soft);margin:22px 0 10px}
   .tools .tool-name{font-family:'Sora';font-weight:600;color:var(--bege);font-size:1rem}
   .gp{border-top:1px solid var(--line);padding:26px 0 2px}
   .gp-h{font-family:'Sora';font-weight:700;font-size:1.25rem;color:var(--bege);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
@@ -163,6 +166,7 @@ FOOT = """
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
 </style>
+<script src="/assets/site.js"></script>
 <script>
   document.querySelectorAll('.gpcopy').forEach(function(b){
     b.addEventListener('click', function(){
@@ -182,14 +186,20 @@ def esc(s):
 
 def render_guide(g):
     eyebrow = FUNC_SHORT.get(g["funcoes"][0], g["funcoes"][0]) if g["funcoes"] else "Fundamentos"
-    tools = ", ".join(g["ferramentas"]) if g["ferramentas"] else "Qualquer ferramenta"
-    tools_label = "FERRAMENTAS:" if len(g["ferramentas"]) != 1 else "A FERRAMENTA:"
-    if not g["ferramentas"]:
+    if g["ferramentas"]:
+        tools_label = "FERRAMENTA:" if len(g["ferramentas"]) == 1 else "FERRAMENTAS:"
+        tools_html = "".join(
+            '<span class="t-chip">%s%s</span>' % (
+                ('<img src="../assets/logos/%s" alt="" loading="lazy">' % LOGO[t]) if t in LOGO else "",
+                esc(t))
+            for t in g["ferramentas"])
+    else:
         tools_label = "FERRAMENTA:"
+        tools_html = '<span class="t-any">Qualquer ferramenta</span>'
     out = HEAD.format(site=SITE, slug=g["slug"], title_esc=esc(g["titulo"]),
                       desc_esc=esc(g["descricao"]), eyebrow=esc(eyebrow),
                       nivel=esc(g["nivel"]), tempo=esc(g["tempo"]), custo=esc(g["custo"]),
-                      nprompts=g["n_prompts"], tools=esc(tools), tools_label=tools_label,
+                      nprompts=g["n_prompts"], tools_html=tools_html, tools_label=tools_label,
                       abertura=esc(g["abertura"]))
     for p in g["prompts"]:
         intros = "".join('      <p class="gp-intro">%s</p>\n' % esc(i) for i in p["intro"])

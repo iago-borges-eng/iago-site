@@ -13,13 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lato:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../style.css" />
+<script>document.documentElement.setAttribute('data-theme',(localStorage.getItem('tema')||'light'))</script>
 </head>
 <body>
 <div class="grain"></div><div class="glow"></div>
-<header>
+<header id="hdr">
   <nav>
     <a class="brand" href="/"><span class="bars"><i></i><i></i><i></i></span>Iago&nbsp;Bald</a>
-    <div class="nav-links"><a href="/recursos">&larr; Recursos</a><a href="/">Portfólio</a></div>
+    <div class="nav-links" id="navLinks"><a href="/recursos">&larr; Recursos</a><a href="/">Portfólio</a></div>
   </nav>
 </header>
 <main>
@@ -33,7 +34,7 @@
       <span class="pill"><b>Custo</b> R$ 0</span>
       <span class="pill"><b>Prompts</b> 2</span>
     </div>
-    <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="tool-name">ChatGPT, Gemini</span></div>
+    <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
     <p class="lead-in">A maioria das propostas falha porque começa pelo preço. O cliente abre o documento, vê o número e fecha. Não leu o diagnóstico, não entendeu o que está incluído, não viu o prazo nem o próximo passo. Uma proposta que funciona começa pelo problema do cliente, mostra que você entendeu a situação, descreve o que vai entregar e só então apresenta o investimento. O primeiro prompt gera essa estrutura completa. Para montar o visual, dá pra usar uma ferramenta de apresentação que transforma texto em slides, como o Gamma. O segundo prompt gera a mensagem curta de WhatsApp para acompanhar o envio.</p>
@@ -82,7 +83,7 @@ Como usar: cole no ChatGPT ou no Claude, ajuste para o seu tom e envie junto com
   </div>
 </footer>
 <style>
-  .lead-in{font-size:1.1rem;color:#cdd0e0;margin:22px 0 10px}
+  .lead-in{font-size:1.1rem;color:var(--prose-soft);margin:22px 0 10px}
   .tools .tool-name{font-family:'Sora';font-weight:600;color:var(--bege);font-size:1rem}
   .gp{border-top:1px solid var(--line);padding:26px 0 2px}
   .gp-h{font-family:'Sora';font-weight:700;font-size:1.25rem;color:var(--bege);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
@@ -93,6 +94,7 @@ Como usar: cole no ChatGPT ou no Claude, ajuste para o seu tom e envie junto com
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
 </style>
+<script src="/assets/site.js"></script>
 <script>
   document.querySelectorAll('.gpcopy').forEach(function(b){
     b.addEventListener('click', function(){
