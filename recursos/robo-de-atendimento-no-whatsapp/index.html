@@ -37,28 +37,55 @@
     <div class="tools"><span class="tl">FERRAMENTA:</span> <span class="t-any">Qualquer ferramenta</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">O WhatsApp Business, o app gratuito da Meta para empresas, já inclui respostas automáticas. Você configura uma mensagem de boas-vindas para quem entra em contato pela primeira vez, uma mensagem de ausência para fora do horário e respostas rápidas para as perguntas que chegam todo dia. Tudo sem pagar serviço externo, direto no aplicativo. O que a maioria não faz é pensar nas mensagens com cuidado antes de configurar. Os dois prompts abaixo ajudam a redigir o texto das suas respostas, para você colar nas configurações do app. Por isso a etiqueta de ferramenta é &quot;todas&quot;: o robô é nativo, não é uma ferramenta externa.</p>
+    <p class="lead-in">O WhatsApp Business, o app gratuito da Meta para empresas, já inclui respostas automáticas. Você configura uma mensagem de boas-vindas para quem entra em contato pela primeira vez, uma mensagem de ausência para fora do horário e respostas rápidas para as perguntas que chegam todo dia. Tudo sem pagar serviço externo, direto no aplicativo. O problema é que a maioria das mensagens configuradas são genéricas demais: o cliente chega, lê um texto frio e some antes de receber atenção real.</p>
+    <p>Este guia serve para qualquer negócio que receba pedidos pelo WhatsApp: salão, clínica, oficina, contabilidade, loja, prestador de serviço. A ferramenta é o próprio WhatsApp Business, já instalado no celular. Os dois prompts aqui servem para redigir os textos que você vai colar nas configurações do app.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Uma mensagem de boas-vindas e uma de ausência no tom do seu negócio, prontas pra configurar.</li>
+        <li>Cinco respostas rápidas cobrindo as perguntas que chegam todo dia: horário, pagamento, localização, prazo e como contratar.</li>
+        <li>Um fluxo de três mensagens automáticas que apresenta o negócio, coleta dados de agendamento e direciona dúvidas gerais.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de configurar</div>
+      <p>Preencha os colchetes com os dados reais do seu negócio antes de colar no app. Mensagem automática com "[HORÁRIO]" no texto afasta o cliente em vez de ajudar.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> FAQ do negócio para configurar no app</h2>
-      <p class="gp-intro">Use para gerar as respostas que resolvem as perguntas que chegam todo dia.</p>
+      <p class="gp-intro">Toda semana chegam as mesmas perguntas: horário, endereço, formas de pagamento, como agendar. Responder uma a uma, sempre do zero, é onde o tempo some. Este prompt gera de uma vez os três textos que ficam rodando sozinhos no WhatsApp Business: a saudação de boas-vindas, a mensagem de ausência e as cinco respostas rápidas que cobrem o básico.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de atendimento de um negócio de [RAMO, ex: salão de beleza, escritório de contabilidade, oficina mecânica].
 Contexto: vou configurar as respostas rápidas e a mensagem de boas-vindas no WhatsApp Business. Dados do negócio: horário [HORÁRIO], endereço ou cidade [ENDEREÇO OU CIDADE], formas de pagamento [PAGAMENTOS], prazo médio [PRAZO], produto ou serviço principal [PRODUTO PRINCIPAL].
 Tarefa: escreva: 1) uma mensagem de boas-vindas para o primeiro contato (máximo 4 linhas), 2) uma mensagem de ausência para fora do horário (máximo 3 linhas), 3) cinco respostas rápidas cobrindo horário, localização, pagamento, prazo e como contratar ou agendar.
 Variáveis: [RAMO], [HORÁRIO], [ENDEREÇO OU CIDADE], [PAGAMENTOS], [PRAZO], [PRODUTO PRINCIPAL], [SEU NOME OU NOME DO NEGÓCIO].
 Regras do resultado: cada texto curto, tom educado sem ser formal, sem prometer o que não pode cumprir.
 Como usar: gere os textos no ChatGPT ou no Claude com as variáveis preenchidas. Depois, no WhatsApp Business, vá em Configurações, Ferramentas de negócios, e configure cada texto no campo certo: Mensagem de saudação, Mensagem de ausência e Respostas rápidas. Nenhuma ferramenta externa é necessária.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> três blocos de texto prontos, curtos, no tom que você pediu. Leia em voz alta antes de colar: se soar robótico, peça uma versão mais próxima do seu jeito de falar. As respostas rápidas ficam no WhatsApp Business com um atalho de texto que você define.</p>
     </section>
 
     <section class="gp">
-      <h2 class="gp-h"><span class="gp-n">Prompt 2</span> robô que apresenta o negócio e confirma reserva ou agendamento</h2>
-      <p class="gp-intro">Use para montar um fluxo inicial que responde sobre o serviço e já coleta dados para agendar.</p>
+      <h2 class="gp-h"><span class="gp-n">Prompt 2</span> Robô que apresenta o negócio e confirma reserva ou agendamento</h2>
+      <p class="gp-intro">O Prompt 1 cobre as perguntas frequentes. Este vai um passo além: monta um fluxo de três momentos para o cliente que acabou de entrar em contato. O primeiro momento apresenta o negócio e convida o cliente a dizer o que precisa. O segundo coleta os dados para confirmar o agendamento. O terceiro trata as dúvidas gerais e indica quando um atendente humano entra. Tudo configurado como respostas rápidas no próprio app.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de atendimento de [NOME DO NEGÓCIO], um negócio de [RAMO].
 Contexto: quero um fluxo de atendimento automático no WhatsApp Business para receber novos contatos, apresentar o que ofereço e confirmar reservas ou agendamentos sem responder manualmente cada mensagem inicial.
 Tarefa: escreva as mensagens de um fluxo com três momentos: 1) primeira mensagem automática, com apresentação do negócio e convite para o cliente dizer o que precisa, 2) resposta para quem quer reservar ou agendar, pedindo nome, data e horário preferido e número de pessoas se aplicável, 3) resposta de dúvidas gerais, com endereço ou link, horário e como falar com um atendente humano.
 Variáveis: [NOME DO NEGÓCIO], [RAMO], [O QUE OFERECE], [ENDEREÇO OU LINK], [HORÁRIO], [COMO FALAR COM ATENDENTE].
 Regras do resultado: cada mensagem com no máximo 5 linhas, tom educado e direto, sem menu numerado artificial, sem forçar decisão imediata.
 Como usar: gere os textos no Claude ou no ChatGPT. Configure cada mensagem nas Ferramentas de negócios do WhatsApp Business: a primeira como Mensagem de saudação e as demais como Respostas rápidas com atalhos de texto. Tudo dentro do app, sem custo adicional.</pre></div>
+      <p class="gp-note"><b>Dica:</b> defina atalhos curtos para cada resposta rápida, como "/agenda" para o bloco de agendamento e "/info" para dúvidas gerais. Quanto mais fácil de disparar, mais você usa na prática.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Você faz uma vez, funciona pra sempre. Ordem prática:</p>
+      <ol class="flow">
+        <li><b>Primeiro:</b> rode o Prompt 1, preencha as variáveis com os dados reais do seu negócio e configure os três textos no WhatsApp Business (Configurações, Ferramentas de negócios).</li>
+        <li><b>Depois:</b> se o seu negócio trabalha com agendamento ou reserva, rode o Prompt 2 e adicione as respostas rápidas do fluxo.</li>
+        <li><b>Revisão trimestral:</b> releia as mensagens a cada três meses. Horário, forma de pagamento ou serviço principal mudou? Atualize o texto.</li>
+      </ol>
     </section>
 
     <div class="cta">

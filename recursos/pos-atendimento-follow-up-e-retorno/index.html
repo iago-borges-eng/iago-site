@@ -37,44 +37,63 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">A conta que não fecha quase nunca é por causa do preço. É por causa do silêncio. O cliente pede o orçamento, você manda, e os dois ficam esperando o outro falar. Quem retoma a conversa primeiro, sem pressionar, fica com o trabalho. O mesmo vale pra quem já comprou uma vez: ele não volta porque esqueceu de você, não porque ficou insatisfeito. Os quatro prompts abaixo montam as mensagens desses três momentos: o orçamento que ficou no ar, o cliente que não recompra, e a pesquisa que te diz se ele voltaria. Você preenche os colchetes e manda. Não é para soar automático, é para soar como alguém que lembrou dele.</p>
+    <p class="lead-in">A conta que não fecha quase nunca é por causa do preço. É por causa do silêncio. O cliente pede o orçamento, você manda, e os dois ficam esperando o outro falar. Quem retoma a conversa primeiro, sem pressionar, fica com o trabalho. O mesmo vale pra quem já comprou uma vez: ele não volta porque esqueceu de você, não porque ficou insatisfeito.</p>
+    <p>Este guia serve para negócios de qualquer ramo que tenham clientes recorrentes ou ciclo de retorno: salões, clínicas, prestadores de serviço, lojas. Claude, ChatGPT e Gemini fazem o mesmo trabalho aqui, basta preencher os colchetes com o que é real no seu negócio.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Uma sequência de 4 mensagens de follow-up para o orçamento que ficou sem resposta, com ângulo diferente em cada dia.</li>
+        <li>Três mensagens de pós-atendimento que transformam uma compra em recompra sem soar como cobrança.</li>
+        <li>Mensagens de reativação para clientes que sumiram, incluindo aniversário e "sentimos sua falta".</li>
+        <li>Uma pesquisa de satisfação curta e o prompt que lê e agrupa as respostas para você.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>Preencha os colchetes com os dados reais do seu negócio e do atendimento. Ajuste uma palavra ou outra para o texto soar como você fala, não como mensagem automática.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> a sequência de follow-up do orçamento que ficou no ar</h2>
-      <p class="gp-intro">Use quando mandou um orçamento e o cliente não respondeu.</p>
+      <p class="gp-intro">Use quando mandou um orçamento e o cliente não respondeu. O silêncio depois do orçamento é a situação mais comum e mais paralisante no atendimento de pequenos negócios. Este prompt monta quatro mensagens com ângulos distintos: cada uma dá ao cliente um motivo diferente para responder, sem repetir o que foi dito antes e sem pressionar por decisão.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de atendimento de um negócio de [RAMO, ex: marcenaria sob medida].
 Contexto: um cliente pediu orçamento de [O QUE FOI ORÇADO, ex: um armário planejado] no valor de [VALOR, ex: R$ 4.200], recebeu a proposta há [QUANTOS DIAS, ex: 4 dias] e não respondeu. Ele não é inimigo, só está ocupado ou em dúvida.
 Tarefa: escreva uma sequência de 4 mensagens de WhatsApp pra retomar a conversa, uma pra cada momento: dia 2, dia 5, dia 10 e dia 20. Cada mensagem com um ângulo diferente: a primeira retoma e se coloca à disposição, a segunda traz uma informação útil sobre o produto, a terceira pergunta de forma direta se faz sentido seguir, a quarta encerra com elegância deixando a porta aberta.
 Variáveis: [RAMO], [O QUE FOI ORÇADO], [VALOR], [QUANTOS DIAS], [SEU NOME].
 Regras do resultado: cada mensagem com no máximo 4 linhas. Tom de quem está ajudando, não de quem está cobrando. Nunca repita a pergunta anterior. Não invente desconto nem prazo que eu não passei. Não use a palavra urgente nem crie falsa escassez.
 Como usar: cole no ChatGPT, preencha os colchetes, e mande uma mensagem por vez nos dias indicados. Se o cliente responder, pare a sequência.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> quatro mensagens numeradas, com ângulo declarado em cada uma. Mande uma por vez nos dias indicados. Se o cliente responder antes do dia 20, pare a sequência e continue a conversa normalmente.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> o fluxo de pós-atendimento pra quem comprou e some</h2>
-      <p class="gp-intro">Use pra transformar uma compra em recompra. Serve pra quem oferece algo que o cliente precisa de novo depois de um tempo.</p>
+      <p class="gp-intro">Use pra transformar uma compra em recompra. Serve pra quem oferece algo que o cliente precisa de novo depois de um tempo. O erro mais comum é não entrar em contato depois que o pedido é fechado: o cliente fica sem referência e, quando precisar de novo, vai pesquisar como se fosse a primeira vez. Três mensagens no momento certo mudam esse ciclo.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de relacionamento de um negócio de [RAMO].
 Contexto: um cliente contratou [O QUE, ex: um pacote de 10 sessões] e costuma precisar de novo a cada [INTERVALO, ex: 2 meses]. Quero reaparecer no momento certo, sem parecer que só quero fechar de novo.
 Tarefa: escreva 3 mensagens de WhatsApp. Mensagem 1, logo após a compra: agradecimento mais uma dica de como aproveitar melhor o que ele contratou. Mensagem 2, na metade do intervalo: um check-in genuíno perguntando como está indo. Mensagem 3, perto da hora de voltar: o convite pra retornar, no timing certo.
 Variáveis: [RAMO], [O QUE], [INTERVALO], [SEU NOME].
 Regras do resultado: tom de alguém que lembra do cliente, não de robô de cobrança. Cada mensagem curta, no máximo 4 linhas. A dica da mensagem 1 tem que ser real e útil, não genérica. Não prometa resultado que eu não garanti.
 Como usar: cole no ChatGPT, preencha os colchetes, e programe as 3 mensagens nos momentos certos a partir da data da compra.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> três mensagens com o timing declarado. A dica da primeira mensagem vai aparecer genérica se você não descrever bem o serviço contratado: quanto mais específico o campo [O QUE], mais útil a dica que a IA vai sugerir.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> as mensagens de retorno e reativação</h2>
-      <p class="gp-intro">Use pra reativar quem sumiu faz tempo e pra marcar as datas que fazem o cliente voltar.</p>
+      <p class="gp-intro">Use pra reativar quem sumiu faz tempo e pra marcar as datas que fazem o cliente voltar. Reativação e recompra são gatilhos diferentes: um serve pra quem sumiu sem razão aparente, o outro serve pra lembrar o cliente do momento certo de voltar. Este prompt cobre os dois casos e ainda o aniversário, que é o contato mais pessoal que você pode fazer sem parecer invasivo.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de relacionamento de um negócio de [RAMO, ex: salão de beleza].
 Contexto: tenho clientes que costumam voltar a cada [INTERVALO, ex: 4 semanas] mas alguns somem. Quero 3 mensagens prontas pra reativar sem parecer desespero.
 Tarefa: escreva 3 mensagens de WhatsApp curtas e calorosas: 1) lembrete de retorno quando passou do intervalo normal, 2) mensagem de aniversário com um mimo simples, 3) um &quot;sentimos sua falta&quot; pra quem não volta há muito tempo.
 Variáveis: [RAMO], [INTERVALO], [MIMO DE ANIVERSÁRIO, ex: 10% no próximo serviço], [SEU NOME].
 Regras do resultado: no máximo 3 linhas cada. Tom caloroso, de pessoa, não de sistema. Só ofereça o mimo que eu passei na variável, não invente. Nada de culpa no cliente por ter sumido.
 Como usar: cole no ChatGPT, preencha, e use cada mensagem no gatilho certo: a de retorno quando passar do intervalo, a de aniversário na data, a de saudade depois de um tempo longo sem contato.</pre></div>
+      <p class="gp-note"><b>Dica:</b> o mimo do aniversário só funciona se você tiver a data cadastrada. Se ainda não tem, use a mensagem de saudade como primeira reativação e adicione o campo de aniversário no seu cadastro daqui pra frente.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 4</span> a pesquisa de satisfação e a leitura dela</h2>
-      <p class="gp-intro">Use pra medir, em uma pergunta, se o cliente recomendaria você, e depois pra entender o que as respostas estão dizendo.</p>
+      <p class="gp-intro">Use pra medir, em uma pergunta, se o cliente recomendaria você, e depois pra entender o que as respostas estão dizendo. Pesquisa de satisfação com muita pergunta não é respondida. Este prompt usa o formato de nota de 0 a 10 mais uma pergunta aberta: é o suficiente pra medir e pra entender. A segunda parte do prompt faz a leitura das respostas por você, agrupando padrões sem precisar ler uma por uma.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de um negócio de [RAMO] e também um analista que lê respostas de clientes.
 Contexto: quero medir satisfação de forma simples, uns dias depois do atendimento, e depois entender o padrão das respostas sem ler uma por uma.
 Tarefa, parte 1: escreva uma mensagem de WhatsApp pra mandar [QUANTOS DIAS, ex: 3 dias] após a compra de [O QUE], pedindo uma nota de 0 a 10 pra &quot;o quanto você recomendaria a gente&quot; e uma pergunta aberta curta.
@@ -82,6 +101,18 @@ Tarefa, parte 2: quando eu colar as respostas aqui, agrupe por tema, diga os 3 p
 Variáveis: [RAMO], [O QUE], [QUANTOS DIAS], e depois [COLAR AS RESPOSTAS].
 Regras do resultado: a mensagem com no máximo 3 linhas, tom gentil. Na análise, não invente resposta que não está no que eu colei, não suavize reclamação, e seja concreto na ação.
 Como usar: cole no ChatGPT, mande a mensagem da parte 1 pros clientes, junte as respostas e cole de volta pedindo a parte 2.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> na parte 1, uma mensagem curta com a pergunta de nota e a pergunta aberta. Na parte 2, um agrupamento por tema com elogios separados das reclamações e uma ação sugerida por problema. Se você não colar respostas suficientes, o agrupamento fica raso: vale acumular pelo menos 5 antes de rodar a análise.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Os quatro prompts cobrem momentos distintos do ciclo do cliente. Não precisa usar todos de uma vez:</p>
+      <ol class="flow">
+        <li><b>Quando mandar o orçamento:</b> programe mentalmente os dias 2, 5, 10 e 20. Rode o Prompt 1 agora e deixe as 4 mensagens prontas antes de precisar delas.</li>
+        <li><b>Logo após cada pedido fechado:</b> rode o Prompt 2 e deixe as 3 mensagens de pós-atendimento salvas. Mande a primeira no mesmo dia ou no seguinte.</li>
+        <li><b>Uma vez por mês:</b> olhe quem não voltou no intervalo esperado e use o Prompt 3 para reativar. Aniversariantes do mês também entram aqui.</li>
+        <li><b>A cada dois ou três meses:</b> use o Prompt 4 para colher satisfação de um lote de clientes e rodar a análise.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -116,6 +147,13 @@ Como usar: cole no ChatGPT, mande a mensagem da parte 1 pros clientes, junte as 
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

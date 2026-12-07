@@ -37,28 +37,55 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">Quando o cliente diz que está caro, o problema quase nunca é o número. É que ele ainda não entendeu o que está contratando. A objeção de preço aparece quando o valor não ficou claro antes do preço chegar. Baixar o preço na hora resolve um negócio e ensina o cliente a pechinchar toda vez. A saída mais inteligente é responder de um ângulo diferente: mostrar o que está incluído, o que ele evita contratando bem, ou o que acontece quando o custo vira problema depois. Os dois prompts abaixo entregam respostas prontas para defender o preço com calma e listar as objeções mais comuns do seu ramo antes que elas apareçam.</p>
+    <p class="lead-in">Quando o cliente diz que está caro, o problema quase nunca é o número. É que ele ainda não entendeu o que está contratando. A objeção de preço aparece quando o valor não ficou claro antes do preço chegar. Baixar o preço na hora resolve um pedido e ensina o cliente a pechinchar toda vez. A saída mais inteligente é responder de um ângulo diferente: mostrar o que está incluído, o que ele evita contratando bem, ou o que acontece quando o custo vira problema depois.</p>
+    <p>Este guia serve para qualquer negócio que tenha atendimento individual: prestadores de serviço, clínicas, profissionais autônomos, lojas com orçamento personalizado. Claude, ChatGPT e Gemini funcionam igualmente aqui.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Três respostas prontas para o "está caro", cada uma com um ângulo diferente para defender o valor sem oferecer desconto.</li>
+        <li>Um mapa com as 8 objeções mais comuns do seu ramo e uma resposta de WhatsApp pronta para cada uma.</li>
+        <li>Uma postura de atendimento que responde objeção sem pressionar e sem prometer o que não pode cumprir.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>Preencha os colchetes com os dados reais do seu ramo e do seu atendimento. As respostas que a IA gera são rascunho: ajuste o tom para soar como você, não como texto genérico de curso.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> defender o preço sem baixá-lo</h2>
-      <p class="gp-intro">Use quando o cliente responder que o valor está acima do que esperava.</p>
+      <p class="gp-intro">Use quando o cliente responder que o valor está acima do que esperava. A tentação de dar desconto é grande porque ela parece resolver o impasse na hora. Este prompt te dá três caminhos alternativos: um que explica o que está incluído, um que mostra o custo de não resolver direito, e um que foca no resultado que o cliente quer. Você escolhe o que encaixa na conversa.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de atendimento de um negócio de [RAMO, ex: instalação de ar-condicionado].
 Contexto: um cliente recebeu o orçamento de [PRODUTO OU SERVIÇO ORÇADO] no valor de [VALOR] e respondeu que está caro.
 Tarefa: escreva 3 respostas diferentes para WhatsApp, cada uma com um ângulo distinto para defender o preço sem reduzir o valor cobrado. Ângulo 1: detalhar o que está incluído. Ângulo 2: mostrar o custo de não resolver bem agora. Ângulo 3: comparar com o resultado que o cliente quer, não com o preço do concorrente.
 Variáveis: [RAMO], [PRODUTO OU SERVIÇO ORÇADO], [VALOR], [SEU NOME].
 Regras do resultado: cada resposta em no máximo 5 linhas, tom calmo e confiante, sem falsa promessa, sem desconto inventado, sem atacar concorrente.
 Como usar: cole no ChatGPT ou no Claude, preencha as variáveis e escolha a resposta mais próxima do seu jeito de falar. Ajuste uma palavra ou outra para soar como você.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> três blocos numerados, um por ângulo, cada um com até 5 linhas. Escolha o que combina com o momento da conversa: o ângulo 1 funciona melhor quando o cliente não sabe o que está incluído, o ângulo 2 quando ele subestima o problema, e o ângulo 3 quando ele já tentou resolver por conta própria antes.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> mapa de objeções do seu ramo</h2>
-      <p class="gp-intro">Use antes de qualquer conversa comercial, para chegar preparado para o que o cliente vai questionar.</p>
+      <p class="gp-intro">Use antes de qualquer conversa comercial, para chegar preparado para o que o cliente vai questionar. Objeção surpresa trava. Objeção mapeada você responde com calma, sem improvisação e sem recuar no preço. Este prompt te entrega uma tabela com as 8 objeções mais frequentes do seu ramo e uma resposta pronta para cada uma, antes de o cliente perguntar.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um consultor comercial com experiência em pequenos negócios do ramo de [RAMO, ex: nutrição clínica, reforma de imóveis, contabilidade].
 Contexto: quero me preparar para responder objeções antes que o cliente diga não.
 Tarefa: liste as 8 objeções mais comuns de um cliente de [RAMO] antes de fechar. Para cada objeção, escreva uma resposta de WhatsApp de 2 a 3 linhas que contorne sem pressionar e sem fazer promessa que não pode ser cumprida. Entregue em tabela de duas colunas: objeção e resposta.
 Variáveis: [RAMO], [SEU NOME].
 Regras do resultado: linguagem direta, sem jargão, sem forçar decisão, sem desconto fictício, sem frase do tipo &quot;não perca essa oportunidade&quot;.
 Como usar: cole no ChatGPT ou no Claude, substitua [RAMO] e guarde a tabela. Use as respostas como rascunho, ajuste para o seu tom e tenha à mão quando a conversa começar.</pre></div>
+      <p class="gp-note"><b>Dica:</b> salve a tabela gerada num lugar fácil de consultar no celular. Quando uma objeção aparecer na conversa, você abre, copia a resposta e ajusta duas palavras antes de mandar. Com o tempo, você vai perceber quais objeções aparecem mais no seu ramo e vai reescrever as respostas no seu próprio jeito.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Os dois prompts cobrem momentos diferentes: um é reativo, para usar quando a objeção aparece, e o outro é preventivo, para fazer antes de qualquer atendimento:</p>
+      <ol class="flow">
+        <li><b>Uma vez, antes de começar a atender:</b> rode o Prompt 2 com o seu ramo. Guarde a tabela no celular ou num bloco de notas que você abre fácil.</li>
+        <li><b>Quando o cliente disser "está caro":</b> rode o Prompt 1 com os dados daquele orçamento específico. Escolha o ângulo mais adequado para aquela conversa.</li>
+        <li><b>Revisão trimestral:</b> releia o mapa de objeções. Se alguma resposta não está funcionando ou novas objeções apareceram, rode o Prompt 2 de novo com as objeções que você quer revisar.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -93,6 +120,13 @@ Como usar: cole no ChatGPT ou no Claude, substitua [RAMO] e guarde a tabela. Use
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

@@ -37,39 +37,67 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">A maioria das informações importantes de um negócio chega por áudio no WhatsApp ou numa reunião que ninguém anotou direito. O cliente mandou o pedido num áudio de três minutos. A reunião terminou com cinco decisões na cabeça de pessoas diferentes. O dia acabou cheio de pendência sem nome. A IA não estava lá, mas lê o que você colou e devolve organizado: o pedido, a ata, as tarefas. Os três prompts abaixo cobrem esses três momentos. Nenhum exige ferramenta paga: o WhatsApp Business já transcreve áudio de graça.</p>
+    <p class="lead-in">A maioria das informações importantes de um negócio chega por áudio no WhatsApp ou numa reunião que ninguém anotou direito. O cliente mandou o pedido num áudio de três minutos. A reunião terminou com cinco decisões na cabeça de pessoas diferentes. O dia acabou cheio de pendência sem nome. A IA não estava lá, mas lê o que você colou e devolve organizado: o pedido, a ata, as tarefas.</p>
+    <p>Os três prompts abaixo cobrem esses três momentos. Nenhum exige ferramenta paga: o WhatsApp Business transcreve áudio diretamente no app, o Claude tem modo de voz no celular, e qualquer ferramenta de transcrição gera o texto que você cola. Funciona para donos de negócio, gerentes, profissionais autônomos e qualquer pessoa que sai de reunião com tarefas na cabeça.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Extrair de um áudio longo o que o cliente pediu, o prazo mencionado e o que precisa de confirmação.</li>
+        <li>Transformar a transcrição de uma reunião em resumo, decisões fechadas e tarefas com responsável e prazo.</li>
+        <li>Fechar o dia com um registro de pendências e 3 prioridades para o dia seguinte, narrado em voz livre.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>A IA organiza o que você deu: ela não inventa tarefa nem prazo que não esteja no texto. Se a transcrição ficar confusa, revisar o texto antes de colar melhora muito o resultado.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> extrair pedido e prazo de um áudio longo</h2>
-      <p class="gp-intro">Use quando um cliente mandou um áudio longo e você precisa saber o que ele pediu, o prazo citado e o que confirmar.</p>
+      <p class="gp-intro">Use quando um cliente enviou um áudio explicando o que quer e você precisa de um registro claro antes de responder ou de repassar para alguém da equipe. A fala informal, com repetições e desvios, dificulta a leitura rápida: o prompt transforma o áudio transcrito em três blocos diretos. O WhatsApp Business transcreve o áudio no próprio app, sem precisar sair da conversa.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que extrai informação acionável de texto falado.
 Contexto: vou colar a transcrição de um áudio enviado por um cliente. O texto pode ter repetição e informalidade da fala.
 Tarefa: extraia três blocos: O QUE O CLIENTE PEDIU (em até 3 pontos diretos), PRAZOS OU DATAS mencionados, e O QUE PRECISO CONFIRMAR (dúvidas em aberto ou informações que faltam para atender).
 Variáveis: [COLE A TRANSCRIÇÃO DO ÁUDIO].
 Regras do resultado: não invente pedido nem prazo que não esteja no texto. Se não houver data, escreva &quot;sem prazo mencionado&quot;. Se algo ficou ambíguo, marque como dúvida, não como certeza.
 Como usar: no WhatsApp Business, segure o áudio e toque em transcrever. Cole o texto aqui. Funciona com qualquer app que transcreva áudio.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> três blocos curtos: pedido, prazos e dúvidas a confirmar. Se a transcrição tiver ruído ou trecho incompreensível, a IA vai marcar como incerto. Revise o bloco "confirmar" antes de responder ao cliente.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> ata e tarefas de uma reunião</h2>
-      <p class="gp-intro">Use logo depois de uma reunião que você gravou ou transcreveu, com o contexto fresco.</p>
+      <p class="gp-intro">Use logo após uma reunião gravada ou anotada, enquanto o contexto ainda está fresco. O prompt separa o que foi decidido do que foi só discutido, e formata as tarefas com responsável e prazo direto no resultado. Se você não gravou a reunião, narre os pontos principais por texto ou pelo modo de voz e cole a narração no lugar da transcrição.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que organiza reuniões em registro acionável.
 Contexto: vou colar a transcrição de uma reunião de [ASSUNTO]. Os participantes eram [QUEM ESTAVA].
 Tarefa: devolva três blocos: RESUMO em até 5 pontos, DECISÕES tomadas (só as fechadas), e TAREFAS no formato &quot;quem faz o quê até quando&quot;. Se uma tarefa não teve prazo, escreva &quot;sem prazo definido&quot;.
 Variáveis: [ASSUNTO], [QUEM ESTAVA], [COLE A TRANSCRIÇÃO].
 Regras do resultado: não invente tarefa, prazo ou decisão que não esteja na transcrição. O que ficou em aberto entra como pendente. Não confunda discussão com decisão.
 Como usar: cole no Claude logo após a reunião. Se não gravou, narre os pontos por texto ou voz e cole aqui. Revise as tarefas antes de distribuir.</pre></div>
+      <p class="gp-note"><b>Dica:</b> revise o bloco de decisões antes de distribuir. A IA às vezes trata como decisão o que foi só uma sugestão sem confirmação. Se a reunião foi de mais de 3 pessoas, peça a cada participante uma revisão rápida antes de disparar as tarefas.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> fechamento do dia narrado por voz</h2>
-      <p class="gp-intro">Use no fim do expediente para transformar o relato do dia num registro organizado.</p>
+      <p class="gp-intro">Use no final do expediente, antes de fechar o computador ou sair do escritório. Em vez de tentar lembrar tudo na manhã seguinte, você narra o dia em voz livre, sem ordem, e o prompt organiza em quatro blocos. O modo de voz do Claude no celular é a forma mais rápida: você fala enquanto guarda as coisas e cola o texto transcrito.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de produtividade que organiza o relato de um dia de trabalho.
 Contexto: vou narrar como foi meu dia, de forma livre. Pode ter saltos e falta de ordem.
 Tarefa: organize em quatro blocos: ENTRADAS DO DIA (pedido, contato ou oportunidade que entrou), PROBLEMAS (o que travou), PENDÊNCIAS (o que ficou em aberto sem dono nem prazo), e 3 PRIORIDADES DE AMANHÃ em ordem de importância.
 Variáveis: [NARRAÇÃO DO DIA, pode colar o texto do modo de voz].
 Regras do resultado: não invente tarefa nem prioridade que eu não citei. Se as prioridades não ficaram claras, pergunte antes de definir. Pendências sem dono ficam no meu nome.
 Como usar: use o modo de voz do Claude no celular ou grave e transcreva. Faça ao final do expediente, antes de fechar o computador.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> quatro blocos: entradas, problemas, pendências e as 3 prioridades de amanhã. As prioridades são o bloco mais útil: se a narração não deixar claro o que é mais urgente, a IA vai perguntar antes de definir a ordem.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Os três prompts cobrem três momentos do dia de trabalho, e funcionam melhor em sequência:</p>
+      <ol class="flow">
+        <li><b>Ao receber um áudio de cliente:</b> transcreva no WhatsApp Business e rode o Prompt 1 antes de responder. Leva menos de 2 minutos e evita responder algo errado por ter entendido o pedido pela metade.</li>
+        <li><b>Ao sair de uma reunião:</b> rode o Prompt 2 com a gravação ou com a narração dos pontos principais. Quanto antes depois da reunião, mais preciso o resultado.</li>
+        <li><b>No final do expediente:</b> narre o dia pelo modo de voz do Claude e rode o Prompt 3. As 3 prioridades do resultado são o primeiro item que você lê na manhã seguinte.</li>
+      </ol>
     </section>
 
     <div class="cta">

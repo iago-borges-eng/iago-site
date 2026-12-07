@@ -38,49 +38,80 @@
   </section>
   <article class="wrap">
     <p class="lead-in">A carga administrativa de uma clínica pesa sobre o profissional de um jeito que o paciente não vê: organizar a ficha depois da consulta, escrever o resumo de orientações, reativar quem sumiu do acompanhamento, avisar sobre o resultado de exame sem expor informação clínica por mensagem. A IA ajuda a organizar e redigir essa comunicação. Ela não diagnostica, não interpreta exame e não substitui o julgamento clínico. Regra permanente em todos os prompts deste guia: use apenas dados anonimizados, sem nome, CPF ou identificador do paciente. O profissional revisa tudo antes de usar. A LGPD se aplica: dado de saúde é dado sensível.</p>
+    <p>Este guia serve para clínicas médicas, odontológicas, de fisioterapia e qualquer atendimento de saúde que gera documentação e comunicação recorrente. Claude, ChatGPT e Gemini funcionam igualmente bem aqui para texto. O diagnóstico, a conduta e a assinatura de qualquer documento são sempre do profissional habilitado.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Transformar anotações brutas de consulta num rascunho de ficha estruturado por seções, com os pontos incompletos marcados para você preencher.</li>
+        <li>Escrever o resumo de orientações pós-consulta em linguagem que o paciente entende, sem inventar medicação, dose ou sinal de alerta.</li>
+        <li>Redigir a mensagem de reativação para paciente ausente sem expor nenhum dado clínico ou diagnóstico.</li>
+        <li>Avisar que o resultado de exame chegou e orientar o agendamento do retorno, sem informar nenhum valor ou interpretação clínica por mensagem.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> LGPD: use só dado anonimizado</div>
+      <p>Dado de saúde é dado sensível pela LGPD: use apenas dados anonimizados na ferramenta, sem nome ou CPF do paciente, a IA não diagnostica, e o profissional revisa tudo antes de usar.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> organizar anotações em rascunho de anamnese</h2>
-      <p class="gp-intro">Use após a consulta, a partir das suas anotações brutas ou de um áudio transcrito.</p>
+      <p class="gp-intro">Use logo após a consulta, a partir das suas anotações brutas ou de um áudio transcrito no celular. O prompt não preenche nada que você não forneceu: cada campo sem informação aparece marcado com [?] para você completar com base na sua memória da consulta. O resultado vai para o seu sistema de prontuário, não fica na IA.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de documentação clínica que organiza anotações de consulta em estrutura de ficha. Não é profissional de saúde, não diagnostica e não completa informação que não foi fornecida.
 Contexto: vou colar minhas anotações brutas de uma consulta. Organize em estrutura de ficha. Não invente dado, sintoma, hipótese ou conduta. Use apenas [PACIENTE] como rótulo, sem nome, CPF ou identificador real.
 Tarefa: organize nas seções: 1) queixa principal, 2) história da doença atual, 3) antecedentes relevantes, 4) exame físico (com base no que eu anotar), 5) hipótese diagnóstica (apenas o que eu indicar), 6) conduta proposta (apenas o que eu indicar), 7) próximo retorno. Para cada campo sem informação nas anotações, marque com [?] e não preencha.
 Variáveis: [ANOTAÇÕES BRUTAS OU TRANSCRIÇÃO], [ESPECIALIDADE].
 Regras do resultado: linguagem técnica, sem inventar dado clínico, sem interpretar o que não foi dito. Marque com [?] tudo que ficou incompleto. Use apenas [PACIENTE]. O conteúdo clínico, o diagnóstico e a conduta são exclusivamente sua responsabilidade. O profissional revisa antes de qualquer uso. LGPD: dado de saúde é sensível, não compartilhe fora do ambiente de trabalho.
 Como usar: cole as anotações anonimizadas, revise o rascunho, complete os pontos [?] com base na sua memória da consulta e incorpore ao prontuário no sistema da clínica.</pre></div>
+      <p class="gp-note"><b>Dica:</b> gravar um áudio de 2 a 3 minutos logo após a consulta e usar a transcrição como insumo costuma ser mais completo do que tentar lembrar depois. Qualquer ponto que ficou vago nas anotações aparece como [?] para você preencher antes de incorporar ao prontuário.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> resumo de pós-consulta para o paciente</h2>
-      <p class="gp-intro">Use para entregar ao paciente um resumo das orientações em linguagem simples.</p>
+      <p class="gp-intro">Use para entregar ao paciente um resumo das orientações em linguagem simples, logo após a consulta ou antes do retorno seguinte. O prompt elimina o vocabulário técnico sem eliminar o conteúdo: você fornece as orientações, as medicações e os sinais de alerta, a IA monta o texto que o paciente vai conseguir ler e seguir.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de comunicação clínica que escreve resumos de orientação pós-consulta em linguagem acessível.
 Contexto: vou fornecer as orientações que dei na consulta. Transforme em um resumo claro para o paciente. Não invente orientação, medicação, dose ou sinal de alerta. Use apenas [PACIENTE], sem dado real.
 Tarefa: escreva um resumo com: 1) o que foi combinado na consulta, 2) medicações conforme a prescrição que eu informar, como tomar e por quanto tempo (marque com [CONFORME PRESCRIÇÃO] para o paciente conferir no papel), 3) cuidados e orientações gerais (apenas o que eu indicar), 4) sinais de alerta para buscar atendimento (apenas os que eu listar), 5) próximo retorno.
 Variáveis: [ORIENTAÇÕES DA CONSULTA], [MEDICAÇÕES E POSOLOGIA], [SINAIS DE ALERTA], [DATA OU PRAZO DO RETORNO].
 Regras do resultado: linguagem simples, sem termo técnico desnecessário, sem inventar orientação ou medicação. Marque com [CONFORME PRESCRIÇÃO] o detalhe de medicação que o paciente deve conferir na receita. Não use dado identificável. O conteúdo clínico e a revisão são exclusivamente sua responsabilidade. O profissional revisa antes de entregar. LGPD: não envie por canal não seguro sem consentimento do paciente.
 Como usar: preencha com as orientações reais anonimizadas, revise o resumo, confirme cada orientação, e só então personalize com os dados do paciente fora da ferramenta antes de entregar.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> um texto dividido nas cinco partes, com os detalhes de medicação marcados como [CONFORME PRESCRIÇÃO] para o paciente consultar a receita. Revise cada orientação antes de entregar: a IA segue o que você forneceu, mas o olho clínico que pega inconsistência é o seu.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> mensagem para paciente que sumiu do acompanhamento</h2>
-      <p class="gp-intro">Use para reativar pacientes que não retornam há um período, sem expor motivo de saúde.</p>
+      <p class="gp-intro">Use para reativar pacientes que não retornam há um período, sem expor nenhum motivo de saúde. A mensagem é administrativa: lembra a clínica, menciona que faz tempo sem retorno e convida a agendar. Nenhum diagnóstico, nenhuma medicação, nenhum dado clínico aparece no texto.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de comunicação de clínica, especializado em mensagens de reativação gentis.
 Contexto: preciso contatar um paciente que não retorna para acompanhamento há um tempo. A mensagem não pode mencionar diagnóstico, condição de saúde, medicação nem dado clínico. É só um convite para remarcar. Use [PACIENTE] no lugar do nome real.
 Tarefa: escreva uma mensagem para [CANAL] que: 1) lembre o paciente da clínica e do profissional responsável, 2) mencione que há um tempo não há retorno, sem expor motivo nem dado de saúde, 3) convide a agendar uma consulta de acompanhamento, 4) informe como agendar, 5) se despeça de forma cordial, deixando claro que a clínica está disponível.
 Variáveis: [PACIENTE], [CANAL], [PROFISSIONAL OU CLÍNICA], [TEMPO APROXIMADO SEM RETORNO], [COMO AGENDAR].
 Regras do resultado: tom gentil, respeitoso e breve, sem mencionar diagnóstico, medicação, resultado de exame ou dado clínico. Sem pressão. O profissional revisa antes de enviar. LGPD: dado de saúde não deve ser exposto por mensagem.
 Como usar: preencha com dados anonimizados, revise a mensagem, insira o nome do paciente fora da ferramenta só no momento do envio, e confirme que nenhum dado clínico foi incluído.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma mensagem curta e gentil, sem nenhum dado clínico. Antes de enviar: confirme que zero dado de saúde apareceu no texto. O nome do paciente entra só fora da ferramenta, no momento do envio, nunca na IA.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 4</span> aviso de que o resultado de exame chegou</h2>
-      <p class="gp-intro">Use para avisar que o resultado chegou e orientar o agendamento do retorno, sem informar conteúdo clínico.</p>
+      <p class="gp-intro">Use para avisar que o resultado chegou e orientar o agendamento do retorno, sem informar nenhum conteúdo clínico. A mensagem não informa valor, interpretação nem mudança de conduta: só avisa que o resultado está disponível e pede para o paciente agendar o retorno para conversar com o profissional.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de comunicação de clínica, especializado em mensagens administrativas para pacientes.
 Contexto: preciso avisar um paciente de que o resultado de um exame está disponível e que ele deve agendar o retorno para discussão com o profissional. A mensagem não pode informar resultado, valor, interpretação ou conteúdo clínico. Use [PACIENTE] no lugar do nome real.
 Tarefa: escreva uma mensagem para [CANAL] que: 1) informe que o resultado do exame solicitado está disponível, 2) oriente a agendar o retorno para conversar com o profissional, 3) informe como agendar, 4) se despeça de forma cordial. A mensagem não deve informar resultado, valor, interpretação, diagnóstico nem mudança de conduta.
 Variáveis: [PACIENTE], [CANAL], [TIPO DE EXAME, apenas o nome genérico como &quot;exame de sangue&quot; ou &quot;imagem&quot;, sem resultado], [COMO AGENDAR].
 Regras do resultado: mensagem curta, operacional, sem nenhum dado clínico. O único conteúdo é: resultado disponível, agende o retorno, como agendar. O profissional revisa antes de enviar. LGPD: resultado de exame é dado sensível e não deve ser transmitido por mensagem sem protocolo seguro e consentimento.
 Como usar: preencha com dados anonimizados, revise a mensagem, confirme que zero dado clínico foi incluído e insira o nome do paciente fora da ferramenta só no momento do envio.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma mensagem curta com três linhas: resultado disponível, agende o retorno, como agendar. Antes de enviar: releia buscando qualquer dado clínico que possa ter entrado acidentalmente. O nome do paciente entra só no momento do envio, nunca na ferramenta.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Os quatro prompts cobrem momentos distintos do fluxo de atendimento. Um ciclo simples:</p>
+      <ol class="flow">
+        <li><b>Logo após a consulta:</b> cole as anotações brutas ou a transcrição do áudio no Prompt 1 e gere o rascunho da ficha antes de fechar o prontuário.</li>
+        <li><b>Antes de o paciente sair ou no final do dia:</b> rode o Prompt 2 com as orientações e entregue o resumo impresso ou por mensagem segura.</li>
+        <li><b>Uma vez por mês, para pacientes ausentes:</b> use o Prompt 3 para reativar quem não retorna, em lote ou individualmente, sem expor dado clínico.</li>
+        <li><b>Quando o resultado do exame chegar:</b> rode o Prompt 4 e envie o aviso por WhatsApp ou e-mail, sem nenhum dado clínico no texto.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -115,6 +146,13 @@ Como usar: preencha com dados anonimizados, revise a mensagem, confirme que zero
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

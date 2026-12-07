@@ -37,50 +37,81 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">No escritório, a maior parte da insatisfação do cliente não vem do resultado do processo, vem da sensação de abandono enquanto ele corre. O cliente liga, ninguém retorna, ele não entende o andamento, e começa a achar que o caso parou. Ao mesmo tempo, o que mais tira o sono do advogado é o prazo que escapa. A IA não vai peticionar por você nem substituir o seu controle processual oficial, mas escreve bem a comunicação com o cliente e organiza a informação que hoje está espalhada em áudio, bilhete e cabeça. Regra de ouro: nunca cole dado sigiloso de cliente em ferramenta de IA. Troque nome, número do processo e documento por um rótulo genérico, e preencha os dados reais só na mensagem final, fora da ferramenta.</p>
+    <p class="lead-in">No escritório, a maior parte da insatisfação do cliente não vem do resultado do processo, vem da sensação de abandono enquanto ele corre. O cliente liga, ninguém retorna, ele não entende o andamento, e começa a achar que o caso parou. Ao mesmo tempo, o que mais tira o sono do advogado é o prazo que escapa.</p>
+    <p>A IA não peticiona por você nem substitui o controle processual oficial do escritório. O que ela faz bem é escrever a comunicação com o cliente e organizar a informação que hoje está espalhada em áudio, bilhete e cabeça. Claude, ChatGPT e Gemini servem para todos os prompts abaixo.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Transformar o andamento técnico do processo em mensagem clara para o cliente leigo, sem juridiquês.</li>
+        <li>Converter uma lista de prazos em lembretes internos com antecedência e mensagens de cobrança de documento ao cliente.</li>
+        <li>Escrever o retorno pós-audiência de forma equilibrada, sem prometer resultado nem criar alarme.</li>
+        <li>Redigir a mensagem de retorno de ligação perdida com tom profissional e horários de conversa já incluídos.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Dado sigiloso e julgamento jurídico</div>
+      <p>Nunca cole nome real de cliente, número de processo ou documento em ferramenta de IA. Use rótulos genéricos como [CLIENTE] e [CASO] dentro da ferramenta, e substitua pelos dados reais só na mensagem final, fora dela. A IA organiza a comunicação: o julgamento jurídico e a decisão sobre o que comunicar são sempre seus.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> o resumo de andamento do processo em língua de cliente</h2>
-      <p class="gp-intro">Use quando o cliente pede notícia do processo e você precisa explicar sem juridiquês e sem prometer resultado.</p>
+      <p class="gp-intro">Use quando o cliente pede notícia e você precisa explicar o andamento técnico sem juridiquês e sem prometer resultado. Ele traduz o que você escreveu em linguagem processual para uma mensagem de até 8 linhas, com o que aconteceu, o que significa e qual o próximo passo. Funciona para WhatsApp ou e-mail.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de comunicação de um escritório de advocacia que escreve para o cliente leigo.
 Contexto: preciso atualizar um cliente sobre o andamento do caso. Vou te dar o andamento em linguagem técnica e você traduz. Não use nome real nem número de processo, use [CLIENTE] e [CASO].
 Tarefa: transforme o andamento técnico que eu colar em uma mensagem clara, respondendo três coisas: o que aconteceu desde a última vez, o que isso significa na prática, e qual é o próximo passo e o prazo esperado.
 Variáveis: [CLIENTE], [CASO], [ANDAMENTO TÉCNICO que eu vou colar], [CANAL, ex: WhatsApp ou e-mail].
 Regras do resultado: linguagem simples, sem termo jurídico sem explicação. Não prometa resultado nem data de vitória. Não invente etapa que eu não descrevi. Se o próximo passo depende de prazo de terceiro, deixe claro. Máximo 8 linhas no WhatsApp, um pouco mais no e-mail. Isto organiza a comunicação, não substitui o seu julgamento jurídico.
 Como usar: cole no Claude com o andamento técnico anonimizado, revise, e só então troque [CLIENTE] e [CASO] pelos dados reais, já fora da ferramenta.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma mensagem em três blocos curtos: o que aconteceu, o que significa e o próximo passo. Se o resultado soar formal demais, peça ao Claude "reescreva no tom de uma mensagem de WhatsApp, mais próxima" e compare as duas versões antes de enviar.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> o lembrete de prazo que não deixa escapar</h2>
-      <p class="gp-intro">Use para transformar os prazos do caso em lembretes claros, com antecedência, inclusive para cobrar documento do cliente a tempo.</p>
+      <p class="gp-intro">Use para transformar uma lista de prazos do caso em lembretes acionáveis com folga de dias, incluindo as mensagens de cobrança de documento ao cliente quando o prazo depende de algo que só ele entrega. O que hoje mora num bilhete ou na cabeça passa a ter data de aviso.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de organização de prazos de um escritório de advocacia.
 Contexto: vou te dar uma lista de prazos de um caso. Quero transformar isso em lembretes acionáveis, com folga, e nas mensagens que preciso mandar ao cliente quando o prazo depende de algo que só ele me entrega.
 Tarefa: para cada prazo que eu listar, gere: 1) o lembrete interno (o que fazer e até quando, com aviso [X DIAS] antes), e 2) quando o prazo depender de documento ou decisão do cliente, uma mensagem curta pedindo isso a tempo.
 Variáveis: [LISTA DE PRAZOS com data e o que é], [X DIAS de antecedência], [CLIENTE].
 Regras do resultado: organize do mais próximo ao mais distante. Deixe explícito qual prazo depende de terceiro. A mensagem ao cliente diz exatamente o que ele precisa mandar e até quando. Não invente prazo que eu não dei. Isto organiza o seu controle, não substitui o controle processual oficial do escritório.
 Como usar: cole no Claude com a lista de prazos, use os lembretes internos na sua agenda e mande as mensagens de cobrança de documento no dia do aviso.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma lista ordenada do mais próximo ao mais distante, com lembrete interno e, quando aplicável, mensagem pronta para o cliente. Copie os lembretes para a sua agenda e as mensagens para o bloco de notas, prontas para mandar no dia certo.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> a retomada depois da audiência</h2>
-      <p class="gp-intro">Use no dia seguinte à audiência, quando o cliente está ansioso e você precisa alinhar expectativa sem euforia nem pânico.</p>
+      <p class="gp-intro">Use no mesmo dia ou no dia seguinte à audiência, quando o cliente está ansioso e precisa de retorno antes de ligar no pior momento. O prompt entrega uma mensagem equilibrada: nem euforia, nem alarme, com o que ficou definido, o que ficou pendente e quando se espera a próxima notícia.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de comunicação de um escritório de advocacia.
 Contexto: tive uma audiência no caso de um cliente e preciso atualizá-lo. Vou te dar o que aconteceu, em tópicos, de forma anonimizada.
 Tarefa: escreva uma mensagem de retorno pós-audiência que diga, de forma equilibrada: o que aconteceu, o que foi definido ou ficou pendente, qual o próximo passo e quando se espera notícia. Encerre reforçando que o escritório está acompanhando.
 Variáveis: [CLIENTE], [CASO], [O QUE ACONTECEU na audiência, em tópicos], [PRÓXIMO PASSO], [CANAL].
 Regras do resultado: tom sereno e honesto. Não crie expectativa de vitória nem alarme desnecessário. Não invente desdobramento que eu não descrevi. Linguagem de cliente, não de petição. Máximo 8 linhas. Isto organiza a comunicação, não substitui o seu julgamento jurídico.
 Como usar: cole no Claude com os tópicos anonimizados, revise e só então personalize e envie.</pre></div>
+      <p class="gp-note"><b>Dica:</b> coloque os tópicos em ordem cronológica: o que aconteceu primeiro, o que ficou definido, o que ficou pendente. Quanto mais organizada a entrada, mais limpa a saída. Revise especialmente a parte de expectativa antes de enviar.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 4</span> a mensagem de retorno de ligação que você não teve tempo de dar</h2>
-      <p class="gp-intro">Use quando o cliente ligou, você não pôde atender, e precisa retornar de forma profissional.</p>
+      <p class="gp-intro">Use quando o cliente ligou, você não pôde atender, e precisa retornar de forma profissional sem deixar a ligação virar silêncio por horas. O prompt escreve a mensagem com tom adequado e já inclui os horários de conversa que você oferecer, sem prometer resolver antes de saber o assunto.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de atendimento de um escritório de advocacia.
 Contexto: um cliente tentou falar comigo e não consegui atender. Quero retornar por mensagem, de forma acolhedora, e já organizar a conversa para ser objetiva.
 Tarefa: escreva uma mensagem curta que reconheça a ligação perdida, peça desculpa pela indisponibilidade de forma profissional, pergunte de forma direta no que posso ajudar, e ofereça um horário ou dois para conversarmos com calma.
 Variáveis: [CLIENTE], [HORÁRIOS que posso oferecer, ex: hoje às 17h ou amanhã às 10h], [SEU NOME].
 Regras do resultado: no máximo 4 linhas. Tom respeitoso, nem frio nem íntimo demais. Não prometa resolver sem saber o assunto. Ofereça só os horários que eu passei.
 Como usar: cole no ChatGPT, preencha com os horários reais livres e envie.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma mensagem de quatro linhas com reconhecimento da ligação, pedido de desculpa discreto e dois horários de conversa. Se o tom ficou formal demais para o perfil do cliente, peça "deixa mais próximo, como eu falaria pelo WhatsApp" e compare antes de enviar.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Os quatro prompts cobrem os momentos que mais travam a comunicação no escritório:</p>
+      <ol class="flow">
+        <li><b>Quando o cliente pedir notícia:</b> abra o Prompt 1, cole o andamento técnico anonimizado e envie a tradução em linguagem simples. Poucos minutos, sem juriquês.</li>
+        <li><b>Ao registrar um prazo novo:</b> use o Prompt 2 para converter a data em lembrete interno com folga e, quando depender de documento do cliente, já gere a mensagem de cobrança agendada.</li>
+        <li><b>No dia da audiência ou no dia seguinte:</b> rode o Prompt 3 com os tópicos do que aconteceu. O cliente recebe retorno antes de ligar no momento errado.</li>
+        <li><b>Quando não pôde atender:</b> abra o Prompt 4, preencha os horários livres e retorne em menos de dois minutos. Silêncio prolongado custa mais do que o tempo de responder.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -115,6 +146,13 @@ Como usar: cole no ChatGPT, preencha com os horários reais livres e envie.</pre
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

@@ -37,39 +37,68 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/muse.png" alt="" loading="lazy">Muse</span><span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">A política de troca fica na cabeça do dono. O processo de abertura de caixa mora num bilhete. A caixa de e-mail tem centenas de mensagens não lidas que podem ter algo urgente. A IA não cria o processo por você, mas lê o que você já tem e devolve numa forma que a equipe pode seguir. Os três prompts abaixo cobrem os três cenários mais comuns: consultar uma pilha de documentos como se fosse um assistente, desafogar a caixa de e-mail, e transformar anotações soltas num procedimento. O segundo prompt indica ferramentas que fazem o trabalho direto no seu e-mail.</p>
+    <p class="lead-in">A política de troca fica na cabeça do dono. O processo de abertura de caixa mora num bilhete. A caixa de e-mail tem centenas de mensagens não lidas que podem ter algo urgente. A IA não cria o processo por você, mas lê o que você já tem e devolve numa forma que a equipe pode seguir.</p>
+    <p>Os três prompts cobrem os cenários mais comuns: consultar uma pilha de documentos sem abrir um por um, desafogar a caixa de e-mail, e transformar anotações soltas num procedimento. Funcionam com Claude, ChatGPT e Gemini. Para o e-mail, o Gemini dentro do Gmail e o Muse agem direto na caixa, sem copiar nada.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Consultar contratos, manuais e tabelas da empresa sem abrir arquivo por arquivo.</li>
+        <li>Triar a caixa de e-mail em urgente, pode esperar e ignorar, com rascunho de resposta pronto.</li>
+        <li>Transformar anotações informais de um processo num passo a passo que qualquer pessoa consegue seguir.</li>
+        <li>Detectar quando dois documentos internos divergem antes que a equipe execute errado.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>Preencha os colchetes com os dados reais do seu negócio, o seu processo, o seu período de e-mail. Quanto mais concreto o contexto, mais útil a saída.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> segundo cérebro, suba os documentos e pergunte</h2>
-      <p class="gp-intro">Use quando quer consultar vários arquivos da empresa (manuais, contratos, tabela de preço, regras internas) sem abrir um por um.</p>
+      <p class="gp-intro">Quando a empresa acumula manuais, contratos, tabelas de preço e regras internas em arquivos separados, consultar qualquer um vira perda de tempo. Este prompt transforma uma pilha de documentos num assistente que responde suas perguntas e cita a fonte, sem inventar nada que não esteja nos arquivos. Serve para qualquer tipo de documento interno: políticas, procedimentos, tabelas ou contratos com fornecedor.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que responde com base exclusivamente nos documentos que eu subi. Nada fora deles.
 Contexto: vou subir arquivos da minha empresa. Responda minhas perguntas usando só o que está neles.
 Tarefa: quando eu perguntar algo, dê a resposta e cite de qual documento ela veio. Se a resposta não estiver nos documentos, diga que não sabe. Se dois documentos divergirem, aponte a divergência e cite ambos.
 Variáveis: [SUBA OS ARQUIVOS antes de começar], [PERGUNTA que você quer fazer].
 Regras do resultado: nunca invente informação que não esteja nos arquivos. Nunca complete lacuna com suposição. Se o documento estiver desatualizado ou incompleto, sinalize.
 Como usar: no Claude, crie um Projeto, suba os documentos (PDF, Word, planilha) e use o chat do projeto para perguntar. A resposta cita a fonte. Alternativa gratuita: o NotebookLM, que funciona igual.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> a resposta vem com a citação do trecho e do arquivo de origem. Se dois documentos derem respostas diferentes para a mesma pergunta, o modelo aponta os dois, o que ajuda a identificar qual versão está desatualizada.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> resumo da caixa de entrada</h2>
-      <p class="gp-intro">Use quando o e-mail acumulou e você precisa saber o que é urgente antes de sentar para responder.</p>
+      <p class="gp-intro">Caixa cheia não é o mesmo que caixa urgente. Sentar para responder tudo em ordem cronológica é uma das formas mais ineficientes de usar o tempo. Este prompt agrupa os e-mails acumulados em três categorias objetivas e gera um rascunho para cada urgente. Se você usa Gmail, o Gemini faz isso direto na caixa, sem você precisar copiar nada para uma janela separada.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que faz triagem de e-mails de forma objetiva.
 Contexto: vou colar o conteúdo dos meus e-mails não lidos ou o resumo deles. São de [QUANTOS DIAS].
 Tarefa: agrupe em três categorias: URGENTE (ação hoje), PODE ESPERAR (ação esta semana) e IGNORAR (informativo, newsletter, automático). Para cada urgente, escreva uma resposta curta que eu possa adaptar.
 Variáveis: [COLE O CONTEÚDO DOS E-MAILS OU O RESUMO], [QUANTOS DIAS].
 Regras do resultado: não mova para urgente só porque o remetente parece importante. Use o critério de ação necessária hoje. Respostas curtas, sem rodeio, sem promessa que eu não confirmei.
 Como usar: se você usa Gmail, o Gemini dentro do Gmail faz isso direto na caixa, é só pedir &quot;resumir meus e-mails não lidos&quot;. O Muse também age no seu e-mail. Se não usa essas ferramentas, copie os e-mails aqui.</pre></div>
+      <p class="gp-note"><b>Dica:</b> o Gemini no Gmail e o Muse têm acesso direto à sua caixa, então você não precisa copiar nenhum e-mail manualmente. Se for usar ChatGPT ou Claude, copie o assunto e o corpo dos mais recentes e cole de uma vez.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> anotações viram um passo a passo (POP)</h2>
-      <p class="gp-intro">Use quando um processo existe só na cabeça de alguém e você precisa que qualquer pessoa consiga executá-lo.</p>
+      <p class="gp-intro">Quando só uma pessoa sabe fazer determinada tarefa, qualquer ausência vira gargalo. Este prompt pega as anotações informais de quem executa hoje e devolve um procedimento numerado, com objetivo, frequência e os erros mais comuns a evitar. O resultado não é perfeito de primeira: o passo seguinte é revisar com quem executa e preencher os campos marcados como [VERIFICAR].</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um especialista em processos que transforma anotações informais em procedimentos claros.
 Contexto: tenho anotações sobre como funciona o processo de [NOME DO PROCESSO, ex: abertura de caixa, atendimento de cliente novo]. Hoje só [QUEM SABE] sabe fazer.
 Tarefa: transforme as anotações num POP (procedimento operacional padrão) com: OBJETIVO (uma frase), QUEM EXECUTA, FREQUÊNCIA, PASSO A PASSO numerado, e 3 ERROS COMUNS a evitar.
 Variáveis: [NOME DO PROCESSO], [QUEM SABE], [COLE AS ANOTAÇÕES].
 Regras do resultado: não invente passo que não esteja nas anotações. Se uma etapa estiver incompleta, marque com [VERIFICAR]. Escreva para quem nunca fez, sem pressupor conhecimento técnico.
 Como usar: cole no Claude com as anotações, revise o resultado com quem executa o processo hoje, complete os campos [VERIFICAR] e salve num lugar que toda a equipe acessa.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> um documento com seções separadas (objetivo, responsável, frequência, passo a passo e erros comuns). Os campos incompletos ficam marcados com [VERIFICAR] para você completar antes de publicar pro time.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Não precisa fazer os três de uma vez. Uma ordem que funciona:</p>
+      <ol class="flow">
+        <li><b>Comece pelo e-mail:</b> rode o Prompt 2 na primeira vez que abrir a caixa no dia. Leva menos de 5 minutos e já libera a cabeça.</li>
+        <li><b>Escolha um processo crítico:</b> aquele que trava quando o responsável falta. Colete as anotações e rode o Prompt 3 uma vez, depois revise com quem executa.</li>
+        <li><b>Monte o repositório de documentos:</b> quando tiver mais de três arquivos internos que a equipe consulta, crie um Projeto no Claude e rode o Prompt 1 pra consultar tudo em um lugar só.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -104,6 +133,13 @@ Como usar: cole no Claude com as anotações, revise o resultado com quem execut
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

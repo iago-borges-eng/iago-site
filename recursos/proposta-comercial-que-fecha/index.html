@@ -37,28 +37,57 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">A maioria das propostas falha porque começa pelo preço. O cliente abre o documento, vê o número e fecha. Não leu o diagnóstico, não entendeu o que está incluído, não viu o prazo nem o próximo passo. Uma proposta que funciona começa pelo problema do cliente, mostra que você entendeu a situação, descreve o que vai entregar e só então apresenta o investimento. O primeiro prompt gera essa estrutura completa. Para montar o visual, dá pra usar uma ferramenta de apresentação que transforma texto em slides, como o Gamma. O segundo prompt gera a mensagem curta de WhatsApp para acompanhar o envio.</p>
+    <p class="lead-in">A maioria das propostas falha porque começa pelo preço. O cliente abre o documento, vê o número e fecha. Não leu o diagnóstico, não entendeu o que está incluído, não viu o prazo nem o próximo passo. Uma proposta que funciona começa pelo problema do cliente, mostra que você entendeu a situação, descreve o que vai entregar e só então apresenta o investimento.</p>
+    <p>Este guia serve para qualquer negócio que fecha serviços com proposta: consultoria, design, advocacia, obras, saúde. As ferramentas são Claude, ChatGPT ou Gemini para o texto, e uma ferramenta como o Gamma para transformar o conteúdo em slides, se preferir o visual.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Montar a estrutura de texto de uma proposta que começa pelo problema do cliente, não pelo preço.</li>
+        <li>Apresentar o investimento total em destaque, com parcelas secundárias, sem inventar condições.</li>
+        <li>Escrever a mensagem de acompanhamento no WhatsApp que prepara o cliente para o que vai ler.</li>
+        <li>Indicar um próximo passo claro ao final, como convite, sem pressão.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>Preencha os colchetes com os dados reais do cliente e do seu negócio. A IA monta a estrutura: o diagnóstico e a solução são seus, não dela.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> estrutura completa da proposta</h2>
-      <p class="gp-intro">Use para gerar o conteúdo de texto da proposta antes de montar o visual.</p>
+      <p class="gp-intro">Antes de abrir o Gamma ou qualquer ferramenta de slides, você precisa do texto. Este prompt gera a estrutura toda em ordem certa: diagnóstico, solução, entregáveis, prazo e investimento. Com o texto em mãos, cole num gerador de apresentação e peça pra montar os slides. Revise antes de enviar, especialmente o diagnóstico, que precisa soar como sua análise, não como texto genérico.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um consultor de comunicação comercial especializado em propostas para pequenos negócios.
 Contexto: preciso redigir uma proposta para o cliente [NOME DO CLIENTE], do ramo de [RAMO DO CLIENTE]. Problema relatado: [DESCREVA O PROBLEMA]. Solução que vou entregar: [DESCREVA A SOLUÇÃO]. Entregáveis: [LISTE]. Prazo: [PRAZO]. Investimento total: [VALOR].
 Tarefa: estruture uma proposta com: capa com nome do cliente e data, diagnóstico do problema em 3 a 5 linhas, solução proposta em até 5 linhas, lista de entregáveis, prazo, investimento destacado e próximos passos com instrução clara de como o cliente avança.
 Variáveis: [NOME DO CLIENTE], [RAMO DO CLIENTE], [PROBLEMA], [SOLUÇÃO], [ENTREGÁVEIS], [PRAZO], [VALOR], [SEU NOME].
 Regras do resultado: linguagem direta, sem jargão, sem promessa que não pode ser cumprida, investimento apresentado como total primeiro, sem condições inventadas.
 Como usar: cole no ChatGPT ou no Gemini e preencha as variáveis. Com o texto, abra uma ferramenta de apresentação como o Gamma, cole o conteúdo e peça para montar os slides. Revise antes de enviar.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> um texto dividido em blocos nomeados (diagnóstico, solução, entregáveis, investimento, próximos passos). Se o diagnóstico saiu genérico, peça uma versão com mais especificidade sobre o ramo do cliente: a saída melhora bastante com um contexto mais detalhado no campo [PROBLEMA].</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> mensagem curta de envio no WhatsApp</h2>
-      <p class="gp-intro">Use para acompanhar o envio da proposta e preparar o cliente para o que vai ler.</p>
+      <p class="gp-intro">A proposta pode ser ótima e travar no silêncio porque o cliente não sabe o que fazer depois de receber o arquivo. Esta mensagem de acompanhamento faz três coisas: confirma que a proposta chegou, resume o que o cliente vai encontrar e indica um próximo passo concreto. Curta, direta, sem pressionar.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de atendimento de um negócio de [RAMO, ex: consultoria de marketing, serviços de TI].
 Contexto: acabo de enviar a proposta para [NOME DO CLIENTE] referente a [O QUE FOI ORÇADO]. O documento tem diagnóstico, solução, entregáveis e investimento.
 Tarefa: escreva uma mensagem de WhatsApp de no máximo 5 linhas para acompanhar o envio: informe que a proposta foi enviada, destaque em uma frase o que o cliente vai encontrar, e indique um próximo passo claro, como um horário para conversar ou uma data para o retorno.
 Variáveis: [RAMO], [NOME DO CLIENTE], [O QUE FOI ORÇADO], [PRÓXIMO PASSO, ex: &quot;posso conversar sexta às 10h&quot;], [SEU NOME].
 Regras do resultado: tom próximo, sem forçar resposta, sem falsa urgência, próximo passo que soe como convite, não como pressão.
 Como usar: cole no ChatGPT ou no Claude, ajuste para o seu tom e envie junto com o arquivo da proposta.</pre></div>
+      <p class="gp-note"><b>Dica:</b> se a mensagem ficou formal demais, peça uma versão mais curta e direta. Teste em voz alta: se soar diferente do seu jeito de falar, ajuste uma frase ou outra antes de enviar.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">O fluxo que funciona, do atendimento ao envio:</p>
+      <ol class="flow">
+        <li><b>Logo após a conversa com o cliente:</b> anote o problema e a solução enquanto está fresco. Essas anotações viram o campo [PROBLEMA] e [SOLUÇÃO] do Prompt 1.</li>
+        <li><b>Rode o Prompt 1:</b> gere o texto, revise o diagnóstico e os entregáveis para que soem como sua análise, não como texto genérico.</li>
+        <li><b>Monte o visual (opcional):</b> cole o texto no Gamma ou numa ferramenta de apresentação e ajuste o visual antes de exportar o PDF.</li>
+        <li><b>Envie com o Prompt 2:</b> gere a mensagem de acompanhamento, ajuste para o seu tom e mande junto com o arquivo.</li>
+      </ol>
     </section>
 
     <div class="cta">

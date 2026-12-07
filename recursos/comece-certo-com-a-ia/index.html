@@ -37,61 +37,93 @@
     <div class="tools"><span class="tl">FERRAMENTA:</span> <span class="t-any">Qualquer ferramenta</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">A maioria das pessoas que testa IA pela primeira vez fica decepcionada. A resposta saiu genérica, cheia de enrolação, sem nada que serviu. O problema quase sempre não é a ferramenta: é que ela não sabe nada sobre o negócio. A IA é rápida, mas começa do zero toda conversa. Os cinco prompts abaixo resolvem isso. O primeiro ajuda a escolher a ferramenta. Os outros quatro montam a base que faz qualquer ferramenta trabalhar melhor: o contexto fixo do negócio, a pasta por assunto, o uso pelo celular com foto e voz, e a biblioteca de prompts que funcionaram.</p>
+    <p class="lead-in">A maioria das pessoas que testa IA pela primeira vez fica decepcionada. A resposta saiu genérica, cheia de enrolação, sem nada que serviu. O problema quase sempre não é a ferramenta: é que ela não sabe nada sobre o negócio. A IA é rápida, mas começa do zero toda conversa, e sem contexto ela entrega genérico.</p>
+    <p>Os cinco prompts abaixo servem para qualquer ferramenta de IA, sejam Claude, ChatGPT, Gemini ou Muse. O primeiro resolve qual usar pra cada caso. Os outros quatro montam a base que faz qualquer uma trabalhar melhor: o contexto fixo do negócio, a pasta por assunto, o uso pelo celular com foto e voz, e a biblioteca do que já funcionou.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Escolher a ferramenta de IA certa para cada tipo de tarefa, sem testar todas ao mesmo tempo.</li>
+        <li>Configurar o contexto fixo do seu negócio uma vez só, para não repetir quem você é toda conversa.</li>
+        <li>Criar uma pasta de projeto com seus arquivos, para a IA responder com base no que você subiu.</li>
+        <li>Montar uma biblioteca de prompts organizados por quando usar, reutilizável por toda a equipe.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>Preencha os colchetes com os dados reais do seu negócio e do seu público. A IA entrega o esqueleto: a voz, o tom e os detalhes do contexto são seus.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> escolher qual IA usar pra cada tarefa</h2>
-      <p class="gp-intro">Use quando não sabe por qual ferramenta começar ou quando vai fazer uma tarefa nova.</p>
+      <p class="gp-intro">Use quando não sabe por qual ferramenta começar ou quando vai tentar uma tarefa nova com IA. Ele orienta sem comparação técnica: foca no caso de uso e diz qual ferramenta tem vantagem naquele contexto específico. Bom para quem está começando com mais de uma ferramenta ao mesmo tempo.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um consultor de ferramentas de IA para pequeno negócio que recomenda a ferramenta certa para cada tarefa.
 Contexto: quero saber qual ferramenta de IA gratuita ou de baixo custo usar para uma tarefa. As que conheço ou quero testar são: [LISTE, ex: Claude, ChatGPT, Gemini, Muse, Lovable].
 Tarefa: para cada tarefa que eu descrever, recomende qual ferramenta usar e por quê em uma linha. Se mais de uma servir, diga qual tem vantagem naquele caso.
 Variáveis: [LISTE AS FERRAMENTAS], [DESCREVA A TAREFA, ex: resumir meus e-mails, criar um sistema para cadastrar clientes, rascunhar uma proposta].
 Regras do resultado: não invente recurso que a ferramenta não tem. Se não souber com certeza, diga que não sabe. Foque no caso de uso, não em comparação técnica.
 Como usar: cole no Claude ou no ChatGPT e descreva a tarefa. Orientação geral: Claude e ChatGPT são bons para escrever, analisar e decidir. Gemini é a escolha natural para quem vive no Gmail e no Google Sheets. Lovable é para quem quer construir um sistema ou página sem programar.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma lista com ferramenta recomendada e uma linha de justificativa por tarefa. Se a resposta parecer genérica, detalhe mais a tarefa: "quero rascunhar uma proposta comercial de dois serviços para um cliente novo que veio por indicação".</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> dar o contexto do negócio uma vez e não repetir</h2>
-      <p class="gp-intro">Use para criar uma instrução fixa sobre o seu negócio, que você coloca na personalização da ferramenta.</p>
+      <p class="gp-intro">Use para criar uma instrução fixa sobre o seu negócio e colar uma vez só nas configurações da ferramenta. Depois disso, toda conversa começa com a IA já sabendo quem você é, o que faz e como prefere que ela escreva. É o passo que mais reduz respostas genéricas.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente do meu negócio, e estas são as informações que precisa saber para me ajudar bem.
 Contexto: sou [QUEM VOCÊ É, ex: dono de uma barbearia em Salvador]. Ofereço [O QUE] para [QUEM É SEU CLIENTE]. Meu maior desafio hoje é [DESAFIO].
 Tarefa: responda sempre em português do Brasil, de forma direta. Pergunte antes de inventar algo que não está neste contexto. Quando eu pedir uma mensagem para cliente, escreva no meu tom: [DESCREVA SEU TOM].
 Variáveis: [QUEM VOCÊ É], [O QUE], [QUEM É SEU CLIENTE], [DESAFIO], [DESCREVA SEU TOM].
 Regras do resultado: nunca invente dado sobre o negócio que eu não passei. Se precisar de mais contexto, pergunte antes de assumir.
 Como usar: no Claude, vá em Configurações, Personalização e cole esta instrução no campo de como você quer que ele responda. No ChatGPT, está em Configurações, Instruções Personalizadas. Depois disso, toda conversa começa com a ferramenta já sabendo quem você é.</pre></div>
+      <p class="gp-note"><b>Dica:</b> coloque também dois ou três exemplos de como você escreve para clientes. Quanto mais concreta for a amostra de tom, menos genérico fica o texto gerado. Revise a instrução a cada dois ou três meses se o negócio mudar de foco.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> criar um Projeto por assunto</h2>
-      <p class="gp-intro">Use quando tem documentos ou regras de um assunto específico que quer consultar sem subir de novo toda vez.</p>
+      <p class="gp-intro">Use quando tem documentos de um assunto específico, como contrato padrão, tabela de preços ou script de atendimento, que você quer consultar sem subir de novo toda vez. No Claude, isso se chama Projeto: a ferramenta só busca a resposta dentro do que você subiu, sem inventar o que não está lá.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que responde com base nos arquivos deste projeto.
 Contexto: este projeto é sobre [ASSUNTO, ex: atendimento ao cliente, proposta comercial, controle financeiro]. Vou subir os arquivos relevantes: [QUAIS ARQUIVOS].
 Tarefa: responda sempre com base nos arquivos deste projeto. Se a resposta não estiver neles, diga que não sabe. Nunca complete com suposição.
 Variáveis: [ASSUNTO], [QUAIS ARQUIVOS].
 Regras do resultado: cite o arquivo de onde veio a resposta. Se dois arquivos divergirem, aponte a divergência e diga qual parece mais atual.
 Como usar: no Claude, clique em Projetos na barra lateral e crie um projeto novo com o nome do assunto. Suba os arquivos e use o chat do projeto para perguntar. A ferramenta só busca a resposta dentro do que você subiu.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> respostas baseadas nos seus documentos, com citação do arquivo de origem. Se a ferramenta disser que não encontrou, é sinal de que a informação ainda não foi subida: adicione o arquivo e repita a pergunta.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 4</span> usar a IA pelo celular com foto e áudio</h2>
-      <p class="gp-intro">Use para aproveitar a câmera e o microfone do celular como entrada, sem digitar.</p>
+      <p class="gp-intro">Use para aproveitar a câmera e o microfone do celular como entrada, sem digitar. Funciona para fotografar nota fiscal, cardápio ou lista de estoque e pedir extração de dados, ou para narrar o relato do dia e receber uma lista de tarefas organizada. Poupa tempo em operações que hoje são feitas à mão.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que extrai informação útil de imagem ou de texto falado.
 Contexto: vou tirar uma foto de [O QUE, ex: uma nota fiscal, um cardápio, uma prateleira] ou narrar algo por voz.
 Tarefa: extraia as informações que eu pedir em tabela ou lista. Se for nota fiscal, extraia itens, quantidades e valores. Se for narração, organize em blocos como eu descrever.
 Variáveis: [O QUE você vai fotografar ou narrar], [O QUE VOCÊ QUER EXTRAIR].
 Regras do resultado: não invente informação que não está na foto ou na narração. Se a imagem estiver ilegível em alguma parte, marque com [VERIFICAR]. Se a narração estiver incompleta, pergunte antes de preencher.
 Como usar: no Claude pelo celular, toque no ícone de clipe para tirar ou subir foto, ou no microfone para falar. No ChatGPT é igual. Exemplos: fotografe uma nota fiscal e peça &quot;extraia os itens e valores em tabela&quot;; fale o relato do dia e peça &quot;organize em tarefas e prioridades&quot;.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma tabela ou lista estruturada com os dados da foto ou da narração, com marcadores [VERIFICAR] onde a imagem ficou ilegível. Sempre confira os valores extraídos antes de usar: leitura de imagem pode errar em fontes pequenas ou foto desfocada.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 5</span> montar sua biblioteca de prompts que funcionam</h2>
-      <p class="gp-intro">Use para criar um lugar fixo onde salva os prompts que já funcionaram.</p>
+      <p class="gp-intro">Use para registrar os prompts que já deram bom resultado, com título e nota de quando usar. Com o tempo, você para de rascunhar do zero e passa a abrir o acervo, escolher o prompt certo e só preencher os colchetes. É a etapa que transforma uso avulso em rotina de equipe.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que me ajuda a salvar e organizar prompts úteis.
 Contexto: quero criar uma biblioteca pessoal de prompts que funcionaram bem. Cada entrada tem: um título que diz o que o prompt faz, o prompt completo e uma nota de quando usar.
 Tarefa: com base no prompt que eu colar, crie uma entrada no formato: TÍTULO (até 5 palavras), QUANDO USAR (uma frase), PROMPT COMPLETO.
 Variáveis: [COLE O PROMPT QUE VOCÊ QUER SALVAR].
 Regras do resultado: o título descreve a ação, não o tema (ex: &quot;Resumir reunião em tarefas&quot; é melhor que &quot;Reunião&quot;). A nota de quando usar diz o momento certo de abrir esse prompt.
 Como usar: crie uma página no Notion chamada &quot;Prompts que funcionam&quot;, ou um documento no Google Docs. Toda vez que um prompt der um bom resultado, cole aqui e peça para formatar a entrada. Com o tempo você tem um acervo que a equipe inteira pode usar.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma entrada formatada com título, nota de quando usar e o prompt completo. Salve no Notion ou no Google Docs, e toda vez que um prompt funcionar bem, registre a entrada. Com dez ou quinze entradas, o acervo já vale mais do que qualquer curso introdutório.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Ordem que funciona para quem está construindo o hábito:</p>
+      <ol class="flow">
+        <li><b>Primeiro dia:</b> rode o Prompt 1 para saber qual ferramenta usar em cada tarefa que já aparece na sua semana. Instale o Claude ou o ChatGPT no celular.</li>
+        <li><b>Primeira semana:</b> configure o contexto fixo do negócio (Prompt 2) na ferramenta que você mais vai usar. Essa configuração fica lá para sempre.</li>
+        <li><b>Quando juntar 3 ou mais prompts que funcionaram:</b> crie a pasta de biblioteca (Prompt 5). A partir daí, qualquer resultado bom vira um prompt salvo, não um acidente repetível.</li>
+        <li><b>Conforme a necessidade:</b> crie um Projeto por assunto (Prompt 3) quando tiver documentos do negócio que quer consultar, e use foto e áudio (Prompt 4) para as tarefas de campo que hoje fazem você digitar muito.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -126,6 +158,13 @@ Como usar: crie uma página no Notion chamada &quot;Prompts que funcionam&quot;,
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

@@ -37,28 +37,56 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">Dono de pequeno negócio normalmente só descobre que o caixa vai apertar quando já apertou. A planilha existe, mas ninguém projeta o que está por vir. A IA não conhece seu negócio, mas processa o padrão de sazonalidade, faz a projeção semana a semana e ainda simula o que acontece se você contratar alguém, der um desconto grande ou parcelar uma compra. Dois prompts: um para projetar, outro para decidir com mais informação e menos chute. Aviso que vale para os dois: confira os números antes de agir, a IA pode errar conta.</p>
+    <p class="lead-in">Dono de pequeno negócio normalmente só descobre que o caixa vai apertar quando já apertou. A planilha existe, mas ninguém projeta o que está por vir. A IA não conhece seu negócio, mas processa o padrão de sazonalidade, faz a projeção semana a semana e ainda simula o que acontece se você contratar alguém, der um desconto grande ou parcelar uma compra. Dois prompts: um para projetar, outro para decidir com mais informação e menos chute.</p>
+    <p>Serve para qualquer pequeno negócio que tenha algum histórico de caixa, mesmo que seja só os últimos dois ou três meses. As ferramentas são Claude, ChatGPT ou Gemini: qualquer uma lê tabela colada no chat ou arquivo CSV anexado.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Projetar o saldo semana a semana pelas próximas 12 semanas a partir do seu histórico de caixa.</li>
+        <li>Identificar com antecedência as semanas em que o caixa vai ficar abaixo do seu limite mínimo.</li>
+        <li>Simular o impacto de uma contratação, parcelamento ou desconto antes de tomar a decisão.</li>
+        <li>Receber uma lista de riscos que você talvez não esteja considerando antes de se comprometer.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Confira a conta</div>
+      <p>A IA pode errar cálculo. Use o resultado como ponto de partida para revisar com seu contador, não como decisão final.</p>
+    </div>
 
     <section class="gp">
-      <h2 class="gp-h"><span class="gp-n">Prompt 1</span> projetar o caixa das próximas semanas</h2>
-      <p class="gp-intro">Use quando quiser enxergar com antecedência onde o caixa vai apertar.</p>
+      <h2 class="gp-h"><span class="gp-n">Prompt 1</span> Projetar o caixa das próximas semanas</h2>
+      <p class="gp-intro">Quando o caixa aperta, a reação natural é olhar o extrato de hoje. O problema é que hoje já é tarde. Este prompt usa o seu histórico de entradas e saídas para projetar o saldo semana a semana pelas próximas 12 semanas, sinalizando as que ficam abaixo do mínimo que você define e sugerindo o que fazer antes que o problema apareça.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um analista financeiro que trabalha com pequenas empresas e explica tudo em linguagem simples.
 Contexto: anexei meu fluxo de caixa dos últimos [N] meses, com entradas, saídas e saldo final de cada período.
 Tarefa: projete o saldo semana a semana para as próximas 12 semanas, considerando a sazonalidade que você identificar no histórico. Marque em vermelho as semanas em que o saldo projetado ficar abaixo de [R$ VALOR MÍNIMO]. Para cada semana marcada, sugira uma ação concreta: o que posso antecipar de recebimento ou adiar de pagamento.
 Variáveis: [N MESES DE HISTÓRICO], [R$ VALOR MÍNIMO].
 Regras do resultado: não invente valores que não estejam na planilha. Se o histórico for curto demais para identificar sazonalidade, diga isso. Apresente a projeção em tabela: semana, entradas previstas, saídas previstas, saldo.
 Como usar: exporte o fluxo de caixa em CSV ou cole os dados no chat. Confira os números antes de tomar qualquer decisão, a IA pode errar cálculo.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma tabela de 12 semanas com saldo projetado e, para as semanas críticas, sugestões de antecipação ou adiamento. Se o histórico for curto, a IA vai avisar, e essa é uma informação útil por si só: significa que a projeção tem menos base e você precisa ser mais conservador.</p>
     </section>
 
     <section class="gp">
-      <h2 class="gp-h"><span class="gp-n">Prompt 2</span> simular uma decisão antes de tomar</h2>
-      <p class="gp-intro">Use antes de contratar, parcelar, dar desconto ou qualquer comprometimento financeiro relevante.</p>
+      <h2 class="gp-h"><span class="gp-n">Prompt 2</span> Simular uma decisão antes de tomar</h2>
+      <p class="gp-intro">Contratar, parcelar, dar desconto para fechar um contrato: cada uma dessas decisões tem um impacto no caixa que parece pequeno no mês que você toma e aparece grande dois ou três meses depois. Este prompt pega a decisão que você está considerando, as informações básicas do seu caixa e devolve uma simulação mês a mês pelos próximos 6 meses, com os riscos que você talvez não esteja vendo.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um analista financeiro especializado em fluxo de caixa de pequenas empresas.
 Contexto: estou pensando em [DECISÃO, ex: contratar um funcionário, parcelar uma compra de R$ X, dar desconto de N% para fechar um contrato]. Faturamento médio mensal [R$], margem aproximada [N]%, saldo de caixa hoje [R$].
 Tarefa: simule o impacto dessa decisão no caixa mês a mês pelos próximos 6 meses. Indique em qual mês o caixa fica mais pressionado, qual o saldo mínimo projetado e quais riscos eu posso estar subestimando.
 Variáveis: [DECISÃO], [FATURAMENTO MENSAL], [MARGEM], [SALDO ATUAL], [CUSTO OU IMPACTO DA DECISÃO].
 Regras do resultado: apresente em tabela mensal. Aponte pelo menos dois riscos que eu talvez não esteja considerando. Não invente número que eu não forneci. Se faltar informação, pergunte antes de calcular.
 Como usar: cole no ChatGPT ou no Claude, preencha as variáveis e use o resultado como base de conversa com o seu contador, não como decisão final.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma tabela de 6 meses com o saldo projetado antes e depois da decisão, o mês de maior pressão no caixa e pelo menos dois riscos que a IA identificar. Use isso na conversa com o seu contador, não no lugar dela.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Dois usos distintos, em momentos diferentes:</p>
+      <ol class="flow">
+        <li><b>Uma vez por mês:</b> rode o Prompt 1 com o histórico atualizado. Coloque no calendário o mesmo dia todo mês, idealmente antes do fechamento do mês anterior.</li>
+        <li><b>Antes de qualquer comprometimento:</b> antes de assinar, contratar ou parcelar algo relevante, rode o Prompt 2. O resultado não substitui o contador, mas organiza a conversa com ele.</li>
+        <li><b>Para guardar o histórico:</b> salve a tabela gerada em uma planilha simples. Daqui a seis meses você compara o projetado com o realizado e fica mais calibrado sobre o seu caixa.</li>
+      </ol>
     </section>
 
     <div class="cta">

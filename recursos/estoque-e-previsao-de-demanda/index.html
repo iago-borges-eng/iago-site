@@ -37,28 +37,56 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">Comprar demais encalha e amarra capital. Comprar de menos perde receita e frustra cliente. A maioria dos pequenos negócios equilibra isso no instinto. A IA consegue pegar seu histórico de movimentação, calcular média por produto, identificar o que está em risco de faltar nas próximas semanas e apontar o que está parado tempo demais. No segundo prompt, ela projeta a demanda para uma data específica e diz quanto comprar levando em conta o prazo do fornecedor. Confira os números antes de fazer pedido, a IA pode errar cálculo.</p>
+    <p class="lead-in">Comprar demais encalha e amarra capital. Comprar de menos perde receita e frustra cliente. A maioria dos pequenos negócios equilibra isso no instinto, sem olhar o dado. A IA consegue pegar seu histórico de movimentação, calcular média por produto, identificar o que está em risco de faltar nas próximas semanas e apontar o que está parado tempo demais. No segundo prompt, ela projeta a demanda para uma data específica e diz quanto comprar levando em conta o prazo do fornecedor.</p>
+    <p>Funciona para qualquer negócio que tenha histórico de saídas: varejo, distribuidora, restaurante, clínica com insumos. A entrada mínima é uma planilha com data e quantidade por produto. Claude, ChatGPT e Gemini aceitam CSV colado ou anexado diretamente na conversa.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Identificar os 5 produtos com maior risco de ruptura nas próximas 2 semanas.</li>
+        <li>Listar os itens com volume parado sem saída recente, com sugestão de ação para cada um.</li>
+        <li>Projetar a demanda semana a semana antes de uma data sazonal ou evento específico.</li>
+        <li>Calcular quantidade a pedir e data limite para o pedido considerando o prazo do fornecedor.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Confira os números antes de fazer o pedido</div>
+      <p>A IA pode errar cálculo, especialmente quando o histórico tem lacunas ou sazonalidade forte. Use a projeção como ponto de partida para a conversa com o fornecedor, não como número definitivo.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> o que falta e o que encalhou</h2>
-      <p class="gp-intro">Use para uma varredura rápida no estoque e priorizar o que precisa de atenção.</p>
+      <p class="gp-intro">Use quando quiser uma visão geral do estoque antes de fazer um pedido ou no início do mês. O prompt pede dois dados simples: o histórico de saídas e o estoque atual, e devolve duas listas separadas com justificativa. É o ponto de partida antes de qualquer decisão de compra.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um analista de estoque com experiência em pequenos negócios de varejo e serviços.
 Contexto: anexei o histórico de saídas por produto dos últimos [N] meses, com data e quantidade, e o estoque atual por produto.
 Tarefa: calcule a média de saída semanal de cada produto. Com base nisso e no estoque atual, aponte os 5 produtos com maior risco de faltar nas próximas 2 semanas e os 5 com maior volume parado sem saída recente, sugerindo ação para cada grupo.
 Variáveis: [HISTÓRICO DE SAÍDAS EM CSV], [ESTOQUE ATUAL POR PRODUTO], [N MESES DE HISTÓRICO].
 Regras do resultado: não invente dado de estoque que eu não forneci. Se algum produto não tiver histórico suficiente, sinalize. Apresente os dois grupos em tabelas separadas com a justificativa.
 Como usar: exporte o histórico do seu sistema em CSV e cole ou anexe. Confira os números antes de fazer o pedido ao fornecedor.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> duas tabelas, uma de risco e outra de itens parados, com a média semanal calculada e a justificativa para cada produto listado. Se um produto aparecer nas duas listas ao mesmo tempo, a IA vai sinalizar a inconsistência para você verificar o dado.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> quanto comprar para uma data ou evento</h2>
-      <p class="gp-intro">Use antes de datas sazonais ou períodos de alta para evitar ruptura ou excesso.</p>
+      <p class="gp-intro">Use nas semanas antes de Natal, Dia das Mães, Black Friday ou qualquer período de alta do seu negócio. O prompt precisa de 12 meses de histórico para detectar o padrão sazonal. Quanto mais completo o histórico, mais confiável a projeção. A saída inclui a data limite para o pedido, o que torna a decisão acionável de imediato.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um analista de demanda e compras com experiência em pequenas empresas com sazonalidade.
 Contexto: anexei o histórico de saídas diárias de [PRODUTO] dos últimos 12 meses, e o estoque atual.
 Tarefa: identifique o padrão sazonal desse produto. Projete a demanda semana a semana para o período de [DATA DE INÍCIO] a [DATA DE FIM]. Considerando que o fornecedor entrega em [N DIAS], diga a quantidade a pedir, a data limite para o pedido e se o histórico sugere risco de subestimativa nesse período.
 Variáveis: [PRODUTO], [HISTÓRICO DE SAÍDAS EM CSV], [DATA DE INÍCIO], [DATA DE FIM], [PRAZO DE ENTREGA EM DIAS], [ESTOQUE ATUAL].
 Regras do resultado: mostre a projeção em tabela semanal. Se o histórico não cobrir o mesmo período do ano anterior, sinalize a limitação. Não invente padrão sazonal sem base nos dados.
 Como usar: cole ou anexe o histórico em CSV. Use a projeção como base de negociação com o fornecedor, não como número definitivo sem validação.</pre></div>
+      <p class="gp-note"><b>Dica:</b> rode o prompt uma vez por produto prioritário, não para o catálogo inteiro de uma vez. Comece pelos 3 itens que mais pesam no faturamento ou que têm o maior risco de ruptura no período.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Dois momentos fixos no mês resolvem a maior parte dos problemas de estoque antes que apareçam:</p>
+      <ol class="flow">
+        <li><b>No início do mês:</b> rode o Prompt 1 com o histórico atualizado. Você tem em 10 minutos a lista de risco e os itens parados para o mês inteiro.</li>
+        <li><b>Seis semanas antes de uma data sazonal:</b> rode o Prompt 2 para os produtos principais do período. Seis semanas é o tempo mínimo para negociar com fornecedor e receber o pedido com folga.</li>
+        <li><b>Ao exportar o histórico:</b> verifique se o CSV tem as colunas de data e quantidade por produto. Dado incompleto gera projeção imprecisa; vale confirmar antes de colar no prompt.</li>
+      </ol>
     </section>
 
     <div class="cta">

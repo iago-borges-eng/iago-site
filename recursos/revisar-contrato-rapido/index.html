@@ -37,28 +37,56 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">A maioria dos contratos que pequenos empresários e prestadores assinam nunca foi lida com atenção. O documento tem muitas páginas em fonte pequena, o outro lado está esperando, e você assina. Meses depois aparece uma cláusula de multa, um prazo de fidelidade ou uma limitação de responsabilidade que você não sabia que estava lá. A IA lê o contrato, traduz para linguagem de gente e aponta o que mais pesa. Não é análise jurídica, é uma leitura rápida para entender o que você está assinando. Regra obrigatória antes de usar: anonimize dados sigilosos, trocando nomes, CPF, CNPJ e valores sensíveis por rótulos genéricos antes de colar qualquer contrato na ferramenta.</p>
+    <p class="lead-in">A maioria dos contratos que pequenos empresários e prestadores assinam nunca foi lida com atenção. O documento tem muitas páginas em fonte pequena, o outro lado está esperando, e você assina. Meses depois aparece uma cláusula de multa, um prazo de fidelidade ou uma limitação de responsabilidade que você não sabia que estava lá.</p>
+    <p>A IA lê o contrato, traduz para linguagem de gente e aponta o que mais pesa. Não é análise jurídica: é uma leitura rápida para entender o que você está prestes a assinar. Funciona com Claude, ChatGPT e Gemini, tanto com texto colado quanto com PDF anexado.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Ter um resumo claro do que você e a outra parte se comprometem, sem traduzir jargão jurídico.</li>
+        <li>Identificar as cláusulas de multa, prazos de fidelidade e condições de rescisão antes de assinar.</li>
+        <li>Receber as três cláusulas mais desfavoráveis com sugestão do que negociar em cada uma.</li>
+        <li>Comparar duas versões de um contrato e ver exatamente o que mudou, com o impacto de cada alteração.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Leitura rápida, não parecer jurídico</div>
+      <p>Anonimize o contrato antes de colar: substitua nomes, CPF, CNPJ e valores sensíveis por rótulos genéricos (ex.: [EMPRESA A], [VALOR]). Esta ferramenta é uma leitura preliminar para entendimento, não substitui a análise de um advogado em contratos de alto risco ou valor relevante.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> ler o contrato em linguagem de leigo e achar o que prejudica</h2>
-      <p class="gp-intro">Use antes de assinar um contrato de prestação de serviço, fornecimento, parceria ou locação.</p>
+      <p class="gp-intro">Antes de assinar qualquer contrato de prestação de serviço, fornecimento, parceria ou locação, este prompt faz a leitura completa e devolve quatro blocos objetivos: o que você se compromete, o que a outra parte se compromete, multas e prazos, e as três cláusulas que mais pesam contra você. O foco é o que pode prejudicar, incluindo ambiguidades que podem ser interpretadas contra você mais tarde.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que explica contratos para leigo, sem termos jurídicos sem explicação.
 Contexto: vou colar ou anexar um contrato. Leia por completo antes de responder.
 Tarefa: analise e devolva quatro blocos: 1) O QUE EU ME COMPROMETO (em até 5 pontos), 2) O QUE A OUTRA PARTE SE COMPROMETE (em até 5 pontos), 3) MULTAS E PRAZOS (valores de multa, datas limite e condições de rescisão), 4) AS 3 CLÁUSULAS QUE MAIS ME PREJUDICAM, com o porquê e o que negociar em cada uma.
 Variáveis: [ANEXE OU COLE O CONTRATO, anonimizado].
 Regras do resultado: linguagem simples, sem latim, sem termo técnico sem explicação. Não omita cláusula de multa por parecer pequena. Marque como ponto de atenção qualquer ambiguidade que possa ser interpretada contra mim. Esta é uma leitura rápida para entendimento, não substitui a análise de um advogado em contratos de alto risco ou valor relevante.
 Como usar: cole no Claude com o texto anonimizado, ou suba o PDF. Leia o bloco 4 com atenção antes de decidir se assina ou negocia.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> quatro blocos bem separados. O bloco 4 é o mais importante: leia antes de decidir se assina, pede alteração ou consulta um advogado. Se houver ambiguidade em alguma cláusula, o modelo sinaliza com "ponto de atenção".</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> comparar duas versões de um contrato e listar o que mudou</h2>
-      <p class="gp-intro">Use quando a outra parte enviou uma versão revisada e você precisa saber exatamente o que mudou.</p>
+      <p class="gp-intro">Quando a outra parte envia uma versão revisada, ler o documento inteiro de novo para achar o que mudou é ineficiente e arriscado: é fácil deixar passar uma alteração de prazo ou valor. Este prompt compara as duas versões e lista só o que mudou de fato, com a classificação de cada mudança (favorável, neutra ou desfavorável) e o impacto em uma linha.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente que compara versões de documento e aponta diferenças com precisão.
 Contexto: tenho duas versões de um contrato: a original que recebi primeiro e a revisada que a outra parte mandou agora. Vou colar as duas.
 Tarefa: compare e devolva dois blocos: 1) O QUE MUDOU, em lista com a cláusula, o que era antes e o que virou agora, 2) O IMPACTO DE CADA MUDANÇA para mim, classificando como favorável, neutro ou desfavorável, com uma linha de explicação.
 Variáveis: [COLE A VERSÃO ORIGINAL, anonimizada], [COLE A VERSÃO REVISADA, anonimizada].
 Regras do resultado: não resuma o que ficou igual. Liste só o que mudou de fato, incluindo prazo, valor, responsabilidade e direito de rescisão. Não suavize mudança desfavorável. Marque como ponto de atenção o que abrir margem de interpretação. Esta é uma leitura rápida para entendimento, não substitui a análise de um advogado em contratos de alto risco ou valor relevante.
 Como usar: cole no Claude as duas versões anonimizadas em sequência, dizendo qual é a original e qual é a revisada. Para contratos longos, suba os PDFs.</pre></div>
+      <p class="gp-note"><b>Dica:</b> para contratos longos, suba os dois PDFs no Claude em vez de colar o texto. Diga qual é a versão original e qual é a revisada antes de fazer qualquer pergunta, pra a IA não confundir as duas.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Dois momentos distintos no fluxo de qualquer contrato:</p>
+      <ol class="flow">
+        <li><b>Antes de assinar:</b> anonimize o contrato (troque nomes e dados sensíveis por rótulos), cole no Claude ou suba o PDF e rode o Prompt 1. Leia o bloco 4 antes de decidir.</li>
+        <li><b>Quando vier uma versão revisada:</b> cole as duas versões anonimizadas em sequência e rode o Prompt 2. Foque nas mudanças classificadas como desfavoráveis.</li>
+        <li><b>Para contratos de alto valor:</b> use a leitura da IA como pré-triagem. Se o bloco 4 mostrar cláusulas de multa alta, prazo de fidelidade ou limitação de responsabilidade relevante, leve para um advogado antes de assinar.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -93,6 +121,13 @@ Como usar: cole no Claude as duas versões anonimizadas em sequência, dizendo q
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

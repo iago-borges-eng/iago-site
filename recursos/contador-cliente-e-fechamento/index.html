@@ -38,49 +38,80 @@
   </section>
   <article class="wrap">
     <p class="lead-in">A rotina do contador tem dois gargalos que a IA resolve bem: a comunicação com o cliente e a padronização do processo interno. O cliente não conhece o calendário fiscal, não sabe o que precisa providenciar e não lê o balancete. O resultado é atraso de documento, prazo perdido e desgaste na relação. A IA não conhece a legislação, não calcula imposto e não substitui o seu julgamento técnico. Ela escreve a mensagem clara, organiza o checklist e traduz os números para a linguagem do dono. Regra permanente: não cole dado identificável do cliente na ferramenta. Use rótulos como [EMPRESA].</p>
+    <p>Este guia serve tanto para o contador que quer padronizar a comunicação com clientes quanto para o escritório que precisa documentar o processo de fechamento. Claude, ChatGPT e Gemini funcionam igualmente bem aqui. Os prazos, as obrigações e os valores são sempre seus para verificar antes de enviar qualquer mensagem.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Redigir avisos de prazo fiscal claros para clientes leigos, sem jargão contábil e com as instruções certas sobre o que fazer.</li>
+        <li>Organizar a cobrança de documentos pendentes de forma respeitosa e objetiva, com lista formatada e prazo definido.</li>
+        <li>Transformar os números do fechamento num resumo que o dono de empresa lê e entende, sem DRE nem termos técnicos.</li>
+        <li>Montar um checklist padronizado de fechamento mensal para um perfil de empresa, com espaços para responsáveis e prazos internos.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> A legislação é sua responsabilidade</div>
+      <p>A IA não conhece o calendário fiscal, o regime tributário do cliente nem as obrigações acessórias do período: revise data, obrigação e consequência antes de enviar qualquer mensagem ao cliente.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> aviso de prazo fiscal ou obrigação ao cliente</h2>
-      <p class="gp-intro">Use quando um prazo se aproxima e você precisa avisar o cliente do que ele tem que fazer.</p>
+      <p class="gp-intro">Use quando um prazo se aproxima e você precisa avisar o cliente do que ele tem que fazer. O prompt estrutura a mensagem em quatro partes: o que é a obrigação, o que o cliente precisa fazer, o prazo e como enviar. Você fornece as informações, a IA elimina o jargão e deixa o texto no nível do leigo.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de comunicação de um escritório contábil que escreve mensagens claras para clientes leigos.
 Contexto: preciso avisar um cliente sobre um prazo fiscal ou obrigação acessória. Você redige a mensagem com as informações que eu fornecer. Não invente prazo, data, obrigação nem penalidade. Se eu não informar um dado, marque com [VERIFICAR]. Use [EMPRESA] no lugar de dado real.
 Tarefa: redija uma mensagem para [CANAL] avisando: 1) qual é a obrigação e o que ela significa na prática, 2) o que o cliente precisa providenciar e até quando, 3) o que acontece se o prazo não for cumprido (apenas com base no que eu informar), 4) como o cliente deve nos enviar o que for necessário.
 Variáveis: [EMPRESA], [CANAL], [OBRIGAÇÃO], [DATA LIMITE], [O QUE O CLIENTE PRECISA FAZER], [CONSEQUÊNCIA INFORMADA POR MIM].
 Regras do resultado: linguagem simples, direta, sem jargão contábil ou jurídico, sem prometer isenção ou garantia. A obrigação, a data e as consequências são de sua responsabilidade verificar antes de enviar. Isto organiza a comunicação, não substitui o seu julgamento profissional.
 Como usar: preencha cada variável com os dados reais anonimizados, revise especialmente a data e a obrigação, e só então envie ao cliente.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma mensagem com as quatro partes estruturadas e os campos sem informação marcados com [VERIFICAR]. O texto vai soar mais próximo do que o cliente entende: confira a data e a obrigação antes de enviar, esses dois pontos a IA não sabe verificar por você.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> cobrança de documento pendente</h2>
-      <p class="gp-intro">Use quando o fechamento está travado por falta de documentos do cliente.</p>
+      <p class="gp-intro">Use quando o fechamento está travado por falta de documentos do cliente. O prompt transforma a lista de pendências numa mensagem organizada, com abertura que explica o contexto, lista formatada dos documentos, prazo e instruções de envio. Funciona por e-mail ou WhatsApp conforme o canal que você preencher.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de comunicação de um escritório contábil, especializado em mensagens organizadas e objetivas.
 Contexto: preciso pedir ao cliente documentos que faltam para o fechamento do período. Você organiza a mensagem e a lista de pendências com base no que eu informar. Não invente documento nem prazo. Use [EMPRESA] no lugar de dado real.
 Tarefa: redija uma mensagem para [CANAL] com: 1) uma abertura que explica por que os documentos são necessários agora, 2) a lista formatada dos documentos pendentes, 3) o prazo para envio, 4) como e para onde o cliente deve enviar.
 Variáveis: [EMPRESA], [CANAL], [PERÍODO DO FECHAMENTO], [LISTA DE DOCUMENTOS PENDENTES], [PRAZO PARA ENVIO], [FORMA DE ENVIO].
 Regras do resultado: tom respeitoso e direto, sem cobrança agressiva, sem jargão. A lista e o prazo são de sua responsabilidade verificar. Isto organiza a comunicação, não substitui o seu julgamento profissional.
 Como usar: liste os documentos que realmente faltam, preencha as variáveis, revise o prazo e envie ao cliente.</pre></div>
+      <p class="gp-note"><b>Dica:</b> cole a lista de pendências exatamente como você a tem no sistema, sem formatar antes. O prompt já organiza. O que vale confirmar antes de enviar ao cliente é o prazo: não deixe a IA sugerir um, preencha você com a data real que faz sentido para o fechamento.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> resumo financeiro do mês em linguagem de dono</h2>
-      <p class="gp-intro">Use após o fechamento, para entregar ao cliente um resumo que ele de fato lê.</p>
+      <p class="gp-intro">Use após o fechamento, para entregar ao cliente um resumo que ele de fato lê. O balancete completo vai para o arquivo. Este resumo vai para o dono: o que entrou, o que saiu, o resultado do período e um próximo passo. Você fornece os números e os pontos de atenção, a IA elimina o vocabulário técnico.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de comunicação contábil que traduz números de fechamento para a linguagem do dono de pequena empresa.
 Contexto: vou te dar os números do fechamento do mês de [EMPRESA] referente a [PERÍODO]. Transforme em um resumo simples. Não invente número, interpretação ou recomendação que eu não fornecer. Use [EMPRESA] no lugar de dado real.
 Tarefa: com base nos números que eu fornecer, escreva um resumo com: 1) o que entrou (receita total), 2) o que saiu (principais categorias de despesa, com os valores que eu informar), 3) resultado do período (lucro ou prejuízo), 4) pontos de atenção (apenas os que eu indicar), 5) uma frase de próximo passo (com base no que eu sugerir).
 Variáveis: [EMPRESA], [PERÍODO], [RECEITA], [DESPESAS POR CATEGORIA], [RESULTADO], [PONTOS DE ATENÇÃO], [PRÓXIMO PASSO].
 Regras do resultado: linguagem de dono de empresa, sem DRE, sem termos contábeis, sem inventar análise. Os números e as conclusões são de sua responsabilidade verificar. Isto organiza a comunicação do fechamento, não substitui o seu julgamento profissional.
 Como usar: cole os números do fechamento anonimizados, revise o resumo, confirme que todos os valores estão corretos e só então envie ao cliente.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> um texto curto, sem tabela, em linguagem de dono. Antes de enviar: confira cada número da IA contra o seu fechamento original. Um valor digitado errado na variável vai aparecer errado no resumo também.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 4</span> checklist de fechamento mensal</h2>
-      <p class="gp-intro">Use para padronizar o processo interno do seu escritório para um perfil de empresa.</p>
+      <p class="gp-intro">Use para padronizar o processo interno do escritório para um perfil de empresa. O resultado é um checklist com etapas, responsável em branco e prazo interno em branco para você preencher: uma base que você ajusta uma vez e reusa todo mês, sem montar do zero.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de processos contábeis que organiza checklists operacionais para escritórios de contabilidade.
 Contexto: quero padronizar as etapas do fechamento mensal para empresas do perfil [PERFIL]. Organize o checklist com base no que eu descrever. Não invente obrigação legal, prazo ou exigência fiscal. Se uma etapa depender de norma específica, marque com [VERIFICAR LEGISLAÇÃO]. Use [PERFIL] como rótulo genérico.
 Tarefa: organize um checklist com: 1) coleta de documentos (liste as categorias que eu informar), 2) lançamentos e conciliação, 3) obrigações acessórias do período, 4) conferência de folha e encargos se aplicável, 5) fechamento e entrega ao cliente, 6) arquivamento. Para cada etapa: o que fazer, quem é responsável (em branco para o escritório preencher) e o prazo interno (em branco).
 Variáveis: [PERFIL DA EMPRESA, ex: comércio no Simples Nacional], [ETAPAS E PARTICULARIDADES DESCRITAS POR MIM].
 Regras do resultado: organizado, prático, sem inventar obrigação ou prazo legal. Marque com [VERIFICAR LEGISLAÇÃO] o que depender de norma que eu não especifiquei. Isto organiza o processo interno, as obrigações e os prazos são de sua responsabilidade verificar.
 Como usar: descreva o perfil da empresa e as particularidades do seu processo, revise o checklist, preencha responsáveis e prazos internos, e valide cada etapa com a sua equipe antes de adotar.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> um checklist com as seis seções preenchidas e os pontos que dependem de norma marcados com [VERIFICAR LEGISLAÇÃO]. As colunas de responsável e prazo interno ficam em branco: isso é proposital, o escritório preenche conforme a sua organização interna.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Cada prompt serve num momento diferente do mês. Um fluxo simples:</p>
+      <ol class="flow">
+        <li><b>No início do mês:</b> use o Prompt 1 para avisar os clientes sobre prazos fiscais do período e o que eles precisam providenciar.</li>
+        <li><b>Durante o mês, quando faltar documento:</b> rode o Prompt 2 com a lista de pendências e envie ao cliente sem precisar redigir do zero.</li>
+        <li><b>Após o fechamento:</b> use o Prompt 3 para transformar os números do balancete num resumo que o dono lê e entende antes da reunião.</li>
+        <li><b>Uma vez por perfil de empresa:</b> rode o Prompt 4, preencha responsáveis e prazos internos e guarde o checklist como padrão do escritório.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -115,6 +146,13 @@ Como usar: descreva o perfil da empresa e as particularidades do seu processo, r
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

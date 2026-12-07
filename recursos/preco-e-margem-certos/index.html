@@ -37,39 +37,69 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">Preço no chute é dinheiro deixado na mesa, para cima ou para baixo. A maioria dos donos define preço olhando o concorrente e o próprio medo, não a própria conta. E quando tem vários produtos, ninguém sabe de verdade qual sustenta o negócio e qual consome energia sem retorno. Três prompts: o primeiro calcula o preço certo com a sua margem. O segundo ordena seus produtos do que mais lucra ao que mais sangra. O terceiro monta a Curva ABC e mostra onde concentrar esforço. Em todos, confira a conta antes de aplicar, a IA pode errar cálculo.</p>
+    <p class="lead-in">Preço no chute é dinheiro deixado na mesa, para cima ou para baixo. A maioria dos donos define preço olhando o concorrente e o próprio medo, não a própria conta. E quando tem vários produtos, ninguém sabe de verdade qual sustenta o negócio e qual consome energia sem retorno. Três prompts: o primeiro calcula o preço certo com a sua margem. O segundo ordena seus produtos do que mais lucra ao que mais sangra. O terceiro monta a Curva ABC e mostra onde concentrar esforço.</p>
+    <p>Serve para qualquer negócio com produto ou serviço precificado: loja, prestador de serviço, clínica, escritório. As ferramentas são Claude, ChatGPT ou Gemini. Para os Prompts 2 e 3, você vai precisar de uma planilha com os dados dos seus produtos exportada em CSV.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Calcular o preço de um produto ou serviço com markup real, vendo a conta passo a passo.</li>
+        <li>Descobrir qual margem sobra em cada cenário de desconto que você costuma dar.</li>
+        <li>Ordenar seus produtos do maior ao menor lucro e receber recomendação sobre o que cortar, ajustar ou empurrar.</li>
+        <li>Montar a Curva ABC do seu mix e saber onde concentrar estoque, divulgação e energia comercial.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Confira a conta</div>
+      <p>A IA pode errar cálculo. Revise os números com seu contador antes de aplicar qualquer reajuste de preço ou corte de produto.</p>
+    </div>
 
     <section class="gp">
-      <h2 class="gp-h"><span class="gp-n">Prompt 1</span> o preço com markup e margem real</h2>
-      <p class="gp-intro">Use quando for definir ou revisar o preço de um produto ou serviço.</p>
+      <h2 class="gp-h"><span class="gp-n">Prompt 1</span> O preço com markup e margem real</h2>
+      <p class="gp-intro">Cobrar pelo custo mais uma porcentagem parece simples, mas a conta errada mais comum é esquecer de incluir os custos fixos rateados naquele produto. Resultado: margem parecendo boa no papel e caixa nunca sobrando. Este prompt calcula o preço certo, mostra a conta passo a passo e ainda diz o que sobra de margem em cada desconto que você costuma dar.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um analista financeiro que explica conta para quem não é de exatas.
 Contexto: quero definir o preço de [PRODUTO/SERVIÇO]. Custo direto [R$], custos fixos rateados [R$], margem desejada [N]%.
 Tarefa: calcule o preço com markup, mostre a conta passo a passo e diga qual margem real sobra em cada cenário de desconto que eu costumo dar.
 Variáveis: [PRODUTO/SERVIÇO], [CUSTO DIRETO], [CUSTO FIXO RATEADO], [MARGEM DESEJADA], [DESCONTO MÁXIMO QUE COSTUMO DAR].
 Regras do resultado: mostre a conta, não só o número final. Não invente custo que eu não dei. Me avise se a margem ficar negativa em algum cenário de desconto.
 Como usar: cole no ChatGPT e confira a conta antes de aplicar o preço. Se tiver dúvida sobre como ratear o fixo, pergunte ao seu contador.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> o preço calculado com a conta aberta, linha a linha, e uma tabela mostrando a margem que sobra em cada percentual de desconto. Se algum cenário ficar negativo, a IA vai sinalizar. Se você não souber o custo fixo rateado, peça ao seu contador esse número antes de rodar o prompt.</p>
     </section>
 
     <section class="gp">
-      <h2 class="gp-h"><span class="gp-n">Prompt 2</span> margem de cada produto, do pior ao melhor</h2>
-      <p class="gp-intro">Use quando quiser saber quais produtos compensam e quais podem estar te prejudicando.</p>
+      <h2 class="gp-h"><span class="gp-n">Prompt 2</span> Margem de cada produto, do pior ao melhor</h2>
+      <p class="gp-intro">Quando o negócio tem vários produtos, é comum dedicar energia igual para todos. Mas quase sempre 20% dos produtos sustentam 80% do lucro, e alguns estão sendo subsidiados pelos outros sem que ninguém perceba. Este prompt pega a sua planilha de produtos com preço e custos e devolve a margem de cada um, ordenada da pior para a melhor, com recomendação sobre o que fazer com os extremos.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um analista financeiro que trabalha com precificação e mix de produtos em pequenas empresas.
 Contexto: anexei uma planilha com as colunas: produto, preço, custo variável e rateio de custo fixo.
 Tarefa: calcule a margem de contribuição e a margem líquida de cada produto. Ordene do menor para o maior. Para os três piores, diga se a recomendação é cortar, subir preço ou manter, com justificativa. Para os três melhores, diga se há espaço para crescer.
 Variáveis: [PLANILHA COM PRODUTO, PREÇO, CUSTO VARIÁVEL, CUSTO FIXO RATEADO].
 Regras do resultado: não invente número que não está na planilha. Mostre margem de contribuição e líquida separadas. Se algum dado estiver faltando ou inconsistente, aponte antes de calcular.
 Como usar: exporte a planilha em CSV e cole ou anexe no chat. Confira os cálculos antes de decidir corte ou reajuste, a IA pode errar conta.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma tabela com todos os produtos ranqueados por margem e, para os três piores e três melhores, uma recomendação com justificativa. Use como ponto de partida para a conversa com seu contador ou equipe antes de tomar qualquer decisão de corte.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> Curva ABC para saber onde focar</h2>
-      <p class="gp-intro">Use quando quiser descobrir quais itens geram a maior parte da receita e o que pode ser descontinuado.</p>
+      <p class="gp-intro">A Curva ABC é uma forma de classificar produtos pela receita que geram: Classe A são os que concentram 80% da receita, Classe B os próximos 15%, Classe C o restante. Na prática, ela responde onde você precisa garantir estoque, o que vale divulgar mais e o que pode descontinuar sem impacto real. Este prompt monta a curva a partir do seu histórico e ainda aponta produtos da Classe B com potencial de subir.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um analista de mix de produtos com experiência em varejo e serviços para pequenas empresas.
 Contexto: anexei o histórico de receita por produto do último ano.
 Tarefa: monte a Curva ABC. Classe A: produtos que somam até 80% da receita total. Classe B: os próximos 15%. Classe C: o restante. Liste cada produto com sua classe, o percentual que representa e o acumulado. Depois diga: onde concentrar esforço de estoque e divulgação, o que da classe C considerar descontinuar, e se há produto da classe B com potencial de virar A.
 Variáveis: [PLANILHA COM PRODUTO E RECEITA POR PERÍODO].
 Regras do resultado: não invente receita. Mostre a tabela completa com a classe de cada item. Se o período for menor que 6 meses, sinalize que a amostra pode não representar a sazonalidade.
 Como usar: cole ou anexe o histórico em CSV. Use o resultado como ponto de partida para conversa com a sua equipe, não como decisão isolada.</pre></div>
+      <p class="gp-note"><b>Dica:</b> se o seu histórico for de menos de seis meses, a IA vai avisar que a sazonalidade pode não estar representada. Isso importa, por exemplo, em negócios com pico de dezembro: um produto que parece Classe C em janeiro pode ser Classe A no fim do ano.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Cada prompt tem um momento certo de uso:</p>
+      <ol class="flow">
+        <li><b>Ao lançar ou revisar preço:</b> rode o Prompt 1 com o custo direto e o fixo rateado do produto. Se não tiver o rateio na cabeça, pergunte ao contador antes.</li>
+        <li><b>Uma vez por semestre:</b> rode o Prompt 2 com a planilha atualizada de produtos. Revise os três piores: algum subiu de preço ou pode ser cortado?</li>
+        <li><b>Uma vez por ano:</b> rode o Prompt 3 com o histórico do ano. Use o resultado para decidir o foco de estoque e divulgação do próximo ciclo.</li>
+        <li><b>Sempre:</b> confira a conta com seu contador antes de aplicar reajuste ou cortar produto. Os números da IA são ponto de partida, não veredicto.</li>
+      </ol>
     </section>
 
     <div class="cta">
