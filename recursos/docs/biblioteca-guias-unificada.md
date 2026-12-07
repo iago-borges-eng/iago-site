@@ -297,7 +297,7 @@ Como usar: gere o layout no Gemini sem as fotos reais. Depois insira as fotos re
 ## Guia 3: Conteúdo pro Instagram sem travar
 
 - **slug:** `conteudo-para-instagram`
-- **Etiquetas:** Ferramentas: ChatGPT, Muse · Profissões: todas · Funções: Marketing & Conteúdo
+- **Etiquetas:** Ferramentas: Muse, Claude, ChatGPT, Gemini · Profissões: todas · Funções: Marketing & Conteúdo
 - **Pílulas:** Nível: para começar · Tempo: ~20 min · Custo: R$ 0
 - **n_prompts:** 4
 - **descricao (card):** Resolve o bloqueio de não saber o que postar: gera pauta do mês, legendas prontas, roteiro de Reels e respostas de DM em minutos.
@@ -360,7 +360,7 @@ Como usar: cole no ChatGPT preenchido. Salve as respostas no bloco de notas do c
 ## Guia 4: Cardápio e delivery que fecham mais pedidos
 
 - **slug:** `cardapio-e-delivery`
-- **Etiquetas:** Ferramentas: ChatGPT · Profissões: Empresários e donos de PME · Funções: Marketing & Conteúdo, Comercial & Atendimento
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME · Funções: Marketing & Conteúdo, Comercial & Atendimento
 - **Pílulas:** Nível: para começar · Tempo: ~10 min · Custo: R$ 0
 - **n_prompts:** 2
 - **descricao (card):** Melhora os títulos e descrições do cardápio no app de delivery e no balcão para gerar mais pedidos sem mudar o prato.
@@ -397,7 +397,7 @@ Como usar: cole no ChatGPT com a lista preenchida. Revise cada descrição para 
 ## Guia 5: Follow-up, retorno e satisfação do cliente
 
 - **slug:** `pos-atendimento-follow-up-e-retorno`
-- **Etiquetas:** Ferramentas: ChatGPT, Gemini · Profissões: Empresários e donos de PME, Prestadores de serviço, Médicos e clínicas · Funções: Comercial & Atendimento
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME, Prestadores de serviço, Médicos e clínicas · Funções: Comercial & Atendimento
 - **Pílulas:** Nível: para começar · Tempo: ~20 min · Custo: R$ 0
 - **n_prompts:** 4
 - **descricao (card):** O cliente recebeu o orçamento e sumiu, ou comprou uma vez e não voltou. Aqui estão as mensagens que trazem ele de volta sem parecer insistência.
@@ -461,7 +461,7 @@ Como usar: cole no ChatGPT, mande a mensagem da parte 1 pros clientes, junte as 
 ## Guia 6: Quebrar objeção e defender o preço
 
 - **slug:** `quebrar-objecao-e-defender-preco`
-- **Etiquetas:** Ferramentas: ChatGPT, Claude · Profissões: Empresários e donos de PME, Prestadores de serviço, Engenheiros · Funções: Comercial & Atendimento
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME, Prestadores de serviço, Engenheiros · Funções: Comercial & Atendimento
 - **Pílulas:** Nível: para começar · Tempo: ~15 min · Custo: R$ 0
 - **n_prompts:** 2
 - **descricao (card):** Quando o cliente diz que está caro, a reação errada é baixar o preço. Aqui estão respostas prontas para defender o valor sem pressionar e um mapa das objeções do seu ramo.
@@ -500,7 +500,7 @@ Como usar: cole no ChatGPT ou no Claude, substitua [RAMO] e guarde a tabela. Use
 ## Guia 7: Atender e qualificar o cliente no WhatsApp
 
 - **slug:** `atender-e-qualificar-no-whatsapp`
-- **Etiquetas:** Ferramentas: Claude, ChatGPT · Profissões: Empresários e donos de PME, Prestadores de serviço · Funções: Comercial & Atendimento
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME, Prestadores de serviço · Funções: Comercial & Atendimento
 - **Pílulas:** Nível: para começar · Tempo: ~15 min · Custo: R$ 0
 - **n_prompts:** 2
 - **descricao (card):** Descobrir o que o cliente precisa, se tem orçamento e quando quer fechar, sem parecer interrogatório. Dois roteiros prontos para qualificar pelo WhatsApp.
@@ -539,7 +539,7 @@ Como usar: cole no Claude ou no ChatGPT com as variáveis preenchidas. Aplique a
 ## Guia 8: Proposta comercial que fecha
 
 - **slug:** `proposta-comercial-que-fecha`
-- **Etiquetas:** Ferramentas: ChatGPT, Gemini · Profissões: Empresários e donos de PME, Prestadores de serviço · Funções: Comercial & Atendimento
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME, Prestadores de serviço · Funções: Comercial & Atendimento
 - **Pílulas:** Nível: para começar · Tempo: ~20 min · Custo: R$ 0
 - **n_prompts:** 2
 - **descricao (card):** Uma proposta que mostra o problema do cliente, o que você entrega e o próximo passo fecha mais do que PDF com tabela de preço. A estrutura completa e a mensagem de envio.
@@ -578,7 +578,7 @@ Como usar: cole no ChatGPT ou no Claude, ajuste para o seu tom e envie junto com
 ## Guia 9: Confirmação e lembrete que derruba a falta
 
 - **slug:** `confirmacao-e-lembrete-contra-falta`
-- **Etiquetas:** Ferramentas: Claude, Muse · Profissões: Médicos e clínicas, Prestadores de serviço, Empresários e donos de PME · Funções: Comercial & Atendimento, Operações & Produtividade
+- **Etiquetas:** Ferramentas: Muse, Claude, ChatGPT, Gemini · Profissões: Médicos e clínicas, Prestadores de serviço, Empresários e donos de PME · Funções: Comercial & Atendimento, Operações & Produtividade
 - **Pílulas:** Nível: para começar · Tempo: ~10 min · Custo: R$ 0
 - **n_prompts:** 2
 - **descricao (card):** Falta sem aviso é prejuízo direto. Dois lembretes bem escritos, enviados na hora certa, eliminam a maior parte das ausências.
@@ -694,7 +694,7 @@ Como usar: gere os textos no Claude ou no ChatGPT. Configure cada mensagem nas F
 ## Guia 12: Fluxo de caixa e decisão de dinheiro
 
 - **slug:** `fluxo-de-caixa-e-decisao`
-- **Etiquetas:** Ferramentas: ChatGPT, Claude · Profissões: Empresários e donos de PME, Contadores e financeiro · Funções: Financeiro & Gestão
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME, Contadores e financeiro · Funções: Financeiro & Gestão
 - **Pílulas:** Nível: para começar · Tempo: ~15 min · Custo: R$ 0
 - **n_prompts:** 2
 - **descricao (card):** Projete o saldo das próximas semanas e simule o impacto de qualquer decisão financeira antes de tomá-la.
@@ -733,7 +733,7 @@ Como usar: cole no ChatGPT ou no Claude, preencha as variáveis e use o resultad
 ## Guia 13: Preço e margem certos
 
 - **slug:** `preco-e-margem-certos`
-- **Etiquetas:** Ferramentas: ChatGPT, Claude · Profissões: Empresários e donos de PME, Contadores e financeiro · Funções: Financeiro & Gestão
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME, Contadores e financeiro · Funções: Financeiro & Gestão
 - **Pílulas:** Nível: para começar · Tempo: ~15 min · Custo: R$ 0
 - **n_prompts:** 3
 - **descricao (card):** Calcule preço com margem real, descubra quais produtos pagam as contas e quais estão te custando dinheiro.
@@ -784,7 +784,7 @@ Como usar: cole ou anexe o histórico em CSV. Use o resultado como ponto de part
 ## Guia 14: Estoque e previsão de demanda
 
 - **slug:** `estoque-e-previsao-de-demanda`
-- **Etiquetas:** Ferramentas: Claude, ChatGPT · Profissões: Empresários e donos de PME · Funções: Financeiro & Gestão, Operações & Produtividade
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME · Funções: Financeiro & Gestão, Operações & Produtividade
 - **Pílulas:** Nível: para começar · Tempo: ~15 min · Custo: R$ 0
 - **n_prompts:** 2
 - **descricao (card):** Descubra o que vai faltar, o que está encalhado e quanto comprar antes de uma data importante.
@@ -823,7 +823,7 @@ Como usar: cole ou anexe o histórico em CSV. Use a projeção como base de nego
 ## Guia 15: Régua de cobrança sem constranger
 
 - **slug:** `regua-de-cobranca`
-- **Etiquetas:** Ferramentas: ChatGPT · Profissões: Empresários e donos de PME, Prestadores de serviço, Contadores e financeiro, Advogados · Funções: Financeiro & Gestão, Comercial & Atendimento
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME, Prestadores de serviço, Contadores e financeiro, Advogados · Funções: Financeiro & Gestão, Comercial & Atendimento
 - **Pílulas:** Nível: para começar · Tempo: ~15 min · Custo: R$ 0
 - **n_prompts:** 3
 - **descricao (card):** Monte uma régua de cobrança completa para WhatsApp, do aviso antes do vencimento até o atraso, sem perder o cliente nem o valor.
@@ -874,7 +874,7 @@ Como usar: cole no ChatGPT, preencha e programe o envio com 3 dias de antecedên
 ## Guia 16: Áudio e reunião viram tarefa
 
 - **slug:** `audio-e-reuniao-viram-tarefa`
-- **Etiquetas:** Ferramentas: Claude, ChatGPT · Profissões: todas · Funções: Operações & Produtividade
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: todas · Funções: Operações & Produtividade
 - **Pílulas:** Nível: para começar · Tempo: ~15 min · Custo: R$ 0
 - **n_prompts:** 3
 - **descricao (card):** Áudios de cliente, reuniões e o relato do dia viram tarefas concretas, atas e prioridades, sem transcrever tudo na mão.
@@ -923,7 +923,7 @@ Como usar: use o modo de voz do Claude no celular ou grave e transcreva. Faça a
 ## Guia 17: Organize documentos e processos da empresa
 
 - **slug:** `organize-documentos-e-processos`
-- **Etiquetas:** Ferramentas: Claude, Gemini, Muse · Profissões: todas · Funções: Operações & Produtividade
+- **Etiquetas:** Ferramentas: Muse, Claude, ChatGPT, Gemini · Profissões: todas · Funções: Operações & Produtividade
 - **Pílulas:** Nível: para começar · Tempo: ~20 min · Custo: R$ 0
 - **n_prompts:** 3
 - **descricao (card):** Suba seus documentos e pergunte, resuma a caixa de entrada e transforme anotações espalhadas num passo a passo que a equipe consegue seguir.
@@ -974,7 +974,7 @@ Como usar: cole no Claude com as anotações, revise o resultado com quem execut
 ## Guia 18: Ler planilha e achar o número que importa
 
 - **slug:** `ler-planilha-e-achar-o-numero`
-- **Etiquetas:** Ferramentas: ChatGPT, Gemini · Profissões: Empresários e donos de PME, Contadores e financeiro · Funções: Operações & Produtividade, Financeiro & Gestão
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME, Contadores e financeiro · Funções: Operações & Produtividade, Financeiro & Gestão
 - **Pílulas:** Nível: para começar · Tempo: ~15 min · Custo: R$ 0
 - **n_prompts:** 2
 - **descricao (card):** Jogue a planilha e peça a leitura em linguagem de gente. Ou descreva o que quer calcular e receba a fórmula pronta do Google Sheets.
@@ -1013,7 +1013,7 @@ Como usar: cole no ChatGPT ou no Gemini, preencha com as suas colunas reais e co
 ## Guia 19: Revisar contrato rápido e achar a pegadinha
 
 - **slug:** `revisar-contrato-rapido`
-- **Etiquetas:** Ferramentas: Claude · Profissões: Empresários e donos de PME, Advogados, Engenheiros, Prestadores de serviço · Funções: Operações & Produtividade
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Empresários e donos de PME, Advogados, Engenheiros, Prestadores de serviço · Funções: Operações & Produtividade
 - **Pílulas:** Nível: para começar · Tempo: ~20 min · Custo: R$ 0
 - **n_prompts:** 2
 - **descricao (card):** Leia o contrato em linguagem de gente e ache o que pode te prejudicar antes de assinar. Ou compare duas versões e veja o que mudou.
@@ -1178,7 +1178,7 @@ Como usar: crie uma página no Notion chamada "Prompts que funcionam", ou um doc
 ## Guia 22: Advogado: comunicação com o cliente e controle de prazo
 
 - **slug:** `advogado-cliente-e-prazo`
-- **Etiquetas:** Ferramentas: Claude, ChatGPT · Profissões: Advogados · Funções: Comercial & Atendimento, Operações & Produtividade
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Advogados · Funções: Comercial & Atendimento, Operações & Produtividade
 - **Pílulas:** Nível: para começar · Tempo: ~20 min · Custo: R$ 0
 - **n_prompts:** 4
 - **descricao (card):** O cliente liga para saber do processo, você não tem tempo de explicar, e o prazo mora num bilhete. Aqui a IA escreve a comunicação e organiza o controle, você só confere.
@@ -1241,7 +1241,7 @@ Como usar: cole no ChatGPT, preencha com os horários reais livres e envie.
 ## Guia 23: Engenheiro: orçamento, relatório de obra e laudo
 
 - **slug:** `engenheiro-orcamento-obra-e-laudo`
-- **Etiquetas:** Ferramentas: Claude, ChatGPT · Profissões: Engenheiros · Funções: Comercial & Atendimento, Operações & Produtividade
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Engenheiros · Funções: Comercial & Atendimento, Operações & Produtividade
 - **Pílulas:** Nível: para começar · Tempo: ~20 min · Custo: R$ 0
 - **n_prompts:** 4
 - **descricao (card):** Prompts para estruturar propostas técnicas, relatórios de visita, laudos e follow-up de orçamento. A IA organiza e redige, os números e as normas são seus.
@@ -1304,7 +1304,7 @@ Como usar: preencha as variáveis, ajuste o tom ao perfil do cliente e envie uma
 ## Guia 24: Contador: comunicação com o cliente e fechamento
 
 - **slug:** `contador-cliente-e-fechamento`
-- **Etiquetas:** Ferramentas: Claude, ChatGPT · Profissões: Contadores e financeiro · Funções: Financeiro & Gestão, Comercial & Atendimento, Operações & Produtividade
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Contadores e financeiro · Funções: Financeiro & Gestão, Comercial & Atendimento, Operações & Produtividade
 - **Pílulas:** Nível: para começar · Tempo: ~20 min · Custo: R$ 0
 - **n_prompts:** 4
 - **descricao (card):** Prompts para avisar prazos, cobrar documentos, traduzir o fechamento para o dono e padronizar o checklist mensal. A IA organiza, o contador confere a obrigação.
@@ -1367,7 +1367,7 @@ Como usar: descreva o perfil da empresa e as particularidades do seu processo, r
 ## Guia 25: Clínica: ficha, retorno e comunicação com o paciente
 
 - **slug:** `clinica-paciente-e-retorno`
-- **Etiquetas:** Ferramentas: Claude, Gemini · Profissões: Médicos e clínicas · Funções: Comercial & Atendimento, Operações & Produtividade
+- **Etiquetas:** Ferramentas: Claude, ChatGPT, Gemini · Profissões: Médicos e clínicas · Funções: Comercial & Atendimento, Operações & Produtividade
 - **Pílulas:** Nível: para começar · Tempo: ~20 min · Custo: R$ 0
 - **n_prompts:** 4
 - **descricao (card):** Prompts para organizar anotações de consulta, escrever o resumo pós-atendimento, reativar o paciente ausente e avisar sobre resultado de exame. Sem dado identificável, sem diagnóstico pela IA.

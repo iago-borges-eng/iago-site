@@ -13,13 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lato:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../style.css" />
+<script>document.documentElement.setAttribute('data-theme',(localStorage.getItem('tema')||'light'))</script>
 </head>
 <body>
 <div class="grain"></div><div class="glow"></div>
-<header>
+<header id="hdr">
   <nav>
     <a class="brand" href="/"><span class="bars"><i></i><i></i><i></i></span>Iago&nbsp;Bald</a>
-    <div class="nav-links"><a href="/recursos">&larr; Recursos</a><a href="/">Portfólio</a></div>
+    <div class="nav-links" id="navLinks"><a href="/recursos">&larr; Recursos</a><a href="/">Portfólio</a></div>
   </nav>
 </header>
 <main>
@@ -33,7 +34,7 @@
       <span class="pill"><b>Custo</b> R$ 0</span>
       <span class="pill"><b>Prompts</b> 4</span>
     </div>
-    <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="tool-name">Claude, Gemini</span></div>
+    <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
     <p class="lead-in">A carga administrativa de uma clínica pesa sobre o profissional de um jeito que o paciente não vê: organizar a ficha depois da consulta, escrever o resumo de orientações, reativar quem sumiu do acompanhamento, avisar sobre o resultado de exame sem expor informação clínica por mensagem. A IA ajuda a organizar e redigir essa comunicação. Ela não diagnostica, não interpreta exame e não substitui o julgamento clínico. Regra permanente em todos os prompts deste guia: use apenas dados anonimizados, sem nome, CPF ou identificador do paciente. O profissional revisa tudo antes de usar. A LGPD se aplica: dado de saúde é dado sensível.</p>
@@ -104,7 +105,7 @@ Como usar: preencha com dados anonimizados, revise a mensagem, confirme que zero
   </div>
 </footer>
 <style>
-  .lead-in{font-size:1.1rem;color:#cdd0e0;margin:22px 0 10px}
+  .lead-in{font-size:1.1rem;color:var(--prose-soft);margin:22px 0 10px}
   .tools .tool-name{font-family:'Sora';font-weight:600;color:var(--bege);font-size:1rem}
   .gp{border-top:1px solid var(--line);padding:26px 0 2px}
   .gp-h{font-family:'Sora';font-weight:700;font-size:1.25rem;color:var(--bege);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
@@ -115,6 +116,7 @@ Como usar: preencha com dados anonimizados, revise a mensagem, confirme que zero
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
 </style>
+<script src="/assets/site.js"></script>
 <script>
   document.querySelectorAll('.gpcopy').forEach(function(b){
     b.addEventListener('click', function(){
