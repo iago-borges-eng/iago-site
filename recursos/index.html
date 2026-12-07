@@ -98,9 +98,10 @@
   .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .gcard{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:16px;padding:22px 20px;background:rgba(255,255,255,.02);transition:transform .2s,border-color .2s,background .2s}
   .gcard:hover{transform:translateY(-3px);border-color:rgba(255,103,1,.5);background:rgba(255,103,1,.03)}
-  .gc-top{display:flex;flex-wrap:wrap;gap:6px}
-  .gc-tool{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);border:1px solid rgba(255,103,1,.35);border-radius:999px;padding:3px 9px}
-  .gc-tool.any{color:var(--dim);border-color:var(--line)}
+  .gc-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .gc-tool{display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 6px}
+  .gc-tool.any{color:var(--dim);padding-left:9px}
+  .gc-logo{width:14px;height:14px;object-fit:contain;display:block;flex-shrink:0}
   .gcard h3{font-family:'Sora';font-weight:700;font-size:1.12rem;line-height:1.3;color:var(--bege);margin:0}
   .gc-desc{font-size:14px;line-height:1.55;color:var(--muted);margin:0;flex:1}
   .gc-prof{font-family:'Space Mono',monospace;font-size:11px;color:var(--dim);line-height:1.5}
@@ -135,6 +136,8 @@
     { key:'profissoes',  label:'Profissão',  opts:['Advogados','Médicos e clínicas','Engenheiros','Empresários e donos de PME','Contadores e financeiro','Prestadores de serviço'] },
     { key:'funcoes',     label:'Área',       opts:['Marketing & Conteúdo','Comercial & Atendimento','Financeiro & Gestão','Operações & Produtividade'] }
   ];
+
+  var LOGO = { 'Muse':'muse.png', 'Claude':'claude-mark.svg', 'Lovable':'lovable.svg', 'ChatGPT':'chatgpt.svg', 'Gemini':'gemini.svg' };
 
   var sel = { ferramentas:new Set(), profissoes:new Set(), funcoes:new Set() };
   var all = [];
@@ -176,7 +179,10 @@
 
   function card(g){
     var tools = (g.ferramentas && g.ferramentas.length)
-      ? g.ferramentas.map(function(t){ return '<span class="gc-tool">'+esc(t)+'</span>'; }).join('')
+      ? g.ferramentas.map(function(t){
+          var l = LOGO[t] ? '<img class="gc-logo" src="/recursos/assets/logos/'+LOGO[t]+'" alt="" loading="lazy">' : '';
+          return '<span class="gc-tool">'+l+esc(t)+'</span>';
+        }).join('')
       : '<span class="gc-tool any">Qualquer ferramenta</span>';
     var profs = (g.profissoes && g.profissoes.length) ? g.profissoes.join(' · ') : 'Para qualquer profissão';
     var nlabel = (typeof g.n_prompts === 'number') ? (g.n_prompts + (g.n_prompts===1?' prompt dentro':' prompts dentro')) : 'Guia completo';
