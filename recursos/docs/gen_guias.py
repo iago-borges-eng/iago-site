@@ -247,11 +247,18 @@ TUTORIAIS = [
 def main():
     guides = parse()
     assert len(guides) == 25, f"esperava 25 guias, achei {len(guides)}"
-    # paginas
+    # paginas. ATENCAO: os guias foram ENRIQUECIDOS a mao (outcome/callout/molduras/
+    # notas/fecho) depois de gerados. Nao sobrescrever um guia ja enriquecido: o
+    # gerador so cria o esqueleto base, usar apenas para guia NOVO.
+    skipped = 0
     for g in guides:
         d = ROOT / g["slug"]
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(render_guide(g), encoding="utf-8")
+        f = d / "index.html"
+        if f.exists() and 'class="outcome"' in f.read_text(encoding="utf-8"):
+            skipped += 1
+            continue
+        f.write_text(render_guide(g), encoding="utf-8")
     # SQL do catalogo
     sql = ["-- Catalogo de guias (status rascunho ate o cutover). Gerado por gen_guias.py",
            "-- Ordem: os 6 guias ja existentes (mais bem feitos) no topo (1-6), os 25 novos em seguida (7-31).",
@@ -276,8 +283,8 @@ def main():
     sql.append("commit;")
     (ROOT / "docs" / "catalogo.sql").write_text("\n".join(sql) + "\n", encoding="utf-8")
     # sitemap: o sitemap.xml e' mantido a mao; aqui so imprime as URLs pra conferencia.
-    print("OK: %d paginas de guia, catalogo.sql (%d linhas). URLs dos guias:" % (
-        len(guides), len(guides) + len(TUTORIAIS)))
+    print("OK: catalogo.sql (%d linhas). %d guias NAO sobrescritos (ja enriquecidos a mao); %d esqueletos gerados. URLs dos guias:" % (
+        len(guides) + len(TUTORIAIS), skipped, len(guides) - skipped))
     for g in guides:
         print("  %s/recursos/%s/" % (SITE, g["slug"]))
     for g in guides:
