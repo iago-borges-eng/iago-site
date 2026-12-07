@@ -37,28 +37,55 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/muse.png" alt="" loading="lazy">Muse</span><span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">A falta sem aviso custa tempo, custa dinheiro e às vezes impede que outro cliente ocupe aquele horário. O problema quase nunca é descaso: o cliente esqueceu. Um lembrete 24 horas antes, pedindo confirmação, e um segundo aviso 2 horas antes resolvem a maior parte dos casos. A mensagem precisa ser curta, incluir os dados práticos (data, hora, endereço ou link, como remarcar) e pedir uma resposta simples. Os dois prompts abaixo geram essas mensagens para qualquer tipo de serviço com agendamento. Se você usa o Muse, ele pode disparar lembretes direto pela agenda.</p>
+    <p class="lead-in">A falta sem aviso custa tempo, custa dinheiro e às vezes impede que outro cliente ocupe aquele horário. O problema quase nunca é descaso: o cliente esqueceu. Um lembrete 24 horas antes, pedindo confirmação, e um segundo aviso 2 horas antes resolvem a maior parte dos casos.</p>
+    <p>Este guia serve para qualquer negócio com agenda: clínica, barbearia, consultoria, assessoria, aula particular. Claude, ChatGPT, Gemini ou Muse funcionam; se você usa o Muse como agenda, ele pode disparar os lembretes direto da própria ferramenta.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Escrever a mensagem de confirmação 24h antes com todos os dados práticos: dia, hora, local ou link e como remarcar.</li>
+        <li>Gerar os dois lembretes de uma vez, com a sequência 24h e 2h antes, sem repetir o mesmo texto.</li>
+        <li>Manter o tom acolhedor sem pressionar nem ameaçar cobrança por falta.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>Preencha os colchetes com os dados reais do agendamento. Use um modelo de mensagem salvo, ajuste para cada cliente e reuse.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> confirmação completa 24h antes</h2>
-      <p class="gp-intro">Use para gerar a mensagem que pede confirmação no dia anterior ao atendimento.</p>
+      <p class="gp-intro">Uma mensagem de confirmação funciona quando tem as informações certas na ordem certa: o dado do compromisso, o que fazer caso não possa ir e um pedido de resposta simples. Este prompt gera essa mensagem ajustada ao seu ramo. Use quando quiser só o lembrete do dia anterior, sem gerar a sequência completa.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de agendamento de um negócio de [RAMO, ex: clínica de fisioterapia, barbearia, consultoria jurídica].
 Contexto: o cliente [NOME DO CLIENTE] tem um agendamento de [SERVIÇO] marcado para [DIA] às [HORA]. O atendimento será [presencial no endereço: ENDEREÇO / por videochamada pelo link: LINK].
 Tarefa: escreva uma mensagem de WhatsApp de confirmação para enviar 24 horas antes, com: saudação pelo nome, data e hora, local ou link, instrução de como remarcar caso não possa comparecer, e pedido de confirmação respondendo SIM.
 Variáveis: [RAMO], [NOME DO CLIENTE], [SERVIÇO], [DIA], [HORA], [ENDEREÇO OU LINK], [COMO REMARCAR], [SEU NOME OU NOME DO NEGÓCIO].
 Regras do resultado: máximo 6 linhas, tom acolhedor e profissional, sem pressionar, sem ameaçar cobrança por falta.
 Como usar: cole no Claude ou no ChatGPT e preencha as variáveis. Se você usa o Muse como agenda, configure um lembrete automático para esse horário e cole a mensagem no campo de notificação.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma mensagem curta com saudação, dados do compromisso, instrução de remarcação e pedido de SIM. Se o tom ficou frio ou formal demais para o seu público, peça uma versão mais próxima e informe o ramo com mais detalhe.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> sequência de dois lembretes, 24h e 2h antes</h2>
-      <p class="gp-intro">Use quando quiser os dois momentos de lembrete com um único prompt.</p>
+      <p class="gp-intro">O lembrete de 24h pede confirmação, o de 2h só reforça o compromisso para quem confirmou mas pode esquecer na correria. Gerar os dois de uma vez economiza tempo e garante que as mensagens não se repitam. Use este prompt quando quiser a sequência completa de um agendamento.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de agendamento de um negócio de [RAMO].
 Contexto: preciso de dois lembretes para o cliente [NOME DO CLIENTE], com agendamento de [SERVIÇO] em [DIA] às [HORA], no local ou link [ENDEREÇO OU LINK].
 Tarefa: escreva duas mensagens de WhatsApp. Mensagem 1, enviada 24h antes: pede confirmação respondendo SIM e orienta como remarcar. Mensagem 2, enviada 2h antes: lembrete final curto, sem pedir confirmação de novo, só reforçando o compromisso e os dados.
 Variáveis: [RAMO], [NOME DO CLIENTE], [SERVIÇO], [DIA], [HORA], [ENDEREÇO OU LINK], [SEU NOME OU NOME DO NEGÓCIO].
 Regras do resultado: mensagem 1 com no máximo 6 linhas, mensagem 2 com no máximo 3 linhas, tom acolhedor, sem repetir a mesma frase, sem ameaça implícita de cancelamento.
 Como usar: cole no Claude ou no ChatGPT e preencha. Envie cada mensagem no horário indicado. Se você usa o Muse, ele pode disparar esses lembretes quando o agendamento está na agenda.</pre></div>
+      <p class="gp-note"><b>Dica:</b> salve as mensagens geradas num bloco de notas com marcadores como [NOME] e [DIA], e reuse para cada novo agendamento. Assim você adapta em 30 segundos sem rodar o prompt de novo.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">O fluxo que funciona, do agendamento ao dia do atendimento:</p>
+      <ol class="flow">
+        <li><b>Ao confirmar o agendamento:</b> gere os dois lembretes com o Prompt 2 e guarde as mensagens com os dados preenchidos.</li>
+        <li><b>24h antes:</b> envie a Mensagem 1. Se não tiver resposta em algumas horas, um "chegou sua mensagem?" simples já funciona.</li>
+        <li><b>2h antes:</b> envie a Mensagem 2 para quem confirmou. Curta, sem repetir o pedido de confirmação.</li>
+      </ol>
     </section>
 
     <div class="cta">

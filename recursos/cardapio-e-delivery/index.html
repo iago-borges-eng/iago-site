@@ -37,28 +37,54 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">No app de delivery, o cliente decide em segundos. Ele lê o título, passa o olho na descrição e ou clica ou rola para o próximo. Cardápios com nomes genéricos como &quot;Frango grelhado&quot; perdem para concorrentes com descrições que fazem a pessoa sentir o sabor antes de pedir. A diferença não está no prato: está na palavra. Uma boa descrição destaca o ingrediente que justifica o preço, usa o vocabulário de quem está com fome e combina com o que as pessoas buscam dentro da categoria. Os dois prompts abaixo resolvem os dois contextos mais comuns: o app de delivery e o cardápio físico ou digital.</p>
+    <p class="lead-in">No app de delivery, o cliente decide em segundos. Ele lê o título, passa o olho na descrição e ou clica ou rola para o próximo. Cardápios com nomes genéricos como "Frango grelhado" perdem para concorrentes com descrições que fazem a pessoa sentir o sabor antes de pedir. A diferença não está no prato: está na palavra. Uma boa descrição destaca o ingrediente que justifica o preço, usa o vocabulário de quem está com fome e combina com o que as pessoas buscam dentro da categoria.</p>
+    <p>Estes dois prompts resolvem os contextos mais comuns: o cardápio no app de delivery e o cardápio físico, digital ou de WhatsApp. Claude, ChatGPT e Gemini fazem o mesmo trabalho aqui, qualquer um resolve.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Reescrever qualquer item do cardápio no iFood, Rappi ou outro app com título e descrição que incentivam o clique.</li>
+        <li>Adaptar as descrições do cardápio físico, do PDF ou do catálogo de WhatsApp para 15 palavras que fazem o leitor sentir o prato.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>Descreva os ingredientes reais de cada prato nos colchetes: a IA só destaca o que você informar, e não inventa ingredientes. Se o prato tiver restrição relevante (sem glúten, vegano), adicione essa informação manualmente depois de gerar o texto.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> títulos e descrições para app de delivery</h2>
-      <p class="gp-intro">Use para reescrever os itens do cardápio no iFood, Rappi ou qualquer app de delivery.</p>
+      <p class="gp-intro">Use para reescrever os itens do cardápio no iFood, Rappi ou qualquer app de delivery. No app, o título aparece como texto de busca e precisa conter as palavras que o cliente digita quando está com fome naquela categoria. Pedir cinco opções de título e comparar qual delas combina com o perfil do seu público é mais eficaz do que tentar acertar de primeira.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um especialista em texto de cardápios de delivery.
 Contexto: tenho um [TIPO DE ESTABELECIMENTO, ex: hamburgueria artesanal] e meu cardápio no app está com títulos e descrições genéricos.
 Tarefa: para o prato [NOME ATUAL DO PRATO], escreva 5 opções de título e, para cada título, uma descrição de até 2 linhas. Os títulos devem usar palavras que quem está com fome digita na busca da categoria [INFORME A CATEGORIA, ex: hambúrguer artesanal, prato executivo, açaí]. As descrições destacam o que há de mais apetitoso no prato.
 Variáveis: [TIPO DE ESTABELECIMENTO], [NOME ATUAL DO PRATO], [CATEGORIA NO APP], [DESCREVA OS INGREDIENTES PRINCIPAIS].
 Regras do resultado: sem adjetivos vagos como &quot;delicioso&quot; ou &quot;especial&quot; que não dizem nada. Sem informação que não foi fornecida sobre o prato. Títulos com no máximo 5 palavras. Descrições com no máximo 25 palavras.
 Como usar: cole no ChatGPT com as variáveis preenchidas. Repita para cada prato. Depois compare os 5 títulos e escolha o que melhor combina com o seu público.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> cinco títulos curtos e cinco descrições de até 25 palavras para o mesmo prato. Escolha o título que soa mais natural para o seu público e a descrição que destaca o ingrediente que justifica o preço. Rode um prato de cada vez para facilitar a revisão.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> descrições curtas para cardápio físico ou digital</h2>
-      <p class="gp-intro">Use para reescrever as descrições do cardápio impresso, do link de bio ou do cardápio digital no WhatsApp.</p>
+      <p class="gp-intro">Use para reescrever as descrições do cardápio impresso, do link de bio ou do catálogo digital enviado no WhatsApp. No cardápio físico e no digital, espaço é limitado: uma descrição longa cansa o leitor e dilui a atenção do ingrediente que realmente vale destacar. O limite de 15 palavras força o texto a ser concreto, e listar o ingrediente a destacar por prato garante que a IA não inventa detalhe que você não confirmou.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um redator especializado em cardápios de restaurantes e lancherias.
 Contexto: tenho um [TIPO DE ESTABELECIMENTO] e quero reescrever as descrições dos pratos para o cardápio [INFORME O CANAL: impresso, PDF, link digital ou WhatsApp]. As descrições atuais são longas ou sem apelo.
 Tarefa: reescreva as descrições dos pratos com no máximo 15 palavras cada, destacando 1 ingrediente por prato. Pratos: [LISTE OS PRATOS COM O INGREDIENTE A DESTACAR EM CADA UM, ex: Risoto de camarão, destaque: camarão grelhado na manteiga].
 Variáveis: [TIPO DE ESTABELECIMENTO], [CANAL], [LISTA DE PRATOS COM INGREDIENTE DE DESTAQUE].
 Regras do resultado: cada descrição com exatamente 1 ingrediente em destaque. Sem superlativo: nem &quot;o melhor&quot;, nem &quot;único&quot;. As 15 palavras devem fazer o leitor sentir o prato, não só descrevê-lo.
 Como usar: cole no ChatGPT com a lista preenchida. Revise cada descrição para garantir que está no vocabulário do seu público. Se o prato tiver restrição relevante (sem glúten, vegano), adicione essa informação manualmente depois.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma descrição de até 15 palavras para cada prato da lista, cada uma com um ingrediente em destaque. Revise se o vocabulário combina com o seu público: "na brasa" soa diferente de "selado na frigideira", e os dois descrevem o mesmo processo.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Não precisa reescrever o cardápio inteiro de uma vez. O caminho mais direto:</p>
+      <ol class="flow">
+        <li><b>Comece pelos mais pedidos:</b> rode o Prompt 1 nos três ou cinco itens mais pedidos do app. São eles que mais impactam o volume de pedidos.</li>
+        <li><b>Depois, o restante:</b> rode o Prompt 2 com todos os pratos de uma vez para o cardápio físico ou o catálogo de WhatsApp.</li>
+        <li><b>Ao mudar o cardápio:</b> rode os prompts novamente para os itens novos antes de publicar no app ou imprimir.</li>
+      </ol>
     </section>
 
     <div class="cta">

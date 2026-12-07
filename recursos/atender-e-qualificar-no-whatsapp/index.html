@@ -37,28 +37,55 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">Atender bem no WhatsApp não é só responder rápido. É descobrir, nas primeiras mensagens, se aquela pessoa tem o problema que você resolve, se tem orçamento para isso e se está pronta para decidir. Sem essas informações, você passa horas descrevendo o serviço para alguém que não vai contratar. A qualificação não precisa parecer um formulário. Feita certo, parece uma conversa. Os dois roteiros abaixo ajudam a descobrir o que o cliente precisa sem ser invasivo, e resumem o que ficou levantado para você não perder o fio.</p>
+    <p class="lead-in">Atender bem no WhatsApp não é só responder rápido. É descobrir, nas primeiras mensagens, se aquela pessoa tem o problema que você resolve, se tem orçamento para isso e se está pronta para decidir. Sem essas informações, você passa horas descrevendo o serviço para alguém que não vai contratar. A qualificação não precisa parecer um formulário: feita certo, parece uma conversa.</p>
+    <p>Este guia serve para qualquer negócio que receba contatos pelo WhatsApp antes de fechar: prestadores de serviço, clínicas, profissionais autônomos, lojas com orçamento personalizado. Os roteiros gerados funcionam como guia, não como script engessado.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Um roteiro de até 4 perguntas para descobrir o que o cliente precisa, o prazo, o orçamento e a localização, em tom de conversa.</li>
+        <li>Uma sequência de qualificação pelo modelo BANT adaptada para WhatsApp, sem usar o termo técnico nem parecer entrevista.</li>
+        <li>Uma classificação objetiva do contato como quente, morno ou frio, para você saber em quem focar primeiro.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>Use os roteiros como guia, não como script palavra por palavra. Se a conversa abrir um caminho diferente, siga a conversa. O objetivo é coletar as informações, não completar o roteiro.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> roteiro de descoberta pelo WhatsApp</h2>
-      <p class="gp-intro">Use no primeiro contato, quando o cliente chega sem dizer exatamente o que quer.</p>
+      <p class="gp-intro">Use no primeiro contato, quando o cliente chega sem dizer exatamente o que quer. É comum o cliente mandar uma mensagem curta como "quero saber mais" ou "quanto custa". Antes de responder com preço ou descrição do serviço, você precisa entender o que ele quer de verdade. Este prompt monta um roteiro de no máximo 4 perguntas, uma por vez, para você levantar o que importa sem parecer um formulário de cadastro.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é o assistente de atendimento de um negócio de [RAMO, ex: assessoria financeira pessoal].
 Contexto: um novo cliente entrou em contato pelo WhatsApp. Você ainda não sabe o que ele precisa, o prazo, quanto pode investir, nem onde está.
 Tarefa: monte um roteiro de conversa para descobrir, de forma natural e informal: 1) o que o cliente quer resolver, 2) o prazo que ele tem em mente, 3) a faixa de investimento, 4) a cidade ou região. Nunca passe preço final nesta etapa. Ao fim, gere um resumo do contato em 3 linhas com as respostas coletadas.
 Variáveis: [RAMO], [SEU NOME].
 Regras do resultado: máximo 4 perguntas, uma por mensagem, linguagem informal mas profissional, sem parecer formulário, sem pressionar para fechar.
 Como usar: cole no ChatGPT ou no Claude com as variáveis preenchidas. Use o roteiro como guia, não como script engessado. Adapte conforme a conversa for.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> quatro perguntas numeradas com o objetivo de cada uma, mais um modelo de resumo do contato ao final. O resumo é útil para registrar no seu controle, seja uma planilha, um caderno ou um CRM simples: você copia, preenche com o que o cliente respondeu e tem o perfil do contato em 3 linhas.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> qualificação pelo modelo BANT em conversa informal</h2>
-      <p class="gp-intro">Use quando já sabe o que o cliente quer e precisa entender se ele está pronto para avançar.</p>
+      <p class="gp-intro">Use quando já sabe o que o cliente quer e precisa entender se ele está pronto para avançar. BANT é um método de qualificação que avalia necessidade, orçamento, autoridade para decidir e prazo. Aplicado diretamente, parece entrevista. Este prompt transforma os quatro critérios em perguntas de conversa e ainda classifica o contato ao final, para você saber quem merece prioridade.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é consultor de atendimento de um negócio de [RAMO, ex: clínica de estética, escritório de advocacia, loja de móveis planejados].
 Contexto: o cliente já demonstrou interesse em [PRODUTO OU SERVIÇO]. Quero qualificá-lo pelo modelo BANT, que avalia necessidade, orçamento, autoridade para decidir e prazo, sem transformar o atendimento em entrevista formal.
 Tarefa: escreva um roteiro de qualificação com no máximo 4 perguntas, uma por mensagem, em tom informal. Cada pergunta levanta um critério BANT sem usar o termo técnico. Ao fim, classifique o contato como QUENTE, MORNO ou FRIO, com um critério objetivo para cada nível.
 Variáveis: [RAMO], [PRODUTO OU SERVIÇO], [SEU NOME].
 Regras do resultado: perguntas curtas, linguagem de conversa, sem pressão, sem oferecer preço ainda. A classificação final em uma linha por nível.
 Como usar: cole no Claude ou no ChatGPT com as variáveis preenchidas. Aplique as perguntas uma por vez. Registre as respostas e use a classificação para priorizar cada contato.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> quatro perguntas com o critério BANT correspondente em cada uma, mais três linhas de classificação com o critério objetivo por nível. Use a classificação para decidir onde colocar energia: contatos quentes pedem resposta rápida, mornos pedem acompanhamento, frios podem esperar ou ser nutridos com conteúdo antes de retomar.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Os dois roteiros se encaixam em sequência no primeiro contato com um novo cliente:</p>
+      <ol class="flow">
+        <li><b>No primeiro contato (cliente chegou sem contexto):</b> rode o Prompt 1 para montar o roteiro de descoberta. Aplique as perguntas uma por vez, não em bloco.</li>
+        <li><b>Quando o cliente já demonstrou interesse claro:</b> rode o Prompt 2 com o serviço específico. Use as perguntas de qualificação para entender se ele está pronto para avançar.</li>
+        <li><b>Ao final de cada atendimento inicial:</b> copie o resumo do contato que o Prompt 1 gera e registre em algum lugar, seja planilha, caderno ou app. Esse registro evita que você perca o fio numa conversa que reabrir dias depois.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -93,6 +120,13 @@ Como usar: cole no Claude ou no ChatGPT com as variáveis preenchidas. Aplique a
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

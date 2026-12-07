@@ -37,28 +37,55 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">Ter a planilha preenchida não é o mesmo que entender o que ela diz. Você abre o arquivo, vê colunas, soma e fica sem saber se aquele número é bom, ruim ou fora do normal. A IA lê o arquivo que você subiu e diz os pontos que mais pesam, o que subiu ou caiu fora do padrão e o que fazer nesta semana. No segundo prompt, você descreve em português o que quer calcular e recebe a fórmula pronta, sem decorar sintaxe. Aviso: a IA pode errar conta, principalmente em arquivos grandes. Sempre confira os números antes de decidir.</p>
+    <p class="lead-in">Ter a planilha preenchida não é o mesmo que entender o que ela diz. Você abre o arquivo, vê colunas, soma e fica sem saber se aquele número é bom, ruim ou fora do normal. A IA lê o arquivo que você subiu e diz os pontos que mais pesam, o que subiu ou caiu fora do padrão e o que fazer nesta semana.</p>
+    <p>No segundo prompt, você descreve em português o que quer calcular e recebe a fórmula pronta para o Google Sheets, sem precisar decorar sintaxe. Funciona com ChatGPT e Gemini, além do Claude. Arquivos em Excel ou XLSX e CSV exportados do Google Sheets são aceitos pelas três ferramentas.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Identificar os cinco números que mais pesam numa planilha de faturamento ou despesas.</li>
+        <li>Detectar quedas e picos fora do padrão sem precisar calcular nada manualmente.</li>
+        <li>Receber uma ação concreta para a semana com base nos dados que você já tem.</li>
+        <li>Obter qualquer fórmula do Google Sheets descrevendo o que quer em português.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Confira os números</div>
+      <p>A IA pode errar conta, especialmente em planilhas grandes ou com colunas mal nomeadas. Sempre confira os valores que ela citar contra o arquivo original antes de tomar qualquer decisão.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> jogar a planilha e pedir a leitura</h2>
-      <p class="gp-intro">Use quando tem uma planilha de faturamento, estoque ou despesas e quer uma leitura em linguagem de gente.</p>
+      <p class="gp-intro">Quando a planilha tem semanas ou meses de dado acumulado, achar o que importa a olho nu leva tempo e é fácil de errar. Este prompt instrui a IA a priorizar os cinco pontos de maior peso, apontar variações fora do padrão e sugerir uma ação concreta, tudo em linguagem simples, sem jargão de analista. Serve para planilhas de faturamento, estoque, despesas ou qualquer tabela de controle que você já mantém.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um analista de dados que explica resultado para dono de pequeno negócio, sem jargão.
 Contexto: vou anexar minha planilha de [TIPO, ex: faturamento mensal, controle de estoque]. Os dados cobrem [PERÍODO].
 Tarefa: leia a planilha e devolva três coisas: 1) os 5 maiores números e por que importam, 2) quedas ou picos fora do padrão com a explicação mais provável, 3) uma ação concreta para esta semana com base nos dados.
 Variáveis: [ANEXE A PLANILHA], [TIPO], [PERÍODO].
 Regras do resultado: explique como se eu não entendesse de dados. Não use termos como variância ou desvio padrão sem explicar. Não invente dado que não esteja na planilha. Se uma coluna estiver confusa, pergunte antes de interpretar errado. Sempre confira os números contra a planilha original antes de decidir.
 Como usar: no ChatGPT, use o ícone de clipe para subir o arquivo. No Gemini, arraste a planilha na conversa. Funciona com Excel e com Google Sheets exportado em XLSX ou CSV.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> três blocos de resposta: os cinco números mais relevantes com contexto, as variações fora do padrão e uma ação para a semana. Se a IA disser que uma coluna está confusa, responda com a descrição do que ela representa, e ela relê antes de interpretar.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> descrever o que quer e receber a fórmula pronta do Google Sheets</h2>
-      <p class="gp-intro">Use quando sabe o que quer calcular mas não sabe qual fórmula usar.</p>
+      <p class="gp-intro">A maioria das fórmulas úteis no Google Sheets tem sintaxe que ninguém decora: SUMIF, VLOOKUP, COUNTIFS, IFERROR. Este prompt permite que você descreva em português o que quer calcular, informe as colunas que tem, e receba a fórmula pronta para colar direto na célula, com explicação em uma linha e instrução de onde colocar cada parte se precisar de mais de uma.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um especialista em Google Sheets que escreve fórmulas para usuário leigo.
 Contexto: tenho uma planilha no Google Sheets com as colunas: [LISTE AS COLUNAS, ex: coluna A = data, B = produto, C = valor].
 Tarefa: quero uma fórmula que [DESCREVA O QUE QUER, ex: some os valores da coluna C só quando a coluna B for &quot;Produto X&quot;]. Me dê a fórmula pronta e explique em uma linha o que ela faz. Se precisar de mais de uma célula, explique onde colocar cada parte.
 Variáveis: [LISTE AS COLUNAS], [DESCREVA O QUE QUER].
 Regras do resultado: a fórmula deve ser copiável direto para a célula. Se houver mais de uma forma, sugira a mais simples. Explique o que fazer se retornar erro. Teste numa célula isolada antes de aplicar à planilha inteira.
 Como usar: cole no ChatGPT ou no Gemini, preencha com as suas colunas reais e copie a fórmula direto na célula. Se não funcionar de primeira, cole o erro de volta e peça a correção.</pre></div>
+      <p class="gp-note"><b>Dica:</b> se a fórmula retornar erro na primeira tentativa, copie a mensagem de erro que aparecer e cole de volta na conversa pedindo a correção. A IA ajusta sem você precisar entender o que deu errado.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Dois usos distintos, dois momentos distintos:</p>
+      <ol class="flow">
+        <li><b>No fechamento do mês:</b> suba a planilha e rode o Prompt 1 pra ter a leitura em menos de 5 minutos, antes de sentar pra analisar os dados sozinho.</li>
+        <li><b>Quando precisar de uma fórmula nova:</b> descreva o que quer calcular e as colunas que você tem. Cole o resultado direto na célula e teste com um valor que você já conhece o resultado correto.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -93,6 +120,13 @@ Como usar: cole no ChatGPT ou no Gemini, preencha com as suas colunas reais e co
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

@@ -37,27 +37,56 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/lovable.svg" alt="" loading="lazy">Lovable</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">Funil não é ferramenta cara. É uma lista de etapas que o cliente percorre desde o primeiro contato até fechar, com um critério claro de quando ele avança de uma fase para a próxima. Sem isso, cada contato vira improviso. Com isso, você sabe o que falar, quando falar e quem está pronto para avançar. O primeiro prompt ajuda a desenhar essas etapas com o Claude, em tabela, ajustadas ao seu ramo. O segundo usa o Lovable para montar um CRM visual simples, onde você arrasta o cliente de uma etapa para outra, sem pagar por ferramenta, direto no navegador ou no celular.</p>
+    <p class="lead-in">Funil não é ferramenta cara. É uma lista de etapas que o cliente percorre desde o primeiro contato até fechar, com um critério claro de quando ele avança de uma fase para a próxima. Sem isso, cada contato vira improviso. Com isso, você sabe o que falar, quando falar e quem está pronto para avançar.</p>
+    <p>Este guia serve para qualquer negócio que fecha serviços ou produtos por relacionamento: consultoria, advocacia, imobiliária, estética, saúde. O Prompt 1 usa o Claude para desenhar as etapas certas para o seu ramo. O Prompt 2 usa o Lovable para transformar essas etapas em um CRM visual funcionando no navegador, sem pagar por ferramenta.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Desenhar as etapas do funil ajustadas ao seu ramo, com critério objetivo de avanço entre elas.</li>
+        <li>Nomear as etapas em linguagem simples, sem jargão de marketing.</li>
+        <li>Gerar um CRM visual no Lovable com kanban, cadastro de cliente e histórico de contato.</li>
+        <li>Ajustar o sistema gerado em linguagem natural, sem precisar de desenvolvedor.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Antes de começar</div>
+      <p>Faça o Prompt 1 primeiro e revise as etapas antes de rodar o Prompt 2: o CRM é tão bom quanto o funil que você coloca nele.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> desenhar as etapas do funil com o Claude</h2>
-      <p class="gp-intro">Use para definir o funil antes de colocar qualquer ferramenta em prática.</p>
+      <p class="gp-intro">Antes de montar qualquer ferramenta, as etapas precisam fazer sentido para o seu processo real. Este prompt pede ao Claude uma tabela com até 7 etapas ajustadas ao seu ramo, o que caracteriza um cliente em cada uma e quando ele avança. Com a tabela em mãos, você revisa os nomes para o seu vocabulário e só então monta o sistema.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um consultor de processos comerciais com experiência em pequenos negócios.
 Contexto: sou dono de um negócio de [RAMO, ex: consultoria de RH, loja de decoração, clínica veterinária]. Ticket médio [TICKET MÉDIO]. Os clientes chegam por [COMO CHEGAM, ex: indicação, Instagram, busca no Google].
 Tarefa: liste as etapas de funil ideais para o meu tipo de negócio. Para cada etapa: o nome, o que caracteriza um cliente nela e um critério objetivo de quando ele avança para a próxima. Em tabela de três colunas, máximo 7 etapas.
 Variáveis: [RAMO], [TICKET MÉDIO], [COMO CHEGAM].
 Regras do resultado: nomes de etapa simples, sem jargão de marketing, critérios mensuráveis, nada genérico demais.
 Como usar: cole no Claude e preencha as variáveis. Revise se as etapas fazem sentido para o seu processo real e ajuste os nomes para o seu vocabulário antes de montar o CRM.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma tabela com até 7 linhas: nome, descrição e critério de avanço. Se alguma etapa soar genérica, peça uma versão com exemplos do seu ramo específico. Nomes simples como "Contato feito" e "Proposta enviada" funcionam melhor do que "Lead qualificado" ou "MQL".</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> montar um CRM simples no Lovable</h2>
-      <p class="gp-intro">Use depois de ter as etapas definidas. Cole direto no Lovable para gerar o sistema.</p>
+      <p class="gp-intro">Com as etapas definidas, este prompt transforma o funil em um sistema funcionando. Cole no Lovable, que é uma ferramenta de criação de aplicativos por linguagem natural, e ele gera o CRM com kanban, cadastro e histórico. Sem programação, sem mensalidade de software. Funciona no navegador e no celular.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Contexto: sou dono de um negócio de [RAMO] e preciso de um CRM simples para acompanhar meus contatos.
 Tarefa: crie uma aplicação web simples com: 1) cadastro de cliente com os campos [LISTE OS CAMPOS, ex: nome, telefone, cidade, serviço de interesse], 2) funil com as etapas [LISTE AS ETAPAS, ex: primeiro contato, qualificação, proposta enviada, em negociação, fechado, perdido], 3) histórico de contato por cliente, com campo de texto e data, 4) arrastar o cliente entre etapas no estilo kanban, 5) interface funcional no celular.
 Variáveis: [RAMO], [CAMPOS DO CADASTRO], [ETAPAS DO FUNIL].
 Regras do resultado: interface limpa, sem funções desnecessárias, sem relatório complexo, foco em uso rápido.
 Como usar: acesse o Lovable, crie um novo projeto e cole este prompt no campo de descrição. O Lovable gera o sistema funcionando. Ajuste o visual pedindo mudanças em linguagem natural.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> um sistema funcionando com kanban, cadastro de cliente e histórico de contato. Se quiser ajustar cor, campos ou o nome de alguma etapa, peça em linguagem natural no mesmo chat do Lovable: "mude a cor do botão", "adicione um campo de observação". O sistema fica seu, hospedado no Lovable.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">O fluxo do funil no papel ao CRM funcionando:</p>
+      <ol class="flow">
+        <li><b>Uma vez (na implantação):</b> rode o Prompt 1 no Claude, revise as etapas para o seu processo real e ajuste os nomes para o seu vocabulário.</li>
+        <li><b>Uma vez (na implantação):</b> rode o Prompt 2 no Lovable com as etapas prontas. O sistema fica disponível pelo navegador ou celular.</li>
+        <li><b>A cada contato novo:</b> cadastre o cliente e mova o cartão entre as etapas conforme o relacionamento avança. Registre o próximo passo no histórico.</li>
+        <li><b>Uma vez por semana:</b> revise quem está parado em alguma etapa há mais tempo do que o esperado e defina uma ação para cada um.</li>
+      </ol>
     </section>
 
     <div class="cta">

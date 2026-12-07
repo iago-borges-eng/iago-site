@@ -38,49 +38,80 @@
   </section>
   <article class="wrap">
     <p class="lead-in">No dia a dia do engenheiro, o conhecimento técnico não falta. O que consome horas é transformar esse conhecimento em documento: a proposta que convence o cliente antes da reunião, o relatório de visita que registra o que foi executado, o laudo que precisa de linguagem precisa e estrutura clara. A IA não calcula quantitativo, não aplica norma técnica e não assina nada. Ela organiza o texto, estrutura as seções e dá forma ao que você já sabe. Regra permanente: não cole dado de cliente ou projeto confidencial na ferramenta. Use rótulos genéricos e substitua pelos dados reais fora da IA.</p>
+    <p>Este guia serve para o engenheiro que já tem o conhecimento técnico na cabeça e precisa de um atalho para o documento final. Claude, ChatGPT e Gemini fazem o mesmo trabalho aqui. Nenhum conhece a obra, as normas da ABNT aplicáveis nem o seu registro profissional: isso é seu.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Montar uma proposta técnica com escopo, premissas, cronograma e investimento organizados, a partir dos dados que você já tem.</li>
+        <li>Transformar anotações brutas de visita de obra em relatório estruturado, com pendências marcadas para revisão.</li>
+        <li>Gerar a espinha de um laudo ou parecer técnico com seções padrão e espaços para você preencher as normas e conclusões.</li>
+        <li>Redigir a sequência de follow-up de orçamento sem pressionar o cliente nem desvalorizar o trabalho.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> Responsabilidade técnica é sua</div>
+      <p>A IA organiza e redige. Os números do orçamento, as normas aplicáveis, os quantitativos e a assinatura do laudo são do engenheiro: revise cada documento antes de enviar ao cliente ou protocolar.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> proposta técnica e orçamento de obra</h2>
-      <p class="gp-intro">Use quando já tem os números e precisa de um documento organizado para apresentar ao cliente.</p>
+      <p class="gp-intro">Use quando você já tem os números levantados e precisa de um documento organizado para apresentar ao cliente. O prompt monta a estrutura completa, da apresentação do escopo às condições de pagamento, sem inventar valor nem prazo. Quanto mais detalhadas as variáveis que você preencher, mais próximo do documento final será o resultado.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de redação técnica para documentos de engenharia.
 Contexto: vou te dar as informações de um projeto ou obra. Organize e redija uma proposta técnica. Não calcule quantitativo nem preço, esses valores são meus. Não invente especificação, norma ou prazo. Use [CLIENTE] e [PROJETO] no lugar de dados reais.
 Tarefa: com base nas informações que eu fornecer, redija uma proposta com: 1) apresentação e entendimento do escopo, 2) premissas adotadas, 3) exclusões expressas, 4) cronograma com as etapas que eu indicar, 5) investimento (apenas organize os itens e valores que eu passar, sem alterar), 6) condições comerciais e forma de acompanhamento.
 Variáveis: [CLIENTE], [PROJETO], [ESCOPO], [ETAPAS E PRAZOS], [ITENS E VALORES DO ORÇAMENTO], [CONDIÇÕES DE PAGAMENTO].
 Regras do resultado: linguagem técnica porém acessível, sem prometer resultado que depende de terceiro, sem inventar norma ou prazo. Marque com [?] qualquer ponto sem informação suficiente. Isto organiza e redige, não substitui a sua revisão técnica e responsabilidade profissional.
 Como usar: preencha as variáveis com os dados reais anonimizados, revise o documento por inteiro, ajuste valores e normas, e só então insira os dados do cliente na versão final fora da ferramenta.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> um documento com as seis seções preenchidas e os pontos sem informação marcados com [?]. Revise do início ao fim antes de enviar: a IA segue a ordem que você deu, mas o olho técnico que pega inconsistência é o seu.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> relatório de acompanhamento de obra</h2>
-      <p class="gp-intro">Use após uma visita, a partir das suas anotações ou de um áudio transcrito.</p>
+      <p class="gp-intro">Use logo após uma visita de obra, antes que os detalhes esfriem. Você pode colar anotações brutas de caderno ou a transcrição de um áudio gravado no canteiro. O prompt transforma esse material fragmentado num relatório estruturado, com etapas, pendências e próximos passos, sem inventar nada que não estiver nas suas anotações.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de documentação técnica de obras.
 Contexto: vou colar minhas anotações de uma visita de obra, ou a transcrição de um áudio. Transforme em um relatório estruturado. Não invente informação, não suponha o que não estiver nas anotações. Use [OBRA] e [CLIENTE] no lugar de dados reais.
 Tarefa: organize em um relatório com: 1) data e identificação da visita, 2) etapa atual da obra, 3) serviços executados desde a última visita, 4) situação verificada em campo, 5) pendências e não conformidades (marque com [VERIFICAR] o que precisar de confirmação), 6) fotos a anexar (liste as que eu mencionar), 7) próximos passos e responsáveis.
 Variáveis: [OBRA], [CLIENTE], [DATA DA VISITA], [ANOTAÇÕES OU TRANSCRIÇÃO], [PRAZO DA PRÓXIMA ETAPA].
 Regras do resultado: linguagem técnica direta, sem inventar etapa ou situação. Marque com [?] o que ficou incompleto. Isto organiza o documento, a validação técnica e a assinatura são suas.
 Como usar: cole as anotações ou a transcrição, revise o relatório, complete os pontos [?] e [VERIFICAR], insira as fotos e assine o documento final.</pre></div>
+      <p class="gp-note"><b>Dica:</b> gravar um áudio de 2 minutos logo ao sair do canteiro e usar a transcrição como insumo costuma resultar em relatório mais completo do que tentar lembrar depois. Qualquer ponto que ficou vago nas anotações aparece marcado com [?] para você completar.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> estrutura de laudo ou parecer técnico</h2>
-      <p class="gp-intro">Use quando precisa organizar um laudo antes de redigir o conteúdo técnico definitivo.</p>
+      <p class="gp-intro">Use quando precisa organizar a estrutura de um laudo antes de redigir o conteúdo técnico definitivo. O prompt entrega um esqueleto com todas as seções padrão, espaços marcados para normas e conclusões, e nenhum texto inventado. Você preenche com o que constatou, assina com o seu registro.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de estruturação de documentos técnicos, especializado em laudos e pareceres.
 Contexto: vou descrever o objeto do laudo e as constatações que fiz. Organize o documento em seções padrão, deixando espaços marcados para eu preencher com o conteúdo técnico, as normas e as conclusões. Não invente constatação, norma, cálculo ou conclusão. Use [OBJETO] e [CLIENTE] no lugar de dados reais.
 Tarefa: organize o laudo em: 1) objeto e finalidade, 2) responsável técnico (em branco para eu preencher), 3) metodologia adotada, 4) constatações (organize os pontos que eu listar, sem acrescentar), 5) normas e referências aplicáveis (coloque [NORMA APLICÁVEL] para eu preencher), 6) conclusão e recomendações (esboce com base nas constatações que eu fornecer), 7) data, local e espaço para assinatura e registro.
 Variáveis: [OBJETO DO LAUDO], [CLIENTE], [METODOLOGIA], [CONSTATAÇÕES], [CONCLUSÃO PRETENDIDA].
 Regras do resultado: linguagem técnica precisa, sem opinar além do que eu informar, sem preencher norma ou prazo legal. Marque com [NORMA APLICÁVEL] e [VERIFICAR] os pontos que dependem da minha validação. Isto organiza a estrutura, o conteúdo técnico, as normas e a responsabilidade são exclusivamente seus.
 Como usar: descreva o objeto e as constatações com dados anonimizados, revise a estrutura, preencha as normas e os dados técnicos, e assine o laudo final com o seu registro profissional.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> um rascunho com todas as seções presentes, as normas marcadas como [NORMA APLICÁVEL] e os pontos sem informação suficiente marcados com [VERIFICAR]. O texto vai soar técnico mas genérico até você preencher: isso é proposital para nenhuma constatação ser inventada.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 4</span> follow-up de orçamento enviado</h2>
-      <p class="gp-intro">Use quando enviou uma proposta técnica e o cliente não respondeu.</p>
+      <p class="gp-intro">Use quando enviou uma proposta técnica e o cliente não respondeu. O prompt monta uma sequência de três mensagens espaçadas no tempo, cada uma com um único propósito: verificar recebimento, reforçar valor e encerrar cordialmente. Nenhuma com desconto implícito, nenhuma com pressão.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um assistente de comunicação de um escritório de engenharia.
 Contexto: enviei uma proposta técnica ao [CLIENTE] há [TEMPO] e não obtive retorno. Preciso de uma sequência de mensagens para retomar o contato de forma profissional, sem pressionar e sem desvalorizar o trabalho. Use [CLIENTE] e [PROJETO] no lugar de dados reais.
 Tarefa: escreva uma sequência de 3 mensagens para [CANAL]: mensagem 1 (após [TEMPO 1]): verificação gentil, perguntando se a proposta chegou e se há dúvida técnica; mensagem 2 (após [TEMPO 2]): reforço do valor técnico do escopo, oferecendo uma conversa rápida; mensagem 3 (após [TEMPO 3]): encerramento cordial, mantendo a porta aberta.
 Variáveis: [CLIENTE], [PROJETO], [CANAL], [TEMPO DESDE O ENVIO], [TEMPO 1], [TEMPO 2], [TEMPO 3].
 Regras do resultado: tom profissional e direto, sem pressão, sem desconto implícito, sem prometer o que não foi combinado. Cada mensagem autossuficiente, curta, com uma única pergunta ou convite de ação.
 Como usar: preencha as variáveis, ajuste o tom ao perfil do cliente e envie uma mensagem por vez, respeitando os intervalos que você definir.</pre></div>
+      <p class="gp-note"><b>Dica:</b> defina os intervalos antes de rodar o prompt: por exemplo, 3 dias, 7 dias e 14 dias após o envio. Se o cliente responder na primeira mensagem, ignore as demais. Cada mensagem é autossuficiente, não cite as anteriores.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">Os quatro prompts cobrem momentos distintos do ciclo de um projeto. Use cada um no momento certo:</p>
+      <ol class="flow">
+        <li><b>Antes da reunião com o cliente:</b> rode o Prompt 1 com os dados do levantamento, gere a proposta e revise os valores e prazos antes de apresentar.</li>
+        <li><b>Ao sair da obra:</b> grave um áudio de 2 minutos com o que viu, transcreva e passe para o Prompt 2. Relatório feito antes de chegar em casa.</li>
+        <li><b>Ao iniciar um laudo ou parecer:</b> use o Prompt 3 para montar a estrutura e preencha as normas e conclusões com calma, sem começar do zero.</li>
+        <li><b>Após enviar a proposta sem retorno:</b> rode o Prompt 4, defina os intervalos e programe as mensagens uma a uma.</li>
+      </ol>
     </section>
 
     <div class="cta">
@@ -115,6 +146,13 @@ Como usar: preencha as variáveis, ajuste o tom ao perfil do cliente e envie uma
   .gpromptbox pre{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;color:#e8e9f0;white-space:pre-wrap;margin:0;overflow-wrap:break-word;background:none;border:0;padding:0}
   .gpcopy{position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--bege);border:none;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
   .gpcopy:hover{background:var(--orange);color:#160a02}
+  .gp-note{font-size:.98rem;line-height:1.6;color:var(--prose-soft);border-left:2px solid var(--orange);padding:1px 0 1px 14px;margin:10px 0 2px}
+  .gp-note b{color:var(--bege)}
+  article .outcome ul.checklist{margin:6px 0 0}
+  ol.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}
+  ol.flow li{position:relative;padding-left:36px;margin-bottom:13px;color:var(--prose);line-height:1.6}
+  ol.flow li b{color:var(--bege)}
+  ol.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#160a02;font-family:'Sora';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 </style>
 <script src="/assets/site.js"></script>
 <script>

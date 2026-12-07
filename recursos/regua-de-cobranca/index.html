@@ -37,39 +37,69 @@
     <div class="tools"><span class="tl">FERRAMENTAS:</span> <span class="t-chip"><img src="../assets/logos/claude-mark.svg" alt="" loading="lazy">Claude</span><span class="t-chip"><img src="../assets/logos/chatgpt.svg" alt="" loading="lazy">ChatGPT</span><span class="t-chip"><img src="../assets/logos/gemini.svg" alt="" loading="lazy">Gemini</span></div>
   </section>
   <article class="wrap">
-    <p class="lead-in">A maioria dos pequenos negócios não cobra porque não sabe como fazer sem constranger. O resultado é inadimplência que podia ser evitada com uma mensagem no momento certo. Uma régua de cobrança bem feita começa antes do vencimento, tem o tom adequado para cada momento e nunca ameaça. Três prompts: o primeiro monta a régua completa do aviso preventivo ao atraso. O segundo prepara a resposta para quem promete pagar e não paga. O terceiro gera o lembrete de vencimento próximo, que resolve boa parte dos atrasos antes de acontecerem.</p>
+    <p class="lead-in">A maioria dos pequenos negócios não cobra porque não sabe como fazer sem constranger. O resultado é inadimplência que podia ser evitada com uma mensagem no momento certo. Uma régua de cobrança bem feita começa antes do vencimento, tem o tom adequado para cada etapa do atraso e nunca ameaça. Estes três prompts montam a sequência completa: do aviso preventivo até a retomada depois de uma promessa que não se cumpriu.</p>
+    <p>Funciona para prestadores de serviço, lojas, clínicas e qualquer negócio que cobre por mensalidade, parcela ou fatura. Claude, ChatGPT e Gemini geram as mensagens com as variáveis que você preencher. Para envio automático, as mensagens geradas podem alimentar uma ferramenta de disparo como o WhatsApp Business ou um CRM com automação.</p>
+
+    <div class="outcome">
+      <h3>O que você sai sabendo fazer</h3>
+      <ul class="checklist">
+        <li>Montar uma régua de 5 mensagens do aviso preventivo ao 15º dia de atraso, com tom graduado.</li>
+        <li>Redigir a mensagem certa para o cliente que prometeu pagar e não pagou, sem acusar nem desgastar.</li>
+        <li>Criar o aviso de vencimento próximo que costuma resolver o atraso antes de ele acontecer.</li>
+        <li>Adaptar o tom de cada mensagem ao tipo de relacionamento com o cliente.</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ct"><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> A régua nunca ameaça</div>
+      <p>Cobrança eficaz é direta e preserva o relacionamento. Revise cada mensagem antes de enviar: se soar como pressão ou coação, peça uma versão mais leve. A IA pode errar o tom no rascunho.</p>
+    </div>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 1</span> a régua completa de 5 mensagens</h2>
-      <p class="gp-intro">Use para montar de uma vez a sequência de cobranças para WhatsApp.</p>
+      <p class="gp-intro">Use quando precisar montar a sequência de cobrança de um cliente de uma vez. O prompt gera os 5 momentos de um ciclo de inadimplência: 3 dias antes, no dia, 1 dia depois, 5 dias e 15 dias de atraso. É o ponto de partida para qualquer régua, que você adapta ao perfil de cada cliente.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um especialista em comunicação de cobrança para pequenas empresas, com foco em preservar o relacionamento.
 Contexto: preciso de uma régua de 5 mensagens de WhatsApp para cobrar um cliente, nos momentos: 3 dias antes do vencimento, no dia, 1 dia de atraso, 5 dias de atraso e 15 dias de atraso.
 Tarefa: escreva as 5 mensagens adaptadas a cada momento, em tom [CORDIAL ou FIRME]. As do início mais leves, as do final mais diretas. Nunca ameace, não use linguagem jurídica pesada, não exponha o cliente.
 Variáveis: [NOME DO CLIENTE], [VALOR], [DATA DE VENCIMENTO], [FORMA DE PAGAMENTO, ex: PIX, boleto], [TOM: CORDIAL ou FIRME].
 Regras do resultado: cada mensagem em bloco separado com o título do momento. Cada mensagem cabe numa tela de celular. Sem ameaça, sem termos que soem como coação.
 Como usar: cole no ChatGPT, preencha as variáveis e revise antes de enviar. Adapte o tom conforme o relacionamento com cada cliente.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> 5 blocos, um por momento, cada um com o texto pronto para copiar e colar no WhatsApp. Revise antes de enviar: a mensagem de 15 dias de atraso costuma precisar de mais firmeza do que a IA coloca por padrão.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 2</span> a resposta para quem prometeu pagar e não pagou</h2>
-      <p class="gp-intro">Use quando o cliente já disse que ia pagar, não pagou, e você precisa retomar sem desgastar.</p>
+      <p class="gp-intro">Use quando o cliente já confirmou que ia pagar, a data passou e o pagamento não entrou. É o momento mais delicado da régua: você precisa ser direto sobre a promessa não cumprida sem acusar, e abrir espaço para o cliente dar uma posição real. O prompt pede o histórico do relacionamento porque o tom muda bastante entre um cliente antigo e um recente.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um especialista em comunicação de cobrança com foco em receber sem conflito.
 Contexto: o cliente [NOME] disse em [DATA] que pagaria até [DATA PROMETIDA]. O pagamento não entrou. O valor é [R$]. Meu relacionamento com ele é [LONGO E BOM / RECENTE / PONTUAL].
 Tarefa: escreva uma mensagem de WhatsApp que retome a cobrança de forma direta, sem agressividade, lembrando a promessa anterior sem acusar. Abra espaço para o cliente explicar e deixe claro que preciso de uma nova data confirmada.
 Variáveis: [NOME DO CLIENTE], [VALOR], [DATA DA PROMESSA], [DATA PROMETIDA], [RELACIONAMENTO].
 Regras do resultado: mensagem curta, que caiba numa tela. Sem tom de acusação. Deve terminar com um pedido de posição clara.
 Como usar: cole no ChatGPT, preencha e ajuste o tom conforme o histórico com esse cliente.</pre></div>
+      <p class="gp-note"><b>Dica:</b> se o cliente tem histórico longo e bom, a mensagem pode começar reconhecendo isso. Se for recente ou pontual, vai direto ao ponto sem contextualizar. Ajuste os 2 primeiros parágrafos do rascunho para o seu jeito de falar.</p>
     </section>
 
     <section class="gp">
       <h2 class="gp-h"><span class="gp-n">Prompt 3</span> o aviso de vencimento próximo para evitar o atraso</h2>
-      <p class="gp-intro">Use 3 a 5 dias antes do vencimento para reduzir o atraso antes que ele aconteça.</p>
+      <p class="gp-intro">Use 3 a 5 dias antes do vencimento, como lembrete de serviço, não de cobrança. Este é o prompt mais eficaz da régua porque age antes do problema aparecer. O tom é prestativo: você está informando o cliente para facilitar, não desconfiando dele.</p>
       <div class="gpromptbox"><button class="gpcopy" type="button" aria-label="Copiar o prompt">copiar</button><pre>Papel: você é um especialista em comunicação com clientes para pequenas empresas.
 Contexto: quero enviar um aviso de vencimento próximo ao cliente [NOME] antes que a fatura vença. O objetivo é lembrar de forma natural, sem soar como cobrança antecipada ou desconfiança.
 Tarefa: escreva uma mensagem de WhatsApp que informe o vencimento próximo, o valor e a forma de pagamento, e deixe aberto para o cliente falar se precisar de algo. Tom leve e prestativo.
 Variáveis: [NOME DO CLIENTE], [VALOR], [DATA DE VENCIMENTO], [FORMA DE PAGAMENTO, ex: chave PIX, link do boleto].
 Regras do resultado: mensagem curta, tom de serviço, não de cobrança. Não use palavras como inadimplência, atraso ou penalidade. Deve soar como um lembrete útil.
 Como usar: cole no ChatGPT, preencha e programe o envio com 3 dias de antecedência. Essa costuma ser a mensagem mais eficaz da régua.</pre></div>
+      <p class="gp-note"><b>O que esperar:</b> uma mensagem curta, com o valor e a data de vencimento embutidos, que soa como atenção ao cliente, não como pressão. Se a IA colocar palavras como "pendência" ou "obrigação", peça uma versão mais leve: o tom certo é de lembrete de agenda.</p>
+    </section>
+
+    <section class="gp">
+      <h2 class="gp-h">Como encaixar na rotina</h2>
+      <p class="gp-intro">A régua funciona melhor quando você roda os prompts uma vez e salva as mensagens para reusar, ajustando só nome, valor e data:</p>
+      <ol class="flow">
+        <li><b>Uma vez por tipo de cliente:</b> rode o Prompt 1 para cada perfil de relacionamento que você tem (cliente antigo, cliente recente) e salve os 5 blocos num arquivo de notas ou planilha.</li>
+        <li><b>3 dias antes do vencimento:</b> envie o aviso do Prompt 3. Esse passo resolve boa parte dos atrasos antes de acontecerem.</li>
+        <li><b>Quando o pagamento não entrar:</b> siga a régua do Prompt 1 pelo momento certo: dia do vencimento, 1 dia, 5 dias, 15 dias.</li>
+        <li><b>Quando houver promessa quebrada:</b> use o Prompt 2 com o histórico do cliente preenchido e revise o rascunho antes de enviar.</li>
+      </ol>
     </section>
 
     <div class="cta">
