@@ -4,6 +4,15 @@
 
 Site estático publicado no **Cloudflare Pages** em **iagobald.com.br** (repo GitHub: `iago-borges-eng/iago-site`). Marca, tom e restrições vêm do import acima.
 
+## 🎨 Repaginação premium light (14/12) — LER
+Site repaginado pra ficar **premium (pegada Apple), claro, sem cara de IA** e **irmão do bald-site**. Spec: `docs/2026-12-14-premium-light-redesign.md`.
+- **CLARO é o default** em TODO o site (home tinha dark bespoke sem light → agora tem modo light default + toggle dark via `localStorage['tema']`). As sub-páginas já eram light.
+- **Fontes same-origin** no site INTEIRO: `@font-face` (`/assets/fonts/`) na home inline, no `assets/site.css` e no `recursos/style.css`; **zero CDN Google Fonts** em qualquer rota (fim do FOUT).
+- **Anti-slop:** removidos TODOS os eyebrows/kickers (home numerados + sub-páginas "— CONSULTORIA" etc.); título lidera; `text-wrap:balance` nos títulos; zero travessão.
+- **Home premium:** esteira infinita de logos de trajetória (`#trajTrack`, logos em `/assets/logos/`), slider de projetos com **auto-passa 2s**, nova seção de **depoimentos reais** (`#depoimentos`, Google + LinkedIn misturados, badge 5,0 Google), overlays das fotos fundem no claro, band com texto branco+laranja sobre foto escura, cards "acendem" no hover.
+- Componentes espelham o **bald-site** (prioridade: estética do bald, que ficou mais premium). **Não duplicar** info (ex.: substituí a parede de credenciais pela esteira, não somei).
+- ⏳ Único resquício conhecido: o **diagnóstico** segue com eyebrow "DIAGNÓSTICO GRATUITO" (não mexido) e tema próprio (navy no resultado/PDF) — de propósito, é produto à parte.
+
 ## Deploy
 `publica` = `git add -A` + commit + push. O Cloudflare Pages faz o deploy automático (~1 min) e atualiza tanto `iagobald.com.br` quanto `iago-site.pages.dev`.
 IMPORTANTE: rodar git só aqui no Claude Code (nativo). Não deixar outra ferramenta rodar git nesta pasta pela "ponte" do desktop — cria `.git/index.lock` que a ponte não consegue apagar e trava o commit.
