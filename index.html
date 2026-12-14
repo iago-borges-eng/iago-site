@@ -57,7 +57,7 @@
   @font-face{font-family:'Space Mono';src:url('/assets/fonts/SpaceMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
   @font-face{font-family:'Space Mono';src:url('/assets/fonts/SpaceMono-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 
-  /* TEMA — claro (padrão, premium Apple) + escuro via [data-theme="dark"] (toggle) */
+  /* TEMA - claro (padrão, premium Apple) + escuro via [data-theme="dark"] (toggle) */
   :root{
     --bg:#F7F7F9;--bg-2:#eef0f3;--panel:#ffffff;--line:rgba(12,14,35,.10);--line-2:rgba(12,14,35,.16);
     --bege:#0C0E23;--muted:#5a5d72;--dim:#9497a9;--orange:#FF6701;--orange-2:#ff853a;--max:1240px;
@@ -184,7 +184,7 @@
     .fs-slide h3{font-size:.95rem}
   }
 
-  /* atuação — galeria de quadrados */
+  /* atuação - galeria de quadrados */
   .atu-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .atu-3{grid-template-columns:repeat(3,1fr)}
   .atu-card{border:1px solid var(--line);border-radius:18px;padding:28px 24px;background:var(--card);display:flex;flex-direction:column;gap:0;transition:transform .22s,border-color .22s,background .22s}
@@ -285,7 +285,7 @@
   .stat .sic{color:var(--orange);opacity:.85;margin-bottom:14px;display:block}
   .stat .sic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-  /* escada de ofertas — cards de texto (badge + título + kicker + pills + CTA), estilo da Bruna */
+  /* escada de ofertas - cards de texto (badge + título + kicker + pills + CTA), estilo da Bruna */
   .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
   .lcard{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--card);overflow:hidden;transition:transform .22s,border-color .22s}
   .lcard:hover{transform:translateY(-5px);border-color:rgba(255,103,1,.42)}
@@ -549,7 +549,7 @@
     <div class="wrap">
       <h2 class="h2 rv">Eu faço pra você, ou te ensino a fazer.</h2>
       <p class="lead rv">As duas formas de trabalhar comigo de perto. Mais abaixo, os jeitos de começar leve e sem custo.</p>
-      <!-- PAR PRIMÁRIO: Consultoria (faço pra você) + Mentoria (aprende fazendo) — mesmo peso -->
+      <!-- PAR PRIMÁRIO: Consultoria (faço pra você) + Mentoria (aprende fazendo) - mesmo peso -->
       <div class="ladder pair">
         <a class="lcard feat rv" href="/consultoria">
           <span class="lbadge">Feito pra você</span>
@@ -569,7 +569,7 @@
         </a>
       </div>
 
-      <!-- SECUNDÁRIO: começar grátis / sob demanda — peso menor -->
+      <!-- SECUNDÁRIO: começar grátis / sob demanda - peso menor -->
       <div class="lsub">
         <a class="lcard sm rv" href="/comunidade">
           <span class="lbadge free"><span class="d"></span>Grátis</span>
@@ -731,7 +731,7 @@
   tg.addEventListener('click',function(){ nl.classList.toggle('open'); });
   nl.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ nl.classList.remove('open'); }); });
 
-  // announcement bar — fecha e lembra
+  // announcement bar - fecha e lembra
   var annc=document.getElementById('annc'), anncX=document.getElementById('anncX');
   if(annc){
     if(localStorage.getItem('annc-off')==='1'){ document.body.classList.remove('has-annc'); document.body.classList.add('annc-off'); }
@@ -758,7 +758,7 @@
 
   // Hero entrance
   var h1 = document.querySelector('.hero h1');
-  // h1 has .rv (opacity:0 CSS) — set parent visible so char splits can animate
+  // h1 has .rv (opacity:0 CSS) - set parent visible so char splits can animate
   if(h1) gsap.set(h1, {opacity:1, y:0});
   var split = h1 ? new SplitText(h1, {type:'chars,words'}) : null;
 
@@ -780,7 +780,7 @@
       {opacity:1, scale:1, duration:0.8, ease:'power2.out'},
       0.2);
 
-  // Scroll reveals — non-hero elements only
+  // Scroll reveals - non-hero elements only
   var nonHeroRv = Array.from(document.querySelectorAll('.rv')).filter(function(el){
     return !el.closest('.hero');
   });
