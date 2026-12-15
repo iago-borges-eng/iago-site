@@ -1,6 +1,6 @@
 # iago-site — Portfólio + Linktree + Tutoriais (Iago Bald)
 
-@~/Code/claude-iagopessoal/CLAUDE.md
+@~/Code/00-marca/CLAUDE.md
 
 Site estático publicado no **Cloudflare Pages** em **iagobald.com.br** (repo GitHub: `iago-borges-eng/iago-site`). Marca, tom e restrições vêm do import acima.
 
