@@ -13,15 +13,10 @@ const CORS = {
 
 // Catálogo com preço TRAVADO no servidor. Botões públicos de compra mandam
 // só {produto:"<slug>"} — nunca o valor — pra ninguém adulterar o preço.
-// FONTE ÚNICA do que se cobra. Ao mudar aqui, atualizar a vitrine em
-// mentoria/index.html (o "3x R$97" é só display; quem cobra é este valor).
-const CATALOG = {
-  'mentoria-fundadora': {
-    descricao: 'Mentoria O Dono Livre — turma fundadora',
-    valor: 291,       // 3x R$97 (precço de fundador) — espelhar em mentoria/index.html
-    parcelas: 3,
-  },
-};
+// Vazio desde 16/12/2026: a Mentoria Bald não tem compra direta no site
+// (preço apresentado na conversa de diagnóstico; cobrança pelo link do /pagar).
+// Fonte das ofertas: ~/Code/05-gestao/estrategia/2027/FONTE-UNICA-OFERTAS.md
+const CATALOG = {};
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -51,7 +46,8 @@ export async function onRequestPost({ request, env }) {
 
   if (data.produto !== undefined && data.produto !== null && data.produto !== '') {
     // Botão público de compra: preço vem do catálogo, nunca do navegador.
-    const item = CATALOG[String(data.produto)];
+    const slug = String(data.produto);
+    const item = Object.hasOwn(CATALOG, slug) ? CATALOG[slug] : null;
     if (!item) return json({ error: 'Produto desconhecido.' }, 400);
     descricao = item.descricao;
     valor = item.valor;
