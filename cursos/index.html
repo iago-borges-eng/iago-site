@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<title>Cursos — Iago Bald</title>
-<meta name="description" content="Claude para Negócios e Construindo com Lovable: aprenda a criar sistemas com IA do zero. Turmas ao vivo com número limitado." />
+<title>Cursos · Iago Bald</title>
+<meta name="description" content="Claude para Negócios e Construindo com Lovable: aprenda a usar IA no seu negócio e a criar o seu sistema, ao vivo e fazendo." />
 <link rel="canonical" href="https://iagobald.com.br/cursos" />
-<meta property="og:title" content="Cursos — Iago Bald" />
-<meta property="og:description" content="Aprenda a construir com IA. Turmas ao vivo, número limitado." />
+<meta property="og:title" content="Cursos · Iago Bald" />
+<meta property="og:description" content="Aprenda a construir com IA. Ao vivo, por ferramenta e por área do negócio." />
 <meta property="og:type" content="website" />
 <link rel="stylesheet" href="/assets/site.css" />
 <style>
@@ -42,6 +42,15 @@
   .form-card .fc-tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;display:block}
   .form-card h3{font-size:1.25rem;margin-bottom:8px}
   .form-card .fc-sub{font-size:.92rem;color:var(--muted);margin-bottom:24px;line-height:1.55}
+  .cfilters{display:flex;flex-direction:column;gap:12px;margin-top:36px}
+  .fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .flabel{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);min-width:110px}
+  .fchip{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.02em;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.15s;white-space:nowrap}
+  .fchip:hover{color:var(--bege);border-color:var(--muted)}
+  .fchip.active{background:var(--orange);border-color:var(--orange);color:#160a02;font-weight:700}
+  .course[hidden]{display:none}
+  .cempty{padding:60px 0 120px;color:var(--muted)}
+  @media(max-width:520px){.flabel{min-width:0;width:100%}}
   .spots{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:11px;color:var(--dim);margin-top:14px}
   .spots::before{content:"";width:7px;height:7px;background:var(--orange);border-radius:50%;flex-shrink:0;opacity:.7}
   @media(max-width:1060px){.course-inner{grid-template-columns:1fr 380px;gap:48px}}
@@ -74,19 +83,23 @@
   <!-- HERO -->
   <section class="wrap hero">
     <h1 class="title">Aprenda a construir com IA.</h1>
-    <p class="lead">Turmas ao vivo, número limitado. Você aprende fazendo: do problema real ao sistema funcionando.</p>
+    <p class="lead">Ao vivo, com gravação. Você aprende fazendo: do problema real ao sistema funcionando.</p>
+    <div class="cfilters" id="cfilters" aria-label="Filtrar cursos">
+      <div class="fgroup"><span class="flabel">Ferramenta</span><button class="fchip" type="button" data-group="ferramenta" data-val="Claude">Claude</button><button class="fchip" type="button" data-group="ferramenta" data-val="Lovable">Lovable</button></div>
+      <div class="fgroup"><span class="flabel">Área</span><button class="fchip" type="button" data-group="area" data-val="Gestão e decisão">Gestão e decisão</button><button class="fchip" type="button" data-group="area" data-val="Operações e produtividade">Operações e produtividade</button><button class="fchip" type="button" data-group="area" data-val="Sistemas sob medida">Sistemas sob medida</button></div>
+    </div>
   </section>
 
   <!-- CURSO 01: CLAUDE PARA NEGÓCIOS -->
-  <section class="course" id="claude">
+  <section class="course" id="claude" data-ferramenta="Claude" data-area="Gestão e decisão|Operações e produtividade">
     <div class="wrap">
       <div class="course-inner">
 
         <div>
-          <div class="course-tag rv">Turma fundadora · Ao vivo</div>
+          <div class="course-tag rv">Ao vivo · Claude · Gestão e decisão</div>
           <p class="course-num rv">01</p>
           <h2 class="rv">Claude para Negócios</h2>
-          <p class="tagline rv">Use IA pra organizar, decidir e automatizar o seu negócio — sem precisar ser dev.</p>
+          <p class="tagline rv">Use IA pra organizar, decidir e automatizar o seu negócio, sem precisar ser dev.</p>
 
           <div class="for-whom rv">
             <p class="section-label">Para quem é</p>
@@ -98,7 +111,7 @@
           </div>
 
           <div class="modules rv">
-            <p class="section-label">O que você aprende — 4 semanas ao vivo</p>
+            <p class="section-label">O que você aprende · 4 semanas ao vivo</p>
             <div class="module-item">
               <span class="module-week">Semana 1</span>
               <div>
@@ -151,7 +164,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>4 encontros ao vivo + gravação pra sempre</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>60+ prompts prontos por área: vendas, gestão, finanças, RH, operação</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Templates de SOP para os 10 processos mais comuns de PME</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Grupo fechado de alunos fundadores</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Grupo fechado com os alunos do curso</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Suporte por WhatsApp durante o curso</li>
             </ul>
           </div>
@@ -159,11 +172,10 @@
 
         <div class="course-form-side rv">
           <div class="form-card">
-            <span class="fc-tag">Vagas com desconto fundador</span>
-            <h3>Interesse na turma?</h3>
+            <span class="fc-tag">Próxima data</span>
+            <h3>Quer fazer este curso?</h3>
             <p class="fc-sub">Deixa seu contato. Eu retorno com data, preço e todos os detalhes.</p>
-            <a href="/formulario?tipo=cursos" class="btn btn-primary" style="display:flex;align-items:center;justify-content:center;width:100%;padding:14px 22px;margin-top:8px">Quero entrar na turma →</a>
-            <p class="spots">Vagas limitadas por turma</p>
+            <a href="/formulario?tipo=cursos" class="btn btn-primary" style="display:flex;align-items:center;justify-content:center;width:100%;padding:14px 22px;margin-top:8px">Quero saber a próxima data →</a>
           </div>
         </div>
 
@@ -172,15 +184,15 @@
   </section>
 
   <!-- CURSO 02: CONSTRUINDO COM LOVABLE -->
-  <section class="course" id="lovable">
+  <section class="course" id="lovable" data-ferramenta="Lovable" data-area="Sistemas sob medida|Operações e produtividade">
     <div class="wrap">
       <div class="course-inner">
 
         <div>
-          <div class="course-tag rv">Turma fundadora · Ao vivo</div>
+          <div class="course-tag rv">Ao vivo · Lovable · Sistemas sob medida</div>
           <p class="course-num rv">02</p>
           <h2 class="rv">Construindo com Lovable</h2>
-          <p class="tagline rv">Crie o sistema do seu negócio do zero em dias — sem programar uma linha de código.</p>
+          <p class="tagline rv">Crie o sistema do seu negócio do zero em dias, sem programar uma linha de código.</p>
 
           <div class="for-whom rv">
             <p class="section-label">Para quem é</p>
@@ -192,7 +204,7 @@
           </div>
 
           <div class="modules rv">
-            <p class="section-label">O que você aprende — 3 semanas ao vivo</p>
+            <p class="section-label">O que você aprende · 3 semanas ao vivo</p>
             <div class="module-item">
               <span class="module-week">Semana 1</span>
               <div>
@@ -236,7 +248,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Checklist de entrega para o cliente</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Template de proposta comercial</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Acesso ao projeto de exemplo completo no Lovable</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Grupo fechado de alunos fundadores</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Grupo fechado com os alunos do curso</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Suporte por WhatsApp durante o curso</li>
             </ul>
           </div>
@@ -244,11 +256,10 @@
 
         <div class="course-form-side rv">
           <div class="form-card">
-            <span class="fc-tag">Vagas com desconto fundador</span>
-            <h3>Interesse na turma?</h3>
+            <span class="fc-tag">Próxima data</span>
+            <h3>Quer fazer este curso?</h3>
             <p class="fc-sub">Deixa seu contato. Eu retorno com data, preço e todos os detalhes.</p>
-            <a href="/formulario?tipo=cursos" class="btn btn-primary" style="display:flex;align-items:center;justify-content:center;width:100%;padding:14px 22px;margin-top:8px">Quero entrar na turma →</a>
-            <p class="spots">Vagas limitadas por turma</p>
+            <a href="/formulario?tipo=cursos" class="btn btn-primary" style="display:flex;align-items:center;justify-content:center;width:100%;padding:14px 22px;margin-top:8px">Quero saber a próxima data →</a>
           </div>
         </div>
 
@@ -265,5 +276,26 @@
   </div>
 </footer>
 <script src="/assets/site.js"></script>
+<script>
+(function(){
+  var sel={ferramenta:null,area:null};
+  var courses=[].slice.call(document.querySelectorAll('.course'));
+  var chips=[].slice.call(document.querySelectorAll('#cfilters .fchip'));
+  var empty=document.createElement('p'); empty.className='wrap cempty'; empty.hidden=true;
+  empty.textContent='Nenhum curso com essa combinação ainda. Limpe um filtro para ver os outros.';
+  courses[courses.length-1].after(empty);
+  function apply(){
+    var shown=0;
+    courses.forEach(function(c){
+      var ok=(!sel.ferramenta||c.dataset.ferramenta===sel.ferramenta)&&(!sel.area||c.dataset.area.split('|').indexOf(sel.area)>-1);
+      c.hidden=!ok; if(ok) shown++;
+    });
+    empty.hidden=shown>0;
+    chips.forEach(function(b){ b.classList.toggle('active', sel[b.dataset.group]===b.dataset.val); b.setAttribute('aria-pressed', sel[b.dataset.group]===b.dataset.val); });
+  }
+  chips.forEach(function(b){ b.addEventListener('click',function(){ var g=b.dataset.group; sel[g]= sel[g]===b.dataset.val?null:b.dataset.val; apply(); }); });
+  apply();
+})();
+</script>
 </body>
 </html>
