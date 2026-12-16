@@ -34,4 +34,4 @@ Arquivo único: `diagnostico/index.html` (SPA vanilla, dark, Supabase iago-bald)
 4. Opcional (não é bug): a TELA de resultado não tem link do Instagram no rodapé (só o PDF tem). Spec pedia só "Falar comigo". Adicionar se quiser consistência com as outras páginas.
 
 ## PRÓXIMA MISSÃO (outro repo)
-Iago vai passar missão no **cockpit (bald-ops)** sobre **motor de edição de Reels**. Isso é outro projeto/stack (`claude-bald-ops`, React+Supabase) — NÃO é aqui no iago-site. Contexto do motor de vídeo: memória `motor-video-legenda` e `motor-legenda-edicao-video` (comprar API tipo Groq Whisper/ZapCap, não rebuildar; CF Pages não renderiza vídeo).
+Iago vai passar missão no **cockpit (bald-ops)** sobre **motor de edição de Reels**. Isso é outro projeto/stack (`40-produtos/cockpit`, React+Supabase) — NÃO é aqui no iago-site. Contexto do motor de vídeo: memória `motor-video-legenda` e `motor-legenda-edicao-video` (comprar API tipo Groq Whisper/ZapCap, não rebuildar; CF Pages não renderiza vídeo).

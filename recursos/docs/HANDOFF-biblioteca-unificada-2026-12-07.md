@@ -40,7 +40,7 @@ Preview (Cloudflare, após `git push` da branch): abrir `https://<preview>.iago-
 
 Local:
 ```
-cd ~/Code/claude-iago-site && python3 -m http.server 8777 &
+cd ~/Code/40-produtos/iago-site && python3 -m http.server 8777 &
 # Chrome headless:
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --virtual-time-budget=12000 \
   --screenshot=/tmp/shot.png "http://localhost:8777/recursos/?preview=1"
