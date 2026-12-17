@@ -8,10 +8,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<title>Diagnóstico de IA: qual o nível da sua empresa? · Iago Bald</title>
-<meta name="description" content="24 perguntas, cerca de 5 minutos, resultado na hora. Descubra o nível de IA e organização da sua empresa por tema e receba o mapa personalizado do próximo passo." />
-<meta property="og:title" content="Diagnóstico de IA: qual o nível da sua empresa?" />
-<meta property="og:description" content="24 perguntas, cerca de 5 minutos, resultado na hora. O diagnóstico é o mapa da sua empresa." />
+<title>Raio-x de IA: qual o nível da sua empresa? · Iago Bald</title>
+<meta name="description" content="24 perguntas, cerca de 5 minutos, resultado na hora. Descubra o nível de IA e organização da sua empresa por tema e receba o Raio-x com o próximo passo." />
+<meta property="og:title" content="Raio-x de IA: qual o nível da sua empresa?" />
+<meta property="og:description" content="24 perguntas, cerca de 5 minutos, resultado na hora. O Raio-x mostra onde a sua empresa está." />
 <style>
 /* fontes same-origin (sem CDN/FOUT) */
 @font-face{font-family:'Sora';src:url('/assets/fonts/Sora-Light.ttf') format('truetype');font-weight:300;font-display:swap}
@@ -79,7 +79,7 @@
   .form input:focus{border-color:rgba(255,103,1,.55)}
   .fine{font-size:12px;color:var(--dim);margin-top:4px}
 
-  /* ====== resultado (o mapa) ====== */
+  /* ====== resultado (o Raio-x) ====== */
   .res-nivel{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
   .heronota{font-family:'Sora';font-weight:800;font-variant-numeric:tabular-nums;color:var(--orange);line-height:1}
   .herosub{font-family:'Space Mono',monospace;font-size:12px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
@@ -287,7 +287,7 @@
   var lead = {nome:"",email:"",tel:""};
   var bench = null;             // agregados reais do Supabase (null até carregar / se falhar)
 
-  function topo(){ return '<div class="top"><img src="/assets/logo-bald.svg" alt="Iago Bald" /><span class="eye">Diagnóstico de IA</span></div>'; }
+  function topo(){ return '<div class="top"><img src="/assets/logo-bald.svg" alt="Iago Bald" /><span class="eye">Raio-x de IA</span></div>'; }
 
   function render(){
     window.scrollTo(0,0);
@@ -300,12 +300,12 @@
   function intro(){
     app.innerHTML = topo() +
       '<div class="mid">'+
-        '<div class="eyebrow">Diagnóstico gratuito</div>'+
+        '<div class="eyebrow">Raio-x gratuito</div>'+
         '<h1>Qual é o nível de <em>IA</em> da sua empresa?</h1>'+
-        '<p class="lead"><b>Quase todo dono acha que está mais avançado do que está.</b> São 24 perguntas rápidas que medem o seu negócio por tema e montam um mapa personalizado, com o próximo passo certo pro seu momento.</p>'+
+        '<p class="lead"><b>Quase todo dono acha que está mais avançado do que está.</b> São 24 perguntas rápidas que medem o seu negócio por tema e montam o seu Raio-x, com o próximo passo certo pro seu momento.</p>'+
         '<div class="cats6">'+ CATS.map(function(c,i){ return '<span><b>'+(i+1)+'</b>'+c+'</span>'; }).join('') +'</div>'+
         '<div class="chips"><span>24 perguntas</span><span>cerca de 5 minutos</span><span>resultado na hora</span></div>'+
-        '<div style="margin-top:34px"><button class="btn" id="go">Começar o diagnóstico →</button></div>'+
+        '<div style="margin-top:34px"><button class="btn" id="go">Começar o Raio-x →</button></div>'+
       '</div>';
     document.getElementById("go").onclick = function(){ idx=0; render(); };
   }
@@ -334,7 +334,7 @@
       '<div class="bar"><i style="width:100%"></i></div>'+
       '<div class="meta"><button id="back">← voltar</button><span>Última etapa</span></div>'+
       '<div class="mid">'+
-        '<div class="eyebrow">Seu mapa está pronto</div>'+
+        '<div class="eyebrow">Seu Raio-x está pronto</div>'+
         '<h1>Pra onde eu mando o <em>resultado</em>?</h1>'+
         '<p class="lead">Seu radar completo, o comparativo com outras empresas e o plano do próximo passo. Sem spam, sem lista de e-mails. Só o Iago.</p>'+
         '<form class="form" id="f" novalidate>'+
@@ -355,7 +355,7 @@
       lead.tel = document.getElementById("tel").value.trim();
       if(!lead.nome || lead.email.indexOf("@")<1){ document.getElementById("erro").textContent = "Preenche o nome e um e-mail válido."; return; }
       salvar();
-      var vb=document.getElementById("ver"); if(vb){ vb.disabled=true; vb.textContent="Montando seu mapa…"; }
+      var vb=document.getElementById("ver"); if(vb){ vb.disabled=true; vb.textContent="Montando seu Raio-x…"; }
       // Busca o benchmark real (com teto de 1,5s pra manter a promessa de "na hora").
       carregarBench().then(function(){ idx=N+1; render(); });
     });
@@ -489,8 +489,8 @@
       como:["20 minutos na sexta de revisão da semana.","Um ajuste só por semana, escrito.","O mês ruim vira pergunta: qual processo falhou."]}]
   };
   var TOOLS = { 0:["Google Planilhas"], 1:["Google Planilhas","Google Drive","Claude"], 2:["ManyChat","Google Agenda"], 3:["Muse","Claude","ChatGPT"], 4:["Muse","Google Agenda"], 5:["Claude","Lovable","Muse"] };
-  var PASSOS = ["Comece pela <b>prioridade</b> (a categoria de menor nota).","Faça o <b>primeiro passo</b> dela ainda nesta semana.","Meça pelo <b>sinal de que funciona</b>, não pela sensação.","Só então passe para a <b>próxima categoria</b>.","Use as <b>ferramentas indicadas</b> para cada uma.","Refaça o diagnóstico em <b>90 dias</b> para ver o radar se mover."];
-  var MAPA_NAO_E = "O mapa não é um guia de ferramenta. Nenhum sistema aqui depende de um aplicativo específico. Ferramenta muda; processo fica.";
+  var PASSOS = ["Comece pela <b>prioridade</b> (a categoria de menor nota).","Faça o <b>primeiro passo</b> dela ainda nesta semana.","Meça pelo <b>sinal de que funciona</b>, não pela sensação.","Só então passe para a <b>próxima categoria</b>.","Use as <b>ferramentas indicadas</b> para cada uma.","Refaça o Raio-x em <b>90 dias</b> para ver o radar se mover."];
+  var MAPA_NAO_E = "O Raio-x não é um guia de ferramenta. Nenhum sistema aqui depende de um aplicativo específico. Ferramenta muda; processo fica.";
   // Roteiro: responsável + horas/semana que ficam na mão enquanto não roda (custo da inação, nunca em R$).
   var RESP = {0:"você e quem cuida do dinheiro",1:"você",2:"você e quem atende",3:"você",4:"você e o time"};
   var HSEM = {0:3,1:4,2:5,3:3,4:3};
@@ -527,7 +527,7 @@
     var min=nt[pi], tied=[];
     for(var i=0;i<5;i++){ if(nt[i]===min) tied.push(CATS[i]); }
     if(tied.length<2) return '';
-    return '<p class="emp">'+tied.join(' e ')+' empataram em '+fmt(min)+'. Em caso de empate na menor nota, a prioridade vai para a primeira categoria na ordem do diagnóstico ('+CATS.slice(0,5).join(', ')+'), por isso é '+CATS[pi]+'.</p>';
+    return '<p class="emp">'+tied.join(' e ')+' empataram em '+fmt(min)+'. Em caso de empate na menor nota, a prioridade vai para a primeira categoria na ordem do Raio-x ('+CATS.slice(0,5).join(', ')+'), por isso é '+CATS[pi]+'.</p>';
   }
 
   // ----- Benchmark (você × média × líderes, ou você × alvo) -----
@@ -549,14 +549,14 @@
     return out+'</div>'+ baseNHTML();
   }
   function baseNHTML(){
-    if(temPares()) return '<p class="nbase">Média e líderes (quartil superior) das '+bench.n+' empresas que já fizeram este diagnóstico.</p>';
+    if(temPares()) return '<p class="nbase">Média e líderes (quartil superior) das '+bench.n+' empresas que já fizeram este Raio-x.</p>';
     var n=(bench&&typeof bench.n==='number')?bench.n:0;
-    return '<p class="nbase">Base ainda pequena: '+n+' empresa'+(n===1?'':'s')+' avaliada'+(n===1?'':'s')+' até agora. A média das empresas aparece aqui a partir de 10 diagnósticos; por ora, a comparação é com o alvo (nota 5).</p>';
+    return '<p class="nbase">Base ainda pequena: '+n+' empresa'+(n===1?'':'s')+' avaliada'+(n===1?'':'s')+' até agora. A média das empresas aparece aqui a partir de 10 empresas; por ora, a comparação é com o alvo (nota 5).</p>';
   }
   function benchGeralHTML(geral){
     var g=(bench&&bench.geral)?bench.geral:null, txt;
     if(temPares()&&g) txt='Você <span class="hero">'+fmt(geral)+'</span>, média das empresas <b>'+fmt(g.media)+'</b>, líderes <b>'+fmt(g.lideres)+'</b>, de 5.';
-    else txt='Você <span class="hero">'+fmt(geral)+'</span> de 5. O alvo é 5,0. A média das empresas entra aqui quando a base chegar a 10 diagnósticos.';
+    else txt='Você <span class="hero">'+fmt(geral)+'</span> de 5. O alvo é 5,0. A média das empresas entra aqui quando a base chegar a 10 empresas.';
     return '<div class="benchgeral"><div class="bt">Nota geral · onde você está</div><p>'+txt+'</p></div>';
   }
 
@@ -646,7 +646,7 @@
       '<div class="acc"><span class="ic">1</span><p><b>Esta semana:</b> pegue o primeiro passo de '+CATS[pi]+' (sua prioridade) e rode em um processo real, uma vez.</p></div>'+
       '<div class="acc"><span class="ic">2</span><p><b>Fale comigo:</b> agende uma conversa de 1 hora sobre a sua área prioritária em <a href="/papo">iagobald.com.br/papo</a>.</p></div>'+
       '<div class="acc"><span class="ic">3</span><p><b>Refaça em 90 dias</b> (por volta de '+dataReavaliacao()+'): eu mostro a sua nota de hoje e a de lá, lado a lado.</p></div>'+
-      '<div class="cta-row"><a class="btn" href="/papo">Agendar minha conversa de 1 hora</a><button class="btn ghost" id="re" type="button">↻ Refazer o diagnóstico</button></div>'+
+      '<div class="cta-row"><a class="btn" href="/papo">Agendar minha conversa de 1 hora</a><button class="btn ghost" id="re" type="button">↻ Refazer o Raio-x</button></div>'+
       '</div>';
   }
 
@@ -713,7 +713,7 @@
     h += '<h2 class="rsec">Por onde começar</h2><ol class="passos">'+ PASSOS.map(function(p){return '<li>'+p+'</li>';}).join('') +'</ol>';
 
     // PDF
-    h += '<button class="btn full pdfbtn" id="pdf" type="button">Exportar meu mapa em PDF</button>';
+    h += '<button class="btn full pdfbtn" id="pdf" type="button">Exportar meu Raio-x em PDF</button>';
 
     // Fechamento (próximo passo + contato + reavaliação + refazer visível)
     h += fechamentoHTML(pi);
@@ -776,7 +776,7 @@
       '</div><p class="naoe" style="margin-top:16px">'+MAPA_NAO_E+'</p>'});
     return U;
   }
-  function pdfHeadHTML(){ return '<img src="/assets/logo-bald.svg" alt="Iago Bald"/><span class="ht">Mapa de IA da sua empresa</span>'; }
+  function pdfHeadHTML(){ return '<img src="/assets/logo-bald.svg" alt="Iago Bald"/><span class="ht">Raio-x de IA da sua empresa</span>'; }
   function pdfFootHTML(p,t){ return '<span>iagobald.com.br/papo</span><span>'+p+' / '+t+'</span>'; }
 
   function coverHTML(nt,ni,geral){
@@ -784,7 +784,7 @@
     var data=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
     return '<div class="pdfhead">'+pdfHeadHTML()+'</div>'+
       '<div style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">'+
-        '<div style="font-family:Space Mono,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8a8ea3;margin-bottom:22px">Mapa de IA · diagnóstico</div>'+
+        '<div style="font-family:Space Mono,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8a8ea3;margin-bottom:22px">Raio-x de IA</div>'+
         nome+
         '<div style="font-family:Space Mono,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a8ea3">Nota geral</div>'+
         '<div style="font-family:Sora,sans-serif;font-weight:800;font-size:92px;line-height:1;color:#FF6701;margin:4px 0 2px">'+fmt(geral)+'</div>'+
@@ -855,7 +855,7 @@
         return chain.then(function(){
           if(wrap.parentNode) document.body.removeChild(wrap);
           var slug = lead.nome ? lead.nome.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') : 'bald';
-          pdf.save('mapa-de-ia-'+slug+'.pdf');
+          pdf.save('raio-x-de-ia-'+slug+'.pdf');
         });
       });
     });
