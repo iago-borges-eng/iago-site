@@ -74,22 +74,24 @@
         <div class="c-browser">
           <div class="c-bar">
             <span class="c-dot" style="background:#ff5f57"></span><span class="c-dot" style="background:#febc2e"></span><span class="c-dot" style="background:#28c840"></span>
-            <span class="c-url">app.seunegocio.com.br</span>
+            <span class="c-url">consultoria.iagobald.com.br</span>
           </div>
+          <!-- Números da Metalúrgica Exemplo, os mesmos da demo (mentoria-bald: src/lib/consultoria/demo.ts). Mudou lá, muda aqui. -->
           <div class="c-screen">
-            <div class="c-screen-head"><span class="c-screen-ttl">Painel do negócio</span><span class="c-live">● ao vivo</span></div>
+            <div class="c-screen-head"><span class="c-screen-ttl">Metalúrgica Exemplo · Painel de Resultado</span><span class="c-live">● dados fictícios</span></div>
             <div class="c-kpis">
-              <div class="c-kpi"><span class="c-kpi-l">Vazamento recuperado</span><span class="c-kpi-v">R$ 32.400</span><span class="c-kpi-d">↑ este mês</span></div>
-              <div class="c-kpi"><span class="c-kpi-l">Processos no automático</span><span class="c-kpi-v">7</span><span class="c-kpi-d">de 12 mapeados</span></div>
-              <div class="c-kpi"><span class="c-kpi-l">Horas devolvidas / mês</span><span class="c-kpi-v">48h</span><span class="c-kpi-d">↑ do dono</span></div>
+              <div class="c-kpi"><span class="c-kpi-l">Valor capturado / mês</span><span class="c-kpi-v">R$ 13.110</span><span class="c-kpi-d">46% dos R$ 28.370 em jogo</span></div>
+              <div class="c-kpi"><span class="c-kpi-l">Orçamentos por mês</span><span class="c-kpi-v">31</span><span class="c-kpi-d">eram 22</span></div>
+              <div class="c-kpi"><span class="c-kpi-l">Horas por orçamento</span><span class="c-kpi-v">3,5h</span><span class="c-kpi-d">eram 6h</span></div>
             </div>
             <div class="c-chart">
-              <div class="c-bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:88%"></i></div>
-              <span class="c-chart-cap">Dinheiro recuperado, mês a mês</span>
+              <div class="c-bars"><i style="height:19%"><b>R$ 5.360</b></i><i style="height:46%"><b>R$ 13.110</b></i><i class="meta" style="height:100%"><b>R$ 28.370</b></i></div>
+              <div class="c-bars-l"><span>Mês 1</span><span>Mês 2</span><span>Em jogo</span></div>
+              <span class="c-chart-cap">Valor capturado por mês, contra o valor em jogo</span>
             </div>
           </div>
         </div>
-        <span class="c-proof-note">Exemplo ilustrativo de um painel que eu construo. O seu é do jeito do teu negócio.</span>
+        <span class="c-proof-note">Exemplo com dados fictícios: a Metalúrgica Exemplo, a mesma empresa das <a href="https://consultoria.iagobald.com.br" target="_blank" rel="noopener" style="color:var(--orange)">telas de demonstração</a>.</span>
       </div>
 
       <h2 class="rv">Como funciona</h2>
@@ -206,8 +208,15 @@
   .c-kpi-v{font-family:'Sora',sans-serif;font-weight:800;font-size:22px;color:var(--bege)}
   .c-kpi-d{font-size:11px;color:#3ddc97}
   .c-chart{border:1px solid var(--line);border-radius:10px;padding:16px 16px 12px;background:rgba(255,255,255,.02)}
-  .c-bars{display:flex;align-items:flex-end;gap:10px;height:96px}
+  .c-bars{display:flex;align-items:flex-end;gap:10px;height:96px;margin-top:18px}
   .c-bars i{flex:1;background:linear-gradient(180deg,var(--orange),rgba(255,103,1,.35));border-radius:4px 4px 0 0;min-width:0}
+  /* o painel é sempre escuro: texto claro fixo, nos dois temas */
+  .c-browser .c-kpi-v,.c-browser .c-screen-ttl,.c-bars i b{color:#F5F5F5}
+  .c-bars i{position:relative}
+  .c-bars i b{position:absolute;left:0;right:0;top:-17px;text-align:center;font:600 11px 'Sora',sans-serif;white-space:nowrap}
+  .c-bars i.meta{background:transparent;border:1px dashed rgba(255,103,1,.55)}
+  .c-bars-l{display:flex;gap:10px;margin-top:6px}
+  .c-bars-l span{flex:1;text-align:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--dim)}
   .c-chart-cap{display:block;margin-top:10px;font-family:'Space Mono',monospace;font-size:11px;color:var(--dim)}
   .c-proof-note{display:block;margin-top:12px;font-family:'Space Mono',monospace;font-size:12px;color:var(--dim);text-align:center}
 
