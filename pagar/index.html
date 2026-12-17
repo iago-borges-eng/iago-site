@@ -30,9 +30,9 @@
       <h1 class="title" style="font-size:2rem;margin-bottom:8px">Gerar link de pagamento</h1>
       <p class="lead" style="margin-bottom:28px">Preencha o valor, clique e copie o link do Mercado Pago pra mandar pro cliente no WhatsApp.</p>
 
-      <div class="p-presets">
-        <button type="button" class="p-chip" data-desc="Mentoria Bald · 90 dias" data-valor="5900" data-parc="3">Mentoria Bald · 3x R$1.990</button>
-        <button type="button" class="p-chip" data-desc="Consultoria Bald" data-valor="" data-parc="12">Consultoria (valor livre)</button>
+      <div class="p-presets" id="presets">
+        <!-- Botões montados do Catálogo do cockpit (produtos marcados "Venda online"). -->
+        <button type="button" class="p-chip" data-desc="" data-valor="" data-parc="12">Valor livre</button>
       </div>
 
       <form id="payForm" class="p-form" autocomplete="off">
@@ -123,14 +123,34 @@
 
   try{ form.senha.value = localStorage.getItem('bald_pagar_secret')||''; }catch(_){}
 
-  document.querySelectorAll('.p-chip').forEach(function(c){
+  function ligarChip(c){
     c.addEventListener('click',function(){
       form.descricao.value=c.dataset.desc||'';
       form.valor.value=c.dataset.valor||'';
       form.parcelas.value=c.dataset.parc||'12';
-      (c.dataset.valor?form.valor:form.valor).focus();
+      form.valor.focus();
     });
-  });
+  }
+  document.querySelectorAll('.p-chip').forEach(ligarChip);
+
+  // Presets do Catálogo do cockpit (fonte única): preço e parcelas vêm de lá, nada fixo aqui.
+  var brl=function(n){return 'R$'+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});};
+  fetch('https://rgunvvbtqeugzzxfnvhi.supabase.co/rest/v1/rpc/catalogo_publico',{method:'POST',
+    headers:{apikey:'sb_publishable_-NZo96CyCR32RBLum8mEag_Z9yJ0SKX',Authorization:'Bearer sb_publishable_-NZo96CyCR32RBLum8mEag_Z9yJ0SKX','Content-Type':'application/json'},body:'{}'})
+    .then(function(r){return r.ok?r.json():[];})
+    .then(function(lista){
+      var box=document.getElementById('presets'), livre=box.firstElementChild;
+      (lista||[]).forEach(function(p){
+        var valor=p.setup!=null?p.setup:(p.preco_modelo&&p.preco_modelo!=='sob_proposta'&&p.preco_modelo!=='recorrente'?p.preco:null);
+        if(valor==null) return;
+        var parc=(p.pacotes||[]).find(function(k){return k.parcelas&&k.parcelaValor;});
+        var b=document.createElement('button');
+        b.type='button'; b.className='p-chip';
+        b.dataset.desc=p.nome; b.dataset.valor=String(valor); b.dataset.parc=String(p.parcelas_max||1);
+        b.textContent=p.nome+' · '+(parc?parc.parcelas+'x '+brl(parc.parcelaValor):brl(valor));
+        ligarChip(b); box.insertBefore(b,livre);
+      });
+    }).catch(function(){});
 
   form.addEventListener('submit',function(e){
     e.preventDefault();

@@ -11,12 +11,26 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type, x-bald-secret',
 };
 
-// Catálogo com preço TRAVADO no servidor. Botões públicos de compra mandam
-// só {produto:"<slug>"} — nunca o valor — pra ninguém adulterar o preço.
-// Vazio desde 16/12/2026: a Mentoria Bald não tem compra direta no site
-// (preço apresentado na conversa de diagnóstico; cobrança pelo link do /pagar).
-// Fonte das ofertas: ~/Code/05-gestao/estrategia/2027/FONTE-UNICA-OFERTAS.md
-const CATALOG = {};
+// Preço TRAVADO no servidor e lido do Catálogo do cockpit (fonte única, tabela `produtos`):
+// só entram produtos ativos marcados "Venda online" (função pública catalogo_publico(), que nunca
+// devolve referência interna nem produto fora da venda online). Botões públicos mandam só
+// {produto:"<slug>"} — nunca o valor. Para tirar um produto da venda, desmarque no Catálogo.
+const SUPABASE_URL = 'https://rgunvvbtqeugzzxfnvhi.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-NZo96CyCR32RBLum8mEag_Z9yJ0SKX'; // publicável (RLS); não é segredo
+
+async function itemDoCatalogo(slug) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/catalogo_publico`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' },
+    body: '{}',
+  });
+  if (!r.ok) return null;
+  const p = (await r.json()).find((x) => x.slug === slug);
+  if (!p) return null;
+  const valor = p.setup ?? (p.preco_modelo && p.preco_modelo !== 'sob_proposta' && p.preco_modelo !== 'recorrente' ? p.preco : null);
+  if (valor == null) return null; // sob proposta: não se compra direto
+  return { descricao: p.nome, valor: Number(valor), parcelas: Math.min(Math.max(p.parcelas_max || 1, 1), 12) };
+}
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -47,7 +61,7 @@ export async function onRequestPost({ request, env }) {
   if (data.produto !== undefined && data.produto !== null && data.produto !== '') {
     // Botão público de compra: preço vem do catálogo, nunca do navegador.
     const slug = String(data.produto);
-    const item = Object.hasOwn(CATALOG, slug) ? CATALOG[slug] : null;
+    const item = await itemDoCatalogo(slug);
     if (!item) return json({ error: 'Produto desconhecido.' }, 400);
     descricao = item.descricao;
     valor = item.valor;
