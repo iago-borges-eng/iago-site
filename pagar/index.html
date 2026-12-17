@@ -40,7 +40,7 @@
           <input type="password" name="senha" autocomplete="off" />
         </label>
         <label>Descrição
-          <input type="text" name="descricao" placeholder="Ex.: Consultoria Bald — projeto João" maxlength="200" required />
+          <input type="text" name="descricao" placeholder="Ex.: Consultoria Bald, projeto João" maxlength="200" required />
         </label>
         <div class="p-row">
           <label>Valor (R$)
@@ -63,8 +63,8 @@
         <label>WhatsApp do cliente <span class="p-opt">(opcional, só dígitos)</span>
           <input type="tel" name="whats" placeholder="Ex.: 71999998888" inputmode="numeric" />
         </label>
-        <label>Vincular a algo que já existe <span class="p-opt">(opcional, ID — evita duplicar)</span>
-          <input type="text" name="vinculo" placeholder="cli-… (cliente existente) ou id do lead do funil — vazio = cria novo" maxlength="60" />
+        <label>Vincular a algo que já existe <span class="p-opt">(opcional, ID, evita duplicar)</span>
+          <input type="text" name="vinculo" placeholder="cli-… (cliente existente) ou id do lead do funil; vazio cria novo" maxlength="60" />
         </label>
         <button type="submit" id="genBtn" class="btn btn-primary" style="width:100%;justify-content:center;padding:15px">Gerar link →</button>
         <p id="payErr" class="p-err"></p>
