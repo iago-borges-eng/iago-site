@@ -68,8 +68,15 @@ Remodelado pra clareza/foco (audit interno 7.5 → ~9.3). **Regras canônicas, N
 - `robots.txt` + `sitemap.xml` na raiz; JSON-LD (Person + ProfessionalService) no `index.html`; `canonical` em index, consultoria, mentoria e tutoriais.
 - Ao criar página nova: adicionar a URL no `sitemap.xml` e um `<link rel="canonical">` no head.
 
+## /links (v3, no ar 20/12/2026) + cliques
+- Página clara (navy sobre bege), 1 link só na bio. Ordem aprovada pelo Iago: Raio-x (dominante, laranja com texto navy) · Bald Lab (WhatsApp oficial `B5DXQwLRgPA5oL4am5lWES?s=cl&p=i&iam=2`) · Agendar um papo · Mentoria e consultoria (→ Raio-x) · Guias · Newsletter · Quem é. Ícones IG/LinkedIn/site sob a promessa. Rodapé SEM CNPJ. Não citar "IA para Negócios na Prática", Hubla nem Vitrine.
+- UTM por botão (`utm_source=instagram&utm_medium=bio&utm_campaign=links&utm_content=<botão>`); `?utm_source=` na URL do /links sobrescreve (ex.: WhatsApp).
+- **Cliques:** sendBeacon → Pages Function `functions/api/clique.js` → tabela `site_cliques` (cockpit, só INSERT pro anon, sem dado pessoal; aceita só `pagina='/links'`). Consultas prontas: `docs/sql/2026-12-20-site-cliques.sql`. Testar local: `npx wrangler pages dev . --port 8789` (python http.server não roda Functions).
+- **Raio-x grava a UTM no lead** (`leads_formulario.respostas.utm`), dá pra cruzar botão × lead.
+- Troca do link da bio = decisão do Iago (bio em teste de CTR desde 06/12).
+
 ## Pendências
-- **Analytics (depende do Iago):** site voa cego, sem GA/Plausible/CF Web Analytics. Recomendado Cloudflare Web Analytics (grátis, sem cookie) — precisa pegar o beacon token no dashboard da Cloudflare.
+- **Analytics de página (depende do Iago):** só o /links mede cliques (acima). Visitas do site seguem sem medição; opção: Cloudflare Web Analytics (grátis, sem cookie).
 - **Prova social:** sem depoimentos/logos/resultados; maior lacuna de conversão (depende de coletar material).
 - Levar os ícones/transições novos (já no Tutorial 2 do Lovable) para o Tutorial 1 (site-linktree), pra ficarem iguais.
 - Tutorial 2: faltam (opcionais) prints do botão **Publish** e do **sistema pronto** aparecendo.

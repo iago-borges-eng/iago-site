@@ -862,6 +862,12 @@
   }
 
   // ===== Lead (estrutura INALTERADA — não quebrar captura nem alerta de e-mail) =====
+  // UTM de quem chegou (ex.: botão do /links). Só os 5 campos utm_*, nada pessoal.
+  function utmDaVisita(){
+    var q=new URLSearchParams(location.search), o={}, k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+    k.forEach(function(n){ var v=q.get(n); if(v) o[n.slice(4)]=v.slice(0,80); });
+    return Object.keys(o).length?o:null;
+  }
   function salvar(){
     if(!sb) return;
     var nt = notasCat();
@@ -873,7 +879,7 @@
       id:id, tipo:'diagnostico',
       nome:lead.nome, email:lead.email, telefone:lead.tel||null,
       pontuacao:geral,
-      respostas:{ origem:'diagnostico', src:'diagnostico', versao:'v4', categorias:cats, prioridade:CATS[pi], nivel:(ni+1), nivel_label:NIVEIS[ni].nome, respostas_idx:ans }
+      respostas:{ origem:'diagnostico', src:'diagnostico', versao:'v4', utm:utmDaVisita(), categorias:cats, prioridade:CATS[pi], nivel:(ni+1), nivel_label:NIVEIS[ni].nome, respostas_idx:ans }
     }).then(function(){}, function(){});
   }
 
