@@ -51,13 +51,13 @@ Fluxo único de "falar comigo", com **duas portas de mesmo peso** espalhadas pel
   - URL do agendador no iframe: `calendar.google.com/calendar/appointments/schedules/AcZssZ2...?gv=true` (trocar aqui se mudar a página do Google). `/agenda` e `/agendar` fazem 301 → `/papo`.
   - A página fica **limpa** (sem passo-a-passo, sem fallback dentro). Se mexer: `header` é `position:fixed` → `main` precisa `padding-top:~102px` senão some sob o menu.
 - **Enviar uma mensagem** → **`/formulario`** = quem não quer marcar hora, deixa contato (cai no mesmo `leads_formulario`).
-- Os **dois botões iguais** (ícone laranja, mesmo estilo) aparecem: na **home** (hero) e no **`/links`** (seção "Falar comigo", classe `.doors`/`.door`). Cross-link em `/formulario` → `/papo`.
+- Os **dois botões iguais** (ícone laranja, mesmo estilo) aparecem na **home** (hero). Cross-link em `/formulario` → `/papo`. *(No `/links` v3 de 20/12 o "Agendar um papo" virou um botão da lista e o "Enviar uma mensagem" saiu; ver seção /links.)*
 - **WhatsApp saiu do fluxo** mas está **comentado (não deletado)** em `links.html`, `diagnostico/`, e nos 3 tutoriais de `recursos/` — reusar no futuro. Mantidos: suporte do curso, grupo da Comunidade, follow-up pós-form, webhook do `/pagar`.
 - **CRM:** o agendamento do Google **não** preenche o CRM pelo iframe (cross-origin). O caminho é o **evento no Google Calendar** → bald-ops já lê via `calendar-feed`. Fase 2 (no bald-ops): virar card no CRM + foco no dashboard. Não feito ainda.
 
 ## Hierarquia de ofertas + CTAs (modelo intermediário — feito 2026-11-19)
 Remodelado pra clareza/foco (audit interno 7.5 → ~9.3). **Regras canônicas, NÃO reverter sem motivo:**
-- **Par primário = Consultoria + Mentoria 1:1**, MESMO peso (done-for-you vs done-with-you) — as 2 coisas que vendem. Home: 2 cards grandes laranja (`.ladder.pair`); /links: 2 `.prod`.
+- **Par primário = Consultoria + Mentoria 1:1**, MESMO peso (done-for-you vs done-with-you) — as 2 coisas que vendem. Home: 2 cards grandes laranja (`.ladder.pair`). *(O /links v3 tem ordem própria, aprovada pelo Iago em 20/12; ver seção /links.)*
 - **Consultoria falada por RESULTADO, não por "sistema":** "resolvo a dor nº1 com a ferramenta certa (automação, IA, Claude configurado ou sistema sob medida)". Construção de sistema é UM entregável, não o rótulo (contexto Accelera 360 — memória `accelera-360-virada-modelo`).
 - **Secundário (peso baixo):** Bald Lab (grátis), Workshops/palestras (pagos, "sob demanda", NÃO card grande — no /links é `.lk`), e o **Diagnóstico/quiz vira LINHA FINA**, nunca hero. Diagnóstico fica em **1–2 lugares só** (/links "comece por aqui" + linha no contato), NÃO em todo nav/página. **⚠️ EM REVISÃO (2026-12-05):** com o diagnóstico v3 (o MAPA), a decisão do Iago é deixá-lo VISÍVEL (já virou porta de entrada no /recursos). Esta regra de "linha fina" está sendo revertida — ver Pendências § Diagnóstico v3. Não aplicar "linha fina" sem checar.
 - **2 portas de contato, mesmo peso:** "Agendar um papo" (`/papo`) + "Enviar uma mensagem" (`/formulario`) — juntas no hero e no contato da home e no topo do /links.
@@ -69,6 +69,7 @@ Remodelado pra clareza/foco (audit interno 7.5 → ~9.3). **Regras canônicas, N
 - Ao criar página nova: adicionar a URL no `sitemap.xml` e um `<link rel="canonical">` no head.
 
 ## /links (v3, no ar 20/12/2026) + cliques
+Detalhe completo da sessão: `docs/2026-12-21-links-bio.md`. Métricas no cockpit: Marketing › Painel › aba "Site e links".
 - Página clara (navy sobre bege), 1 link só na bio. Ordem aprovada pelo Iago: Raio-x (dominante, laranja com texto navy) · Bald Lab (WhatsApp oficial `B5DXQwLRgPA5oL4am5lWES?s=cl&p=i&iam=2`) · Agendar um papo · Mentoria e consultoria (→ Raio-x) · Guias · Newsletter · Quem é. Ícones IG/LinkedIn/site sob a promessa. Rodapé SEM CNPJ. Não citar "IA para Negócios na Prática", Hubla nem Vitrine.
 - UTM por botão (`utm_source=instagram&utm_medium=bio&utm_campaign=links&utm_content=<botão>`); `?utm_source=` na URL do /links sobrescreve (ex.: WhatsApp).
 - **Cliques:** sendBeacon → Pages Function `functions/api/clique.js` → tabela `site_cliques` (cockpit, só INSERT pro anon, sem dado pessoal; aceita só `pagina='/links'`). Consultas prontas: `docs/sql/2026-12-20-site-cliques.sql`. Testar local: `npx wrangler pages dev . --port 8789` (python http.server não roda Functions).
@@ -90,8 +91,8 @@ Diagnóstico v3 publicado (`/diagnostico/`): 24 perguntas em 6 categorias, radar
   - **Verificar/regerar o PDF sem baixar:** há como instrumentar via query de teste (ver git do commit `fix(diagnostico): PDF paginado por seção`); método usado nesta sessão = servir a pasta, Chrome headless renderiza as `.pdfpage` e/ou gera o data-URI do PDF p/ inspeção.
 
 Pendências que ficaram (NÃO quebram nada, mas valem antes de divulgar forte):
-1. 🔴 **Copy desatualizada AO VIVO:** home (`index.html` linhas ~545 e ~629) e `/links` (`links.html` ~197) ainda dizem **"12 perguntas · 2 min"** → agora é informação ERRADA (é 24 · ~5 min). Corrigir o selo em todos os lugares que descrevem o diagnóstico.
-2. **Ponto 3 da P5 (proposta, não aplicada):** deixar o diagnóstico mais visível. Recomendei home (virar banner como o do /recursos, hoje é linha fina) + topo do `/links`; nav opcional. Iago escolhe os lugares.
+1. 🔴 **Copy desatualizada AO VIVO:** home (`index.html` linhas ~545 e ~629) ainda diz **"12 perguntas · 2 min"** (o `/links` já foi corrigido em 20/12) → agora é informação ERRADA (é 24 · ~5 min). Corrigir o selo em todos os lugares que descrevem o diagnóstico.
+2. **Ponto 3 da P5 (proposta, não aplicada):** deixar o diagnóstico mais visível. Recomendei home (virar banner como o do /recursos, hoje é linha fina) + topo do `/links` (✅ feito no /links v3, 20/12); nav opcional. Iago escolhe os lugares.
 3. ⚠️ **Doutrina conflitante:** a seção "Hierarquia de ofertas" abaixo diz "diagnóstico = LINHA FINA, nunca hero" — a decisão de 2026-12 é o OPOSTO (deixar visível). Atualizar quando o ponto 2 for decidido.
 
 ## Preferência do Iago
