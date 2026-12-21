@@ -75,6 +75,7 @@ Detalhe completo da sessão: `docs/2026-12-21-links-bio.md`. Métricas no cockpi
 - **Cliques:** sendBeacon → Pages Function `functions/api/clique.js` → tabela `site_cliques` (cockpit, só INSERT pro anon, sem dado pessoal; aceita só `pagina='/links'`). Consultas prontas: `docs/sql/2026-12-20-site-cliques.sql`. Testar local: `npx wrangler pages dev . --port 8789` (python http.server não roda Functions).
 - **Raio-x grava a UTM no lead** (`leads_formulario.respostas.utm`), dá pra cruzar botão × lead.
 - **Bio do Instagram aponta pro /links desde 21/12/2026** (trocada pelo Iago). Cliques de lá chegam com utm_source=instagram.
+- **`/cartao` = QR Code do cartão de visitas impresso (21/12/2026). PERMANENTE, nunca apagar.** Hoje é um 302 no `_redirects` → `/links?utm_source=cartao&utm_medium=offline&utm_campaign=cartao_visitas`. Pra trocar o destino, edite só essa linha (302 de propósito: sem cache no celular). O QR nunca aponta direto pra home nem pro /links.
 
 ## Pendências
 - **Analytics de página (depende do Iago):** só o /links mede cliques (acima). Visitas do site seguem sem medição; opção: Cloudflare Web Analytics (grátis, sem cookie).

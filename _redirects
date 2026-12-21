@@ -6,3 +6,13 @@
 
 /agenda /papo 301
 /agendar /papo 301
+
+# /cartao = destino do QR Code do CARTÃO DE VISITAS IMPRESSO (21/12/2026).
+# ENDEREÇO PERMANENTE: nunca apagar em redesign. Pra mudar pra onde o cartão leva, troque só o
+# destino abaixo (sem reimprimir). 302 DE PROPÓSITO: o celular não guarda o destino em cache,
+# então a troca vale na hora pra todo mundo (301 ficaria grudado no navegador de quem já escaneou).
+# Origem: utm_source=cartao / utm_medium=offline. No /links os botões herdam source+medium do
+# endereço (o utm_campaign=links e o utm_content=<botão> de cada botão ficam), então cliques e
+# leads do Raio-x aparecem como "cartao · offline" no cockpit, separados da bio do Instagram.
+/cartao   /links?utm_source=cartao&utm_medium=offline&utm_campaign=cartao_visitas 302
+/cartao/  /links?utm_source=cartao&utm_medium=offline&utm_campaign=cartao_visitas 302
