@@ -73,7 +73,7 @@ Remodelado pra clareza/foco (audit interno 7.5 → ~9.3). **Regras canônicas, N
 - UTM por botão (`utm_source=instagram&utm_medium=bio&utm_campaign=links&utm_content=<botão>`); `?utm_source=` na URL do /links sobrescreve (ex.: WhatsApp).
 - **Cliques:** sendBeacon → Pages Function `functions/api/clique.js` → tabela `site_cliques` (cockpit, só INSERT pro anon, sem dado pessoal; aceita só `pagina='/links'`). Consultas prontas: `docs/sql/2026-12-20-site-cliques.sql`. Testar local: `npx wrangler pages dev . --port 8789` (python http.server não roda Functions).
 - **Raio-x grava a UTM no lead** (`leads_formulario.respostas.utm`), dá pra cruzar botão × lead.
-- Troca do link da bio = decisão do Iago (bio em teste de CTR desde 06/12).
+- **Bio do Instagram aponta pro /links desde 21/12/2026** (trocada pelo Iago). Cliques de lá chegam com utm_source=instagram.
 
 ## Pendências
 - **Analytics de página (depende do Iago):** só o /links mede cliques (acima). Visitas do site seguem sem medição; opção: Cloudflare Web Analytics (grátis, sem cookie).
