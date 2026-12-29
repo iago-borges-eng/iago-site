@@ -36,6 +36,10 @@
   .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
   .top img{height:22px}
   .top .eye{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  /* aviso discreto quando o resultado não foi salvo (o relatório continua na tela) */
+  .aviso-salvar{font-size:.92rem;line-height:1.5;color:var(--muted);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;padding:11px 14px;margin:0 0 22px}
+  .aviso-salvar[hidden]{display:none}
+  .aviso-salvar a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 
   /* progresso */
   .bar{height:3px;background:var(--line2);border-radius:3px;overflow:hidden;margin-bottom:8px}
@@ -286,6 +290,7 @@
   var ans = new Array(N).fill(null);
   var lead = {nome:"",email:"",tel:""};
   var bench = null;             // agregados reais do Supabase (null até carregar / se falhar)
+  var falhaSalvar = false;      // true se o insert do lead falhou (mostra aviso no resultado)
 
   function topo(){ return '<div class="top"><img src="/assets/logo-bald.svg" alt="Iago Bald" /><span class="eye">Raio-x de IA</span></div>'; }
 
@@ -659,6 +664,7 @@
     var media = (bench && bench.categorias) ? CATS.map(function(c){ var x=benchCat(c); return x?x.media:0; }) : null;
     var mostraMedia = temPares() && media;
     var h = topo();
+    h += avisoSalvarHTML();
 
     // Cabeçalho: nível + nota herói
     h += '<div style="text-align:center;margin-top:4px">'+
@@ -868,19 +874,36 @@
     k.forEach(function(n){ var v=q.get(n); if(v) o[n.slice(4)]=v.slice(0,80); });
     return Object.keys(o).length?o:null;
   }
+  // Aviso discreto se o resultado não foi salvo. Não mexe no relatório: só mostra a faixa.
+  var AVISO_SALVAR = 'Não conseguimos salvar seu resultado agora. Seu relatório continua aqui; se quiser, agende um papo em <a href="/papo">iagobald.com.br/papo</a>.';
+  function avisoSalvarHTML(){
+    return '<p class="aviso-salvar" id="avisoSalvar" role="status"'+(falhaSalvar?'':' hidden')+'>'+AVISO_SALVAR+'</p>';
+  }
+  function falhouSalvar(motivo){
+    console.error('[raio-x] resultado não foi salvo:', motivo);
+    falhaSalvar = true;
+    var el = document.getElementById('avisoSalvar');
+    if(el) el.hidden = false; // se o resultado ainda não está na tela, aparece quando ele renderizar
+  }
   function salvar(){
-    if(!sb) return;
+    if(!sb){ falhouSalvar('supabase-js não carregou (sb = null)'); return; }
     var nt = notasCat();
     var pi = prioridadeIdx(nt), ni = nivelIA(nt[5]);
     var cats = {}; CATS.forEach(function(e,i){ cats[e]=nt[i]; });
     var geral = Math.round((nt.reduce(function(a,b){return a+b;},0)/6)*10)/10;
     var id='diag-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+    try {
     sb.from('leads_formulario').insert({
       id:id, tipo:'diagnostico',
       nome:lead.nome, email:lead.email, telefone:lead.tel||null,
       pontuacao:geral,
       respostas:{ origem:'diagnostico', src:'diagnostico', versao:'v4', utm:utmDaVisita(), categorias:cats, prioridade:CATS[pi], nivel:(ni+1), nivel_label:NIVEIS[ni].nome, respostas_idx:ans }
-    }).then(function(){}, function(){});
+    }).then(function(r){
+      if(r && r.error) falhouSalvar(r.error);
+    }, function(err){
+      falhouSalvar(err);
+    });
+    } catch(err){ falhouSalvar(err); } // erro síncrono não pode travar a tela do resultado
   }
 
   render();
